@@ -2,7 +2,7 @@
 ## Game Design Document (GDD)
 
 **Dokumen:** GDD  
-**Versi:** 0.5 — Approved Weapon Progression & Loot Rules  
+**Versi:** 0.6 — Aethermoor Unbound World Integration  
 **Status:** Draft kerja; menjadi acuan desain untuk prototype  
 **Genre:** 2D Pixel-Art Side-Scrolling Sandbox Action RPG  
 **Mode utama:** Single-player  
@@ -21,7 +21,7 @@ Pemain menjelajahi Aethermoor, sebuah dunia yang terkoyak oleh bencana kosmik be
 
 1. **Explore & Shape the World** — pemain bebas menjelajah, menggali, mengumpulkan sumber daya, membangun, dan menemukan rahasia.
 2. **Seven Sins, Seven Playstyles** — tujuh kepribadian bukan sekadar skin; masing-masing mengubah skill, pendekatan combat, interaksi, dan pilihan.
-3. **Choices Have Consequences** — keputusan memengaruhi hubungan, akses area, quest, moral alignment, dan ending.
+3. **Choices Have Consequences** — keputusan memengaruhi hubungan, quest, reaksi faksi, reward, moral alignment, dan ending; keputusan tidak mengunci akses geografis ke region utama.
 4. **Loot With Identity** — senjata dan item memiliki karakteristik, sinergi, rarity, serta jalur upgrade.
 5. **Story and Freedom in Balance** — cerita utama memberi arah, sementara eksplorasi dan aktivitas sampingan memberi kebebasan dan ruang untuk bermain dengan cara sendiri.
 
@@ -47,7 +47,7 @@ Pemain diharapkan merasa sebagai petualang yang:
 3. Menambang, mengumpulkan, berburu, atau menyelesaikan aktivitas.
 4. Kembali ke camp, rumah, settlement, atau workstation.
 5. Crafting, memperbaiki, upgrade, menyimpan loot, dan menyiapkan loadout.
-6. Membuka area, quest, cerita, kemampuan, serta tantangan baru.
+6. Menemukan area, rute, quest, cerita, kemampuan, serta tantangan baru; akses geografis tidak menunggu story flag.
 7. Membuat keputusan yang mengubah hubungan, sin alignment, dan kondisi dunia.
 8. Mengulangi loop dengan akses dan kemampuan yang semakin luas.
 
@@ -55,39 +55,43 @@ Pemain diharapkan merasa sebagai petualang yang:
 
 ## 3. Genre dan Struktur Dunia
 
-### Hybrid Sandbox + Action RPG
+### Hybrid Open-World Sandbox + Action RPG
 
-Game tidak dibatasi sebagai level side-scrolling linear. Dunia terdiri dari wilayah yang saling terhubung dan dapat dieksplorasi dengan kebebasan sandbox.
+Seven Sins menggunakan dunia 2D side-scrolling yang saling terhubung, bukan rangkaian level linear. Pemain bebas menjelajah, menggali, membangun, bertarung, dan menemukan cerita dengan urutan sendiri.
 
-Fitur sandbox yang direncanakan:
-- Dunia berbasis tile/grid.
-- Pemain dapat menggali dan menghancurkan blok yang memang ditandai dapat dihancurkan.
+**Aturan open-world utama:**
+- Semua 20 region dan keenam kerajaan dapat dicapai sejak awal permainan.
+- Tidak ada level gate, story gate, invisible wall, atau kunci wilayah untuk menutup rute utama.
+- Recommended level hanya memberi gambaran risiko; musuh memiliki tantangan dunia yang dirancang, bukan otomatis mengikuti level pemain.
+- Boss dapat ditemukan dan ditantang kapan saja. Pemain boleh sequence-break dengan konsekuensi.
+- Story trigger mengubah dialog, event, kondisi lingkungan, dan ending availability, bukan akses peta.
+- Syarat quest/reward tertentu dapat tetap ada, tetapi tidak boleh menutup jalur geografis utama.
+
+### Fitur sandbox
+- Dunia berbasis tile/grid dengan perubahan terrain yang persisten.
+- Pemain dapat menggali dan menghancurkan blok yang ditandai breakable.
 - Pemain dapat menempatkan blok, platform, dekorasi, dan komponen bangunan.
-- Resource gathering dan crafting.
-- Area bawah tanah, gua, jalur rahasia, dan ruang tersembunyi.
-- Pembangunan camp atau tempat tinggal.
-- Penyimpanan item dan workstation.
-- Dunia persisten yang menyimpan perubahan pemain.
+- Resource gathering, crafting, camp, rumah, chest, dan workstation.
+- Area bawah tanah, gua, jalur rahasia, underwater cave, dan ruang tersembunyi.
+- Dunia terbagi ke region dan chunk agar bagian yang jauh tidak harus diproses bersamaan.
 
-Fitur Action RPG yang direncanakan:
+### Fitur Action RPG
 - Combat real-time side-scrolling.
-- Weapon class, combo, charged attack, skill, dan status effect.
-- Boss, mini-boss, dungeon, dan encounter khusus.
+- Weapon class, combo, charged attack, skill, status effect, dan sin synergy.
+- World boss, kingdom boss, THE FIVE, dan Draven.
 - Story quest, side quest, companion quest, serta branching choices.
 - Equipment progression dan build berdasarkan senjata serta sin aktif.
 
-### Struktur dunia: authored + procedural
+### World generation dan struktur region
 
-Pendekatan yang dituju adalah **hybrid world generation**:
-- Identitas kerajaan, landmark, kota, dungeon utama, karakter penting, dan lokasi cerita dirancang secara authored agar narasi tetap terkontrol.
-- Variasi terrain, gua, resource nodes, encounter sampingan, dan sebagian area eksplorasi dapat dibuat secara procedural atau seeded.
-- Sistem chunk digunakan agar dunia besar tidak harus dimuat sekaligus.
-- Seed dan data world disimpan agar dunia yang sama dapat dimuat kembali.
-
-Batas antara area authored dan procedural akan diputuskan melalui prototype world generation.
+Pendekatan yang dituju adalah **authored world + procedural variation**:
+- Geografi makro, enam kerajaan, landmark, kota, dungeon utama, karakter penting, dan lokasi cerita ditata secara authored.
+- Variasi terrain, gua, resource nodes, encounter sampingan, dan sebagian area eksplorasi dapat dibuat secara procedural/seeded.
+- Chunk streaming menjaga performa pada world yang luas.
+- Seed dan perubahan world disimpan agar world yang sama dapat dimuat kembali.
+- Target 20 region dan luas konseptual sekitar 15.000 km² dijelaskan lebih lengkap di [WORLD_BUILDING.md](WORLD_BUILDING.md).
 
 ### Perspektif dan kontrol
-
 - Perspektif: 2D side-scrolling.
 - Gerak dasar: A/D atau Arrow Keys.
 - Lompat: Space.
@@ -104,41 +108,51 @@ Kontrol harus dapat dikonfigurasi pada tahap polishing.
 
 ## 4. Dunia dan World Building
 
-### Aethermoor
+### Aethermoor — Aethermoor Unbound
 
-Aethermoor dulunya merupakan dunia fantasi yang indah. Kini dunia tersebut mengalami kerusakan akibat **The Great Fracture**, retakan realitas yang menyebarkan **Void Essence** dan korupsi.
+Aethermoor adalah dunia fantasi yang terkoyak oleh **The Great Fracture**, retakan realitas yang menyebarkan **Void Essence** dan korupsi. Pemain memulai di Whispering Glade dalam region Whispering Woods. Dua puluh region dunia terhubung dan dapat dijelajahi sejak awal.
 
 ### Enam kerajaan utama
 
-| Kerajaan | Ras utama | Identitas wilayah dan filosofi |
+| Kerajaan | Ras utama | Identitas wilayah |
 |---|---|---|
-| Sylvaen'thal | Elf | Hutan abadi, isolasionis, ahli sihir, dan sangat menjaga tradisi |
-| Drakemoor | Half-Dragon | Pegunungan vulkanik, militeristik, dan menjunjung kehormatan |
-| Khazad-Dûm | Dwarf | Kerajaan bawah tanah, industri, pertambangan, dan rune engineering |
-| Nosferatum | Vampire | Kastil bayangan, aristokrasi, politik, dan perjanjian darah |
-| Grob'thak | Goblin | Rawa dan gua, perdagangan, teknologi mesiu, dan rekayasa |
-| Umbra-Vale | Dark Elf | Kerajaan tersembunyi, spionase, dan dualisme |
+| Sylvaen'thal | Elf | Hutan abadi, sihir, tradisi, Sacred Grove |
+| Drakemoor | Half-Dragon | Pegunungan vulkanik, klan naga, Dragon Peaks |
+| Khazad-Dûm | Dwarf | Pertambangan, kota bawah tanah, rune engineering |
+| Nosferatum | Vampire | Kastil, aristokrasi, graveyard, underworld |
+| Grob'thak | Goblin | Rawa, gua, perdagangan, teknologi mesiu |
+| Umbra-Vale | Dark Elf | Kerajaan tersembunyi, spionase, bayangan |
 
-**Catatan konsistensi:** penulisan nama kerajaan dwarf distandarkan menjadi **Khazad-Dûm**. Nama lain yang pernah tertulis sebagai "Khadaz-Dûm" dianggap typo dan tidak digunakan dalam dokumen baru.
+Enam kerajaan wajib diselesaikan pada jalur cerita utama normal, tetapi seluruhnya bisa dikunjungi sejak spawn dan urutan kunjungannya bebas.
 
-### Ras sampingan dan wandering factions
+### Nama wilayah dan konsistensi
+- Nama kanonis kerajaan Elf adalah **Sylvaen'thal**; “Sylvaen'thas” merupakan typo lama.
+- **Dragon Peaks** adalah subregion eksplorasi dalam wilayah Drakemoor.
+- Whispering Glade, Mirror Lake, Whispering Falls, Deep Woods, dan Underwater Cave berada di region **Whispering Woods**.
+- Forest of Whispers dipakai sebagai istilah payung opening chapter/vertical slice.
+- The Scar dan Void Throne adalah bagian dari wilayah Great Fracture, bukan kerajaan baru.
 
-- Orc — klan barbar yang memiliki kode kehormatan.
+### Ras sampingan dan wandering groups
+- Orc — klan barbar dengan kode kehormatan.
 - Hobbit — komunitas petani damai dan informan.
 - Troll — penjaga jembatan dan pemberi teka-teki.
 - Dark Elf Rebels — kelompok eksil dengan agenda sendiri.
 
-### Rancangan area awal
+### Spawn dan vertical slice
 
-Prototype pertama berfokus pada **Forest of Whispers**. Area ini menjadi vertical slice untuk menguji:
-- Permukaan hutan.
-- Satu jalur gua bawah tanah.
-- Satu lokasi settlement atau desa kecil.
+Prototype awal menggunakan **Whispering Glade** sebagai spawn point di tepi Mirror Lake, dalam Whispering Woods. Forest of Whispers tetap menjadi nama payung vertical slice, yang mencakup:
+- Whispering Glade dan tepi Mirror Lake.
+- Whispering Woods dan Deep Woods.
+- Whispering Falls dan waterfall cave.
+- Satu jalur Underwater Cave.
+- Satu lokasi settlement/desa.
 - Satu area rahasia.
-- Satu mini-boss atau boss awal.
-- Sumber daya dasar, chest, lore, dan NPC.
+- Satu encounter musuh/boss awal.
+- Resource, chest, lore, dan NPC.
 
-Area kerajaan lain masuk setelah fondasi world system terbukti stabil.
+### Sumber utama world design
+
+Daftar 20 region, recommended level, peta/rute, danger zones, death system, story triggers, boss discovery, fast travel, mount, serta penempatan NPC/companion ditulis terperinci di [WORLD_BUILDING.md](WORLD_BUILDING.md).
 
 ---
 
@@ -213,26 +227,32 @@ MC tiba di Aethermoor bersama empat manusia lain. Kelimanya memperoleh anugerah 
 ### Struktur tiga act
 
 **ACT 1 — Awakening**
-- MC bangun sendirian di **Forest of Whispers** dan diserang Void Beast.
-- Insiden pertama memperkenalkan ancaman Void serta kemunculan tujuh suara di dalam diri MC.
-- MC bertemu Aria dan mempelajari informasi awal tentang The Great Fracture.
-- Chapter awal memberi pilihan membantu desa Hobbit atau merampok mereka.
-- Enam kandidat companion diperkenalkan selama perjalanan Act 1.
-- Forest of Whispers adalah lokasi pembuka. Status politik/geografisnya—misalnya wilayah kerajaan, perbatasan, atau kawasan tersendiri—belum diputuskan.
+- MC bangun di Whispering Glade, di tepi Mirror Lake dalam Whispering Woods.
+- Opening encounter memperkenalkan Void Beast dan tujuh suara dalam diri MC.
+- Aria dapat ditemui setelah encounter awal; pemain boleh melewati pertemuan tersebut.
+- Pemain dapat langsung menjelajah ke semua arah, termasuk ke region berbahaya seperti The Scar.
+- Pemain dapat bertemu NPC, menyelesaikan Missing Hunter, menemukan Crossroads, dan menjelajah sebelum mengikuti cerita utama.
+- Chapter pembuka memperkenalkan pilihan membantu desa Hobbit atau merampoknya.
+- Enam companion dapat ditemukan melalui wilayah dan quest personal masing-masing.
 
 **ACT 2 — Fractured Alliances**
-- **Keputusan pemain: keenam kerajaan utama wajib dikunjungi dalam satu playthrough.** Ini menggantikan rancangan awal yang hanya menyebut kunjungan ke tiga dari enam kerajaan.
-- Enam kerajaan yang harus dikunjungi adalah Sylvaen'thal, Drakemoor, Khazad-Dûm, Nosferatum, Grob'thak, dan Umbra-Vale.
-- Konfrontasi dengan Draven dan hubungan dengan empat manusia terpilih lainnya berkembang sepanjang Act 2.
-- Pemain mulai menentukan pendekatan terhadap The Great Fracture: Restore the Fracture, Seal the Fracture, atau Become the Fracture.
-- Plot twist Act 2 tetap menjadi persyaratan cerita: salah satu manusia terpilih ternyata merupakan agen Fracture sejak awal. Identitas karakter dan rangkaian petunjuknya belum ditentukan.
-- Urutan kunjungan yang fleksibel, tiga kerajaan fokus aliansi, serta pembagian chapter panjang/ringkas adalah **proposal desain yang menunggu persetujuan pemain**, bukan canon yang sudah dikunci.
+- Keenam kerajaan utama wajib diselesaikan pada jalur cerita utama normal: Sylvaen'thal, Drakemoor, Khazad-Dûm, Nosferatum, Grob'thak, dan Umbra-Vale.
+- Semua kerajaan bisa dikunjungi sejak awal; tidak ada urutan kunjungan geografis yang dipaksakan.
+- Draven Confrontation dipicu setelah pemain mengunjungi tiga kerajaan mana pun dan kembali ke Crossroads.
+- Pemain melanjutkan konflik kerajaan, hubungan companion, dan petunjuk mengenai empat manusia terpilih lainnya.
+- Story flags mencatat kunjungan dan penyelesaian konflik setiap kerajaan. Kunjungan awal lebih cepat dari urutan chapter tetap valid.
+- Plot twist bahwa salah satu manusia terpilih adalah agen Fracture sejak awal tetap menjadi reveal utama Act 2. Identitas dan rangkaian petunjuk harus dirancang pada narrative design.
+- Pemain mulai menentukan pendekatan terhadap The Great Fracture: Restore, Seal, atau Become.
 
 **ACT 3 — The Last Sin**
-- Pemain menuju Void Throne untuk menghadapi konsekuensi The Great Fracture.
-- Final battle atau final choice dipengaruhi alignment, pilihan cerita, hubungan companion, dan hasil perjalanan di enam kerajaan.
-- **Reveal utama dari konsep asli:** MC sebenarnya adalah kesadaran asli Aethermoor yang terpecah. Menyelamatkan dunia berkaitan dengan menyatukan kembali kesadaran tersebut.
-- Pilihan terakhir menentukan apakah MC memulihkan, menyegel, atau menjadi bagian dari Fracture.
+- Act 3 mengarah ke The Scar dan Void Throne.
+- Event formal Draven Final pada jalur normal dipicu setelah tiga anggota THE FIVE dikalahkan.
+- The Scar, Void Throne, dan Forgotten Isle dapat dijelajahi lebih awal; event cerita tidak mengunci region.
+- Draven dapat ditemukan dan ditantang melalui sequence break.
+- Jika Draven dikalahkan sebelum setup cerita normal, permainan dapat melewati sebagian beat naratif dan menghasilkan penyelesaian yang lebih singkat/berbeda. Ini adalah konsekuensi sequence break, bukan soft-lock.
+- Jalur campaign penuh menyelesaikan enam kingdom story flags sebelum resolusi penuh Act 3.
+- Final battle/final choice dipengaruhi alignment, keputusan cerita, hubungan companion, kondisi kerajaan, dan hasil perjalanan pemain.
+- Reveal utama tetap dipertahankan: MC sebenarnya adalah kesadaran asli Aethermoor yang terpecah; menyelamatkan dunia berkaitan dengan menyatukan kembali kesadaran tersebut.
 
 
 
@@ -253,17 +273,17 @@ Syarat berikut berasal dari prompt konsep asli. Nilai ambang dan prioritas kondi
    - Epilog awal menyebut companion dapat mati atau dijadikan budak.
 
 3. **The Eternal Balance — True/Neutral Ending**
-   - Syarat konsep: Moral Compass antara -20 hingga +20, tujuh sin seimbang, memilih Seal the Fracture, memiliki minimal satu companion, dan memperoleh Item of Balance melalui side quest ras sampingan.
+   - Syarat konsep: Moral Compass antara -20 hingga +20, tujuh sin seimbang, memilih Seal the Fracture, merekrut minimal tiga companion, dan memperoleh Item of Balance melalui side quest ras sampingan (mengikuti worldbuilding terbaru).
    - MC tidak mengorbankan diri dan hidup abadi sebagai penjaga ambang antara tujuh dosa.
    - Epilog awal menyebut companion menjadi "tujuh penjaga baru".
 
-**Catatan konsistensi:** syarat Evil Ending menggunakan kondisi OR yang berpotensi bertabrakan dengan syarat Good/True Ending. Selain itu, frasa "tujuh penjaga baru" perlu diselaraskan dengan batas maksimal tiga companion yang dapat direkrut. Kedua hal tersebut dicatat untuk persetujuan, bukan diubah sepihak.
+**Catatan konsistensi:** syarat Evil Ending menggunakan kondisi OR yang berpotensi bertabrakan dengan syarat Good/True Ending. Frasa "tujuh penjaga baru" masih perlu diselaraskan dengan MC dan roster enam companion; interpretasi finalnya belum dikunci.
 
 
 
 ## 7. Companion System
 
-Maksimal tiga companion dapat direkrut dalam satu playthrough dari enam kandidat.
+Enam companion dapat direkrut dalam satu playthrough jika pemain menyelesaikan syarat personal quest masing-masing. Recruitment bersifat opsional. Jumlah companion yang dapat aktif mengikuti pemain pada satu waktu (active party slots) belum ditetapkan.
 
 | Companion | Ras / Peran | Tema hubungan |
 |---|---|---|
@@ -677,7 +697,7 @@ Keputusan teknis/desain dapat ditutup bertahap pada milestone terkait.
 6. Setiap fitur baru harus mempertimbangkan integrasi dengan sistem yang sudah ada.
 7. Milestone dinyatakan selesai berdasarkan acceptance criteria dan pengujian, bukan hanya karena kode berhasil dibuat.
 
-**Dokumen ini adalah baseline desain versi 0.5.** Spesifikasi weapon/loot v3.0 sudah diintegrasikan sebagai referensi konten terbaru; proposal desain dan pertanyaan yang belum disetujui tetap ditandai secara eksplisit.
+**Dokumen ini adalah baseline desain versi 0.6.** Worldbuilding Aethermoor Unbound v1.0 menjadi sumber utama peta, akses region, bahaya, death/waypoint, story trigger, dan penempatan NPC. Spesifikasi weapon/loot v3.1 tetap menjadi sumber utama roster serta progression senjata.
 
 ## Riwayat Revisi
 
@@ -685,3 +705,4 @@ Keputusan teknis/desain dapat ditutup bertahap pada milestone terkait.
 - **v0.3:** Audit terhadap prompt asli; memulihkan reveal identitas MC, memperjelas spesifikasi pilihan dialog dan ending sumber, menandai ketidaksesuaian aturan sebagai keputusan yang menunggu persetujuan.
 - **v0.4:** Mengintegrasikan WEAPON_LOOT_DESIGN.md versi 3.0 sebagai referensi konten terbaru: 15 SS, 10 SSS, 5 L, THE FIVE, curse, drop table, dan progression.
 - **v0.5:** Menetapkan jalur first-L melalui Warden, urutan The Paradox tanpa circular dependency, mapping boss-area yang disetujui, loot roll pipeline tiga lapis, dan guardrails efek senjata ekstrem.
+- **v0.6:** Mengintegrasikan Aethermoor Unbound: 20 region, enam kerajaan dapat dijelajahi sejak spawn, recommended danger levels, sequence breaking, death/Memory Echo, story triggers, boss discovery, fast travel, mount, dan enam companion opsional.
