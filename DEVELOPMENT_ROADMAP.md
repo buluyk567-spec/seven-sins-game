@@ -1,7 +1,7 @@
 # SEVEN SINS: The Fractured Soul
 ## Development Roadmap
 
-**Versi:** 0.2 — Revisi Struktur Enam Kerajaan  
+**Versi:** 0.3 — Concept Audit & Baseline Lock  
 **Status:** Draft kerja  
 **Acuan desain:** `GDD.md`  
 **Metode:** Modular development, milestone-based, vertical slice first
@@ -57,6 +57,9 @@ Pekerjaan:
 - Tentukan naming convention dan aturan import/export module.
 - Siapkan branch utama dan aturan commit.
 - Tentukan cara menjalankan game secara lokal.
+- Bandingkan GDD dengan prompt sumber dan catat inkonsistensi.
+- Buat/selesaikan DESIGN_REVIEW.md untuk keputusan kreatif yang memerlukan persetujuan pemain.
+- Pisahkan keputusan yang sudah disetujui, proposal, dan hal yang belum diputuskan.
 - Buat daftar risiko dan open decisions.
 
 Acceptance criteria:
@@ -64,6 +67,8 @@ Acceptance criteria:
 - README menjelaskan status, cara menjalankan, dan dokumen penting.
 - Game dapat dibuka melalui development server lokal.
 - Keputusan teknis yang belum diuji tetap dicatat, bukan diasumsikan.
+- Tidak ada konten cerita, karakter, kingdom, item, enemy, atau mekanisme baru yang dikunci tanpa persetujuan pemain.
+- Pertanyaan kreatif penting dari DESIGN_REVIEW.md sudah disetujui atau secara eksplisit ditunda oleh pemain.
 
 **Output:** project skeleton dan dokumentasi kerja.
 
@@ -451,4 +456,5 @@ Urutan pekerjaan setelah dokumen ini disepakati:
 
 ## Riwayat Revisi
 
-- **v0.2:** Mengubah cakupan Act 2 dari kunjungan tiga dari enam kerajaan menjadi kunjungan wajib ke seluruh enam kerajaan dalam satu playthrough. Tiga kerajaan dipilih sebagai fokus questline aliansi mendalam; tiga lainnya tetap memiliki chapter utama ringkas. M8 dan M10 diperbarui dengan acceptance criteria yang sesuai.
+- **v0.2:** Mengubah cakupan Act 2 menjadi kunjungan wajib ke seluruh enam kerajaan dalam satu playthrough. Skema tiga kerajaan fokus aliansi dicatat sebagai proposal.
+- **v0.3:** Menambahkan tahap audit konsep pada M0, persetujuan desain sebagai gate, dan sinkronisasi GDD dengan prompt sumber.
