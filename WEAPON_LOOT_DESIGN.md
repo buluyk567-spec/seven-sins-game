@@ -1,9 +1,9 @@
 # SEVEN SINS: The Fractured Soul
 ## Weapon & Loot Design Specification
 
-**Versi desain:** 3.0 — Expanded SS/SSS/L  
+**Versi desain:** 3.1 — Progression & Balance Rules Approved  
 **Sumber:** Konsep senjata dan loot yang diberikan pemain pada percakapan ini.  
-**Status:** Spesifikasi konten terbaru; angka damage, cooldown, drop rate, dan level boss belum dianggap final sebelum playtest.  
+**Status:** Spesifikasi konten terbaru; aturan progression P1–P5 sudah disetujui. Angka damage, cooldown, drop rate, level boss, dan tuning tetap perlu playtest.  
 **Arsitektur:** Data senjata/loot akan diimplementasikan secara modular; dokumen ini bukan instruksi untuk membuat satu file HTML.
 
 > **Catatan sinkronisasi:** Struktur campaign yang sudah disepakati mengharuskan pemain mengunjungi keenam kerajaan dalam satu playthrough. Karena itu, label progression Act 2 yang pada catatan sumber tertulis "3 kingdoms" diselaraskan menjadi "all 6 kingdoms". Rincian reward dan angka lain dipertahankan sesuai konsep yang diberikan.
@@ -231,8 +231,9 @@ DISTRIBUSI RANK (updated):
 ═══════════════════════════════════════
 
 ⚠️ BALANCE NOTE:
-Masing-masing L weapon punya CURSE berat. Dan ada 5 "L-Tier Boss" 
-( THE FIVE ) yang setara. Jadi L ≠ auto-god-mode.
+Masing-masing L weapon punya CURSE berat. Ada 5 L-Tier Boss bernama THE FIVE.
+THE WARDEN OF EDEN menjadi pengecualian untuk first-L weapon; empat boss lainnya ditantang setelah pemain memperoleh EDEN'S END. THE DEVOURER menjadi gate terakhir untuk THE PARADOX.
+L ≠ auto-god-mode.
 
 ─── BLADE (1) ───
 
@@ -242,8 +243,8 @@ Masing-masing L weapon punya CURSE berat. Dan ada 5 "L-Tier Boss"
    Active: Godslayer — one-shot non-boss / 1000 dmg boss (60s CD)
    Transform: Godslayer Mode — atk spd x3 (30s, once per run)
    CURSE: HP max -20%, companions can't heal you
-   Source: Defeat Draven no-hit + moral ±10 + companions alive 
-           + "Song of the Seven" 7/7 + "Troll Riddle Key"
+   Unlock path: Defeat Draven without being hit + Moral Compass within ±10 + required companion survival condition + "Song of the Seven" 7/7 + "Troll Riddle Key" + all Elf treasure.
+   First-L reward: Defeat THE WARDEN OF EDEN; reward guaranteed.
 
 ─── BLUNT (1) ───
 
@@ -286,9 +287,8 @@ Masing-masing L weapon punya CURSE berat. Dan ada 5 "L-Tier Boss"
    Active: Paradox — rewind time 5s (undo any mistake) (90s CD)
    Transform: Apotheosis — become anything (MC becomes boss-tier for 20s, once per run)
    CURSE: MC HP drain 2%/s, sin meter fluctuates wildly (random debuff every 10s)
-   Source: Defeat ALL 5 L-Tier Bosses + have all 5 L-weapons...
-           wait, that's impossible. Alternative: defeat Draven with PARADOX FRAGMENT
-           (from 5 L-Bosses) + moral ±0 (perfect balance) + all companions at max loyalty
+   Source: Defeat THE DEVOURER after obtaining the other four L weapons: EDEN'S END, TITAN'S LAST WORD, SPEAR OF DESTINY, and CODEX OF GENESIS.
+   Reward: THE PARADOX (guaranteed).
 
 ═══════════════════════════════════════
 👑 BAGIAN 4 — THE FIVE (L-TIER BOSSES)
@@ -354,10 +354,10 @@ setara L-tier yang masing-masing counter 1 L weapon.
 
 ─── THE FIVE BALANCE ───
 - L weapon = power setara 1 dari THE FIVE
-- Player harus punya L weapon untuk lawan THE FIVE dengan fair
-- Tapi THE FIVE muncul SETELAH player dapat L weapon pertama (via Draven)
-- Setelah kalahkan THE FIVE, hanya DRAVEN FINAL FORM yang lebih kuat
-- Draven Final Form = HP 100,000, DMG 600, setara 2x THE FIVE
+- Player must own at least one L weapon before challenging the remaining four THE FIVE bosses; THE WARDEN OF EDEN is the only first-L exception.
+- THE WARDEN OF EDEN is the first-L exception and is unlocked through the Eden's End prerequisite path; after obtaining EDEN'S END, the other four THE FIVE encounters become eligible subject to their individual counter-weapon and area requirements.
+- THE DEVOURER is the final L-weapon gate and requires the other four L weapons before its encounter/reward can be completed. After THE FIVE, only DRAVEN FINAL FORM is stronger.
+- Draven Final Form = HP 100,000, DMG 600, setara 2x THE FIVE.
 
 ═══════════════════════════════════════
 ⚖️ BAGIAN 5 — L WEAPON CURSE SYSTEM
@@ -445,8 +445,8 @@ ACT 3 (Void Throne):
 - Start Act 3: 2-3 SS weapon
 - Mid Act 3: 1 SSS weapon (side quest)
 - Late Act 3: 
-  * 1 L weapon (dari Draven no-hit)
-  * 2-3 L weapons (dari THE FIVE)
+  * First L weapon: EDEN'S END from THE WARDEN OF EDEN after completing the Draven no-hit and related access prerequisites.
+  * Up to 4 additional L weapons from the remaining THE FIVE; THE PARADOX is the final reward after the other four L weapons are owned.
   * 3-5 SSS weapons (kalau rajin)
 
 Perfect run: 
@@ -455,8 +455,144 @@ Perfect run:
 - All 15 SS weapons
 - Ending: TRUE (dengan syarat moral & companion)
 
+
 ═══════════════════════════════════════
-✅ CHECKLIST EXPANSION v3.0
+⚖️ BAGIAN 8 — APPROVED L-WEAPON PROGRESSION
+═══════════════════════════════════════
+
+Aturan P1 dan P2 yang telah disetujui:
+
+1. THE WARDEN OF EDEN adalah pengecualian untuk aturan first-L weapon.
+2. Jalur membuka THE WARDEN OF EDEN mempertahankan syarat yang tertulis pada konsep sumber:
+   - Defeat Draven without being hit.
+   - Moral Compass berada dalam rentang ±10.
+   - Companion survival condition terpenuhi.
+   - "Song of the Seven" lengkap 7/7.
+   - Memiliki "Troll Riddle Key".
+   - Memenuhi syarat all Elf treasure yang tercantum pada lokasi Warden.
+3. Setelah Warden dikalahkan, EDEN'S END diberikan sebagai guaranteed first L weapon.
+4. Setelah memperoleh EDEN'S END, pemain dapat menantang empat boss L lain, dengan tetap memenuhi syarat area dan counter weapon masing-masing:
+   - THE TITAN: TITAN'S FIST harus equipped.
+   - THE UNMOVED: LONGINUS harus equipped.
+   - THE NAMELESS: CODEX OF THE VOID harus equipped.
+   - THE DEVOURER: pemain harus sudah memiliki empat L weapon lainnya.
+5. THE DEVOURER adalah gate terakhir untuk L weapon dan memberikan THE PARADOX sebagai guaranteed reward setelah prasyarat empat L weapon terpenuhi.
+6. Urutan tiga boss non-Devourer (THE TITAN, THE UNMOVED, THE NAMELESS) dapat disesuaikan oleh pemain setelah syarat masing-masing terpenuhi. THE DEVOURER tetap menjadi penyelesaian terakhir untuk koleksi lima L weapon.
+
+Alur koleksi L weapon:
+
+Draven no-hit + access prerequisites
+→ THE WARDEN OF EDEN
+→ EDEN'S END
+→ THE TITAN / THE UNMOVED / THE NAMELESS (sesuai urutan yang memenuhi syarat)
+→ total empat L weapon
+→ THE DEVOURER
+→ THE PARADOX
+→ lengkap lima L weapon.
+
+Pernyataan lama yang mewajibkan seluruh lima L weapon sebelum mengalahkan THE DEVOURER dianggap digantikan oleh urutan ini agar tidak terjadi circular dependency.
+
+═══════════════════════════════════════
+🗺️ BAGIAN 9 — APPROVED BOSS-AREA MAPPING
+═══════════════════════════════════════
+
+Pemetaan lokasi P3 yang telah disetujui:
+
+| Nama area/lokasi | Region induk |
+|---|---|
+| Dragon Peaks | Drakemoor |
+| Dwarf Deepest Forge / Deepest Mine | Khazad-Dûm |
+| Vampire Underworld / Vampire Graveyard / Vampire Castle | Nosferatum |
+| Elf Forest / Elf Sacred Grove | Sylvaen'thal |
+| Dark Elf area | Umbra-Vale |
+| Fracture Zone | Zona/ruang khusus yang terkait dengan Great Fracture, bukan kerajaan baru |
+| Void Dimension | Dimensi khusus yang terkait dengan Great Fracture, bukan kerajaan baru |
+
+Ocean/Serpent Zone dan Hidden Library belum dipetakan. Keduanya tetap menjadi open decision dan tidak dianggap sebagai kerajaan atau region baru sebelum disetujui.
+
+═══════════════════════════════════════
+🎲 BAGIAN 10 — APPROVED LOOT ROLL PIPELINE
+═══════════════════════════════════════
+
+Aturan P4 yang telah disetujui:
+
+Loot ditentukan melalui tiga lapisan:
+
+LAPISAN 1 — LOOT SOURCE
+- Sistem menentukan sumber reward: Common Chest, Hidden Chest, Secret Vault, Boss Drop, Legendary Relic, quest reward, atau sumber lain yang telah ditentukan.
+- Jenis sumber memilih reward pool yang boleh digunakan.
+
+LAPISAN 2 — WEAPON RANK POOL
+- Untuk weapon drop acak biasa, gunakan tabel khusus berdasarkan sumber/chest:
+  - Common Chest: E 70%, D 25%, C 5%.
+  - Hidden Chest: D 50%, C 35%, B 15%.
+  - Boss Drop umum: C 40%, B 40%, A 20%.
+  - Secret Vault: B 40%, A 40%, S 20%.
+  - Legendary Chest: A 50%, S 30%, SS 20%.
+- Tabel rank khusus tersebut menjadi override untuk jenis sumber yang bersangkutan; jangan melakukan roll tabel rank global dan tabel chest secara berurutan untuk satu weapon drop.
+- Distribusi umum E–S dari bagian awal dokumen hanya menjadi fallback untuk weapon drop yang tidak memiliki tabel sumber khusus:
+  - E 40%, D 25%, C 18%, B 10%, A 5%, S 1.5%.
+  - Sisa 0.5% berarti tidak ada weapon drop dari roll fallback tersebut.
+- Roster SS/SSS/L yang berasal dari boss atau quest khusus tidak dimasukkan sebagai hasil random dari tabel fallback E–S.
+
+LAPISAN 3 — SIGNATURE / GUARANTEED REWARD
+- Boss atau quest yang secara eksplisit mencantumkan signature weapon reward memberikan senjata tersebut secara guaranteed saat kondisi kemenangan/prasyarat terpenuhi.
+- Signature reward tidak melakukan random weapon-rank roll untuk menentukan apakah senjata utamanya keluar.
+- Bonus loot lain dari encounter yang sama dapat menggunakan pool yang sesuai, selama tidak menggandakan signature reward.
+- Reward quest/ending penting tidak boleh hilang akibat random roll.
+
+CHEST RARITY (30% Common, 40% Uncommon, 20% Rare, 9% Epic, 1% Legendary):
+- Jika tabel rarity chest dari konsep lama tetap digunakan, tabel tersebut hanya menentukan kualitas/rarity loot non-weapon atau kategori bonus loot.
+- Tabel rarity chest tidak di-roll lagi untuk menentukan rank weapon apabila rank weapon sudah ditentukan oleh tabel khusus chest.
+- Jangan mencampurkan rarity label dan weapon rank sebagai dua roll yang tidak punya definisi.
+
+═══════════════════════════════════════
+🛡️ BAGIAN 11 — APPROVED EXTREME-WEAPON RULES
+═══════════════════════════════════════
+
+Aturan P5 yang telah disetujui:
+
+1. INSTANT KILL
+   - Instant kill boleh bekerja pada musuh biasa/non-boss sesuai deskripsi senjata.
+   - Boss tidak dapat dikalahkan dengan satu efek instant-kill generik. Boss mengikuti HP, phase, immunity window, dan encounter rules yang dirancang.
+   - Efek execute seperti Harvest tetap dapat memberikan payoff besar sesuai syarat HP target, tetapi tidak menghapus aturan boss.
+
+2. DEFENSE IGNORE / ARMOR PENETRATION
+   - Efek ignore defense tetap memberi keuntungan damage yang signifikan.
+   - Efek ini tidak melewati scripted immunity, puzzle barrier, phase gate, atau mekanik khusus encounter.
+   - Boss tetap dapat menerima damage sesuai angka skill dan aturan encounter yang diuji.
+
+3. TERRAIN DESTRUCTION
+   - Efek penghancur terrain hanya berlaku pada tile/blok yang ditandai breakable.
+   - Tidak dapat menghancurkan collision boundary, arena gate, landmark yang dilindungi, struktur quest penting, atau tile yang dibutuhkan untuk progression.
+   - Perubahan terrain yang sah harus mengikuti world persistence rules.
+
+4. CREATE / SPAWN OBJECT
+   - Efek penciptaan objek hanya dapat membuat objek dari katalog yang diizinkan.
+   - Tidak dapat membuat quest item, unique relic, boss, NPC penting, atau reward yang melewati syarat unlock.
+   - Objek yang dibuat tetap mengikuti aturan placement, inventory, dan persistence.
+
+5. TIME REWIND
+   - Rewind lima detik berlaku pada state combat yang memang dicatat oleh sistem.
+   - Tidak dapat mengulang quest, menggandakan loot/currency, membatalkan reward yang sudah diklaim, atau memutar balik save/world progression.
+   - Sistem hanya mengembalikan state pertarungan yang aman untuk di-rewind.
+
+6. REMOVE / DISABLE SKILL
+   - Pengurangan skill slot atau penguncian skill adalah debuff sementara selama durasi yang ditentukan.
+   - Tidak boleh menghapus skill permanen pemain, boss, atau NPC.
+   - Boss boleh memiliki skill yang dinonaktifkan sementara hanya jika encounter design menyatakan efek tersebut dapat diterapkan.
+
+7. BOSS DAMAGE / ONE-SHOT
+   - Deskripsi angka boss damage pada weapon tetap dicatat sebagai rancangan.
+   - Efek one-shot pada non-boss tidak otomatis berlaku pada boss.
+   - Damage besar terhadap boss tetap diperbolehkan sesuai nilai skill yang dirancang, tetapi tidak boleh melewati phase gate atau scripted invulnerability.
+
+Aturan ini menjaga identitas senjata tetap kuat tanpa merusak quest state, world progression, atau struktur boss encounter.
+
+═══════════════════════════════════════
+
+═══════════════════════════════════════
+✅ CHECKLIST EXPANSION v3.1
 ═══════════════════════════════════════
 
 ✅ SS expanded: 3 → 15 weapons
