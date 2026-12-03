@@ -1,0 +1,73 @@
+# PROJECT CONTEXT — SEVEN SINS: THE FRACTURED SOUL
+
+**Project version:** v0.001 — Project Foundation  
+**Repository:** https://github.com/buluyk567-spec/seven-sins-game
+
+Read this first when continuing the project in a new conversation. It summarizes project status and navigation; it does not override detailed design documents or implemented source.
+
+## Overview
+Single-player 2D pixel-art side-scrolling dark fantasy; hybrid sandbox and Action RPG. Aethermoor has 20 main regions and six kingdoms, all geographically accessible from the beginning. Recommended levels communicate danger and are not access requirements.
+
+## Source-of-truth order
+1. Current implemented source and data.
+2. DECISIONS.md for approved project/technical decisions.
+3. GDD.md, WORLD_BUILDING.md, and WEAPON_LOOT_DESIGN.md for their respective design areas.
+4. DESIGN_REVIEW.md for unresolved conflicts and questions; do not silently treat these as approved.
+5. PROJECT_CONTEXT.md, TASK_BOARD.md, and CHANGELOG.md for status/navigation only.
+
+Inspect the latest main branch commit and file tree before editing. Report conflicts between authoritative sources rather than silently changing an established rule.
+
+## Current milestone: v0.001 — Project Foundation
+Structure and bootstrap foundation only:
+- Modular repository/source layout.
+- Project continuity documents.
+- index.html entry point and minimal foundation screen.
+- Native JavaScript ES-module bootstrap.
+- Reserved folders for data, state, systems, render, UI, assets, tests, and tools.
+
+Not implemented: entity schema, validator, gameplay, renderer, save system, region streaming, content catalogs, maps, sprites, animation, audio, or build pipeline. The foundation screen is not a playable game.
+
+## Architecture principles
+- **Data:** static definitions of content (weapons, enemies, region layouts, dialogs, quests).
+- **State:** mutable playthrough facts (player stats, owned item instances, opened chests, defeated bosses, recruited companions, story flags).
+- **Systems:** executable rules that read data/state and update state.
+- **Core:** startup and shared runtime coordination.
+- **Render:** drawing, camera, sprites, animation, visual effects.
+- **UI:** HUD, menus, dialogs, inventory, loading screens.
+- **Assets:** non-code media.
+
+Source remains modular under src/ and uses native ES modules. index.html is the browser entry point. A future build may generate a single distributable HTML file, but generated output is not editable source. No engine, framework, bundler, or third-party dependency is locked in v0.001.
+
+Regions are independent content modules. Sub-areas and chunks are distinct concepts. Runtime region/chunk content may unload when no longer needed, but persistent world facts must survive and be restored on reload. Camera culling, chunk loading, asset lifecycle, and region unloading are separate responsibilities. Loading screens are acceptable between regions.
+
+Keep project version, schema version, and save-format version separate. When save data is introduced, define explicit migration before breaking old saves.
+
+## Canonical constraints to preserve
+- 2D pixel-art side-scrolling dark fantasy, hybrid sandbox + Action RPG, single-player.
+- All 20 main regions and six kingdoms are accessible from the beginning; recommended levels are guidance, not gates.
+- Story triggers affect story/world state, not geographic access.
+- Six companions may all be recruited in one playthrough.
+- Active companion party slot count is unresolved. Do not reintroduce the old maximum of three recruited companions.
+- Current World Building direction requires at least three recruited companions for the True Ending; preserve other unresolved ending details.
+- Preserve approved weapon/loot progression P1–P5 and L-tier reward requirements. Boss access and reward prerequisites are separate.
+- Do not guess unresolved design details; consult GDD and DESIGN_REVIEW.md.
+
+## Main references
+GDD.md; WORLD_BUILDING.md; WEAPON_LOOT_DESIGN.md; DEVELOPMENT_ROADMAP.md; DESIGN_REVIEW.md; DECISIONS.md; TASK_BOARD.md; CHANGELOG.md.
+
+## Next milestone: v0.002 — Entity Schema & Validation
+Review the source documents, then define entity contracts, fields, constraints, IDs, relationships, and validation. Expected domains: Player, Sins, Weapon definition/instance, Item definition/instance, Enemy, Boss, Companion definition/state, Region, Sub-area, Chunk, Waypoint, Chest, NPC, Dialog, Choice, Quest, Ending, and save metadata.
+
+Keep unresolved questions unresolved, especially active party slot count, Sin Meter versus Sin Alignment/Dominance, and ending-condition conflicts.
+
+## New-conversation handoff
+1. Inspect latest main commit and repository tree.
+2. Read PROJECT_CONTEXT.md, CHANGELOG.md, DECISIONS.md, and TASK_BOARD.md.
+3. Read design documents relevant to the next task.
+4. Inspect current implementation before editing.
+5. Continue from TASK_BOARD.md without repeating completed work.
+6. Preserve approved rules and keep undecided items unresolved.
+7. Update source/docs, changelog, task board, and context when status changes.
+8. Commit and verify resulting files and commit.
+
+**Last documented milestone:** v0.001 — Project Foundation.
