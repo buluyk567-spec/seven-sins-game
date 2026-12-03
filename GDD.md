@@ -2,7 +2,7 @@
 ## Game Design Document (GDD)
 
 **Dokumen:** GDD  
-**Versi:** 0.3 — Audit Konsep Inti  
+**Versi:** 0.4 — Weapon & Loot v3.0 Integrated  
 **Status:** Draft kerja; menjadi acuan desain untuk prototype  
 **Genre:** 2D Pixel-Art Side-Scrolling Sandbox Action RPG  
 **Mode utama:** Single-player  
@@ -350,7 +350,7 @@ Setiap keluarga musuh dapat memiliki pola berbeda. Boss membutuhkan telegraph se
 
 ### Weapon categories
 
-Enam kategori besar:
+Enam kategori senjata:
 1. Blade.
 2. Blunt.
 3. Polearm.
@@ -358,14 +358,20 @@ Enam kategori besar:
 5. Magic.
 6. Exotic.
 
-Daftar prompt saat ini memiliki sekitar 50 archetype/variasi senjata. Jumlah final dan moveset per senjata belum dikunci. Target awal adalah membuat beberapa senjata representatif yang menunjukkan perbedaan kategori dan sinergi sebelum memperbanyak roster.
+### Weapon rank dan roster terbaru
 
-### Weapon rank
+Spesifikasi weapon/loot v3.0 menjadi referensi konten utama:
+- 15 senjata rank SS.
+- 10 senjata rank SSS.
+- 5 senjata rank L.
+- Lima L-Tier Boss yang disebut **THE FIVE**.
+- Rincian senjata rank E hingga S, daftar efek, sumber reward, drop table, dan progression disimpan di [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md).
 
-Urutan rank yang direncanakan:
-**E → D → C → B → A → S → SS → SSS → L**
+Rincian rank E, D, C, B, A, dan S mengikuti distribusi pada dokumen weapon v3.0. Nilai stat, chance, cooldown, level boss, serta efek ekstrem seperti instant kill, ignore defense, revive, time rewind, atau penghancuran terrain adalah angka dan konsep rancangan pemain yang masih perlu diuji. Dokumen tidak menganggapnya sudah balanced atau final secara implementasi.
 
-Setiap rank dapat memengaruhi stat, trait, slot enchant, kemampuan, dan efek visual. Detail damage multiplier, drop rate, upgrade cost, serta batas per run harus melalui balancing. Angka di prompt sumber dianggap rancangan awal, bukan angka final.
+Dokumen lama [prompts/03-weapon-and-loot.md](prompts/03-weapon-and-loot.md) dipertahankan sebagai arsip versi sebelumnya; jika ada perbedaan roster atau rank, spesifikasi v3.0 adalah referensi yang lebih baru.
+
+
 
 ### Sin synergy
 
@@ -386,17 +392,13 @@ Efek harus diuji agar tidak ada satu sin yang selalu menjadi pilihan terbaik.
 
 ### Referensi detail weapon dan loot
 
-Rincian nama senjata, daftar archetype, contoh senjata per kerajaan, rank, drop table, sin synergy, companion loot perks, chest, key items, dan material tetap disimpan dalam dokumen sumber [prompts/03-weapon-and-loot.md](prompts/03-weapon-and-loot.md). Dokumen tersebut adalah referensi konten; keputusan arsitektur aktif tetap mengikuti GDD modular ini, bukan instruksi lama yang meminta satu file HTML.
+Rincian lengkap 15 senjata SS, 10 SSS, 5 L, lima boss THE FIVE, weapon curse, source reward, drop table, rank distribution, dan progression path berada di [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md). File tersebut adalah spesifikasi konten weapon/loot versi 3.0.
 
-Enam kategori senjata yang dirancang:
-1. Blade.
-2. Blunt.
-3. Polearm.
-4. Ranged.
-5. Magic.
-6. Exotic.
+Dokumen sumber lama [prompts/03-weapon-and-loot.md](prompts/03-weapon-and-loot.md) tetap disimpan sebagai arsip, bukan referensi utama ketika terdapat perbedaan dengan spesifikasi v3.0.
 
-Sembilan rank yang dirancang: E, D, C, B, A, S, SS, SSS, dan L. Angka damage, drop rate, upgrade cost, durability, serta peluang fusion pada dokumen sumber masih merupakan nilai rancangan awal dan belum dianggap hasil balancing final.
+Enam kategori senjata yang digunakan tetap Blade, Blunt, Polearm, Ranged, Magic, dan Exotic. Seluruh angka balancing pada spesifikasi v3.0 berstatus rancangan dan harus diuji sebelum diimplementasikan sebagai nilai final.
+
+
 
 ### Chest access tiers
 
@@ -643,9 +645,10 @@ Keputusan teknis/desain dapat ditutup bertahap pada milestone terkait.
 6. Setiap fitur baru harus mempertimbangkan integrasi dengan sistem yang sudah ada.
 7. Milestone dinyatakan selesai berdasarkan acceptance criteria dan pengujian, bukan hanya karena kode berhasil dibuat.
 
-**Dokumen ini adalah baseline desain versi 0.3.** Konsep asli tetap menjadi sumber; proposal desain dan pertanyaan yang belum disetujui ditandai secara eksplisit.
+**Dokumen ini adalah baseline desain versi 0.4.** Spesifikasi weapon/loot v3.0 sudah diintegrasikan sebagai referensi konten terbaru; proposal desain dan pertanyaan yang belum disetujui tetap ditandai secara eksplisit.
 
 ## Riwayat Revisi
 
 - **v0.2:** Menetapkan keenam kerajaan sebagai destinasi wajib dalam satu playthrough. Usulan tiga kerajaan fokus aliansi serta status Forest of Whispers masih menunggu persetujuan.
 - **v0.3:** Audit terhadap prompt asli; memulihkan reveal identitas MC, memperjelas spesifikasi pilihan dialog dan ending sumber, menandai ketidaksesuaian aturan sebagai keputusan yang menunggu persetujuan.
+- **v0.4:** Mengintegrasikan WEAPON_LOOT_DESIGN.md versi 3.0 sebagai referensi konten terbaru: 15 SS, 10 SSS, 5 L, THE FIVE, curse, drop table, dan progression.
