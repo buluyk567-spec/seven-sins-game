@@ -5,6 +5,7 @@
 **Sumber:** Konsep senjata dan loot yang diberikan pemain pada percakapan ini.  
 **Status:** Spesifikasi konten terbaru; aturan progression P1–P5 sudah disetujui. Angka damage, cooldown, drop rate, level boss, dan tuning tetap perlu playtest.  
 **Arsitektur:** Data senjata/loot akan diimplementasikan secara modular; dokumen ini bukan instruksi untuk membuat satu file HTML.
+**World integration:** Lokasi boss mengikuti [WORLD_BUILDING.md](WORLD_BUILDING.md). Boss dapat ditemukan/didekati sejak awal; reward conditions tidak menjadi geographic access gate.
 
 > **Catatan sinkronisasi:** Struktur campaign yang sudah disepakati mengharuskan pemain mengunjungi keenam kerajaan dalam satu playthrough. Karena itu, label progression Act 2 yang pada catatan sumber tertulis "3 kingdoms" diselaraskan menjadi "all 6 kingdoms". Rincian reward dan angka lain dipertahankan sesuai konsep yang diberikan.
 
@@ -508,7 +509,7 @@ Pemetaan lokasi P3 yang telah disetujui:
 | Fracture Zone | Zona/ruang khusus yang terkait dengan Great Fracture, bukan kerajaan baru |
 | Void Dimension | Dimensi khusus yang terkait dengan Great Fracture, bukan kerajaan baru |
 
-Ocean/Serpent Zone dan Hidden Library belum dipetakan. Keduanya tetap menjadi open decision dan tidak dianggap sebagai kerajaan atau region baru sebelum disetujui.
+Ocean/Serpent Zone dan Hidden Library belum dipetakan secara spesifik. Broken Sea, Sunken Isles, dan Coral Abyss adalah region open-world yang sudah ada, tetapi hubungan tepatnya dengan Serpent Zone belum ditetapkan. Hidden Library juga belum memiliki region induk. Keduanya tetap open decision, bukan kerajaan baru.
 
 ═══════════════════════════════════════
 🎲 BAGIAN 10 — APPROVED LOOT ROLL PIPELINE
