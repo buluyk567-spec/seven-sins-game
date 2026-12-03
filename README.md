@@ -14,12 +14,13 @@ Proyek game **2D pixel-art dark fantasy** dengan gameplay **hybrid Sandbox + Act
 
 - [Game Design Document (GDD)](GDD.md) — visi, gameplay, dunia, cerita, karakter, sistem, dan keputusan desain.
 - [Development Roadmap](DEVELOPMENT_ROADMAP.md) — milestone, acceptance criteria, testing, dan urutan pengerjaan.
-- [Prompt referensi weapon & loot](prompts/03-weapon-and-loot.md) — arsip konsep sumber dan rincian awal weapon/loot. Instruksi single-file HTML di dalam prompt lama sudah digantikan oleh keputusan arsitektur modular pada GDD.
+- [Weapon & Loot Design](WEAPON_LOOT_DESIGN.md) — spesifikasi weapon system v3.0: 15 SS, 10 SSS, 5 L, THE FIVE, curse, drop table, dan progression.
+- [Prompt weapon & loot versi lama](prompts/03-weapon-and-loot.md) — arsip konsep terdahulu; bukan referensi utama jika berbeda dari v3.0.
 - [Design Review](DESIGN_REVIEW.md) — daftar konflik/ketidakjelasan konsep yang menunggu persetujuan.
 
 ## Status saat ini
 
-**Tahap: Tahap 1 — Audit dan finalisasi konsep inti.**
+**Tahap: Tahap 1 — Audit konsep inti dan integrasi spesifikasi weapon/loot v3.0.**
 
 Repository saat ini berisi dokumentasi konsep. Implementasi game belum dimulai. Engine/rendering (native Canvas atau Phaser) akan dipilih setelah prototype teknis kecil diuji.
 
