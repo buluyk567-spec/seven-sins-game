@@ -1,7 +1,7 @@
 # SEVEN SINS: The Fractured Soul
 ## Development Roadmap
 
-**Versi:** 0.5 — Approved Weapon Progression & Loot Rules  
+**Versi:** 0.6 — Aethermoor Unbound World Integration  
 **Status:** Draft kerja  
 **Acuan desain:** `GDD.md`  
 **Metode:** Modular development, milestone-based, vertical slice first
@@ -209,32 +209,36 @@ Acceptance criteria:
 
 ## M6 — Vertical Slice: Forest of Whispers
 
-**Tujuan:** menghasilkan potongan game pertama yang terasa seperti permainan utuh.
+**Tujuan:** menghasilkan potongan open-world pertama yang terasa seperti permainan utuh.
 
 Konten target:
-- Forest of Whispers.
-- Permukaan hutan dan satu jalur gua.
-- Satu area rahasia.
-- Satu NPC dan dialog bercabang.
-- Satu quest sederhana.
-- Satu musuh biasa dan satu mini-boss/boss awal.
+- Whispering Glade sebagai spawn di tepi Mirror Lake, dalam Whispering Woods.
+- Lingkungan sekitar: Whispering Woods, Whispering Falls, Deep Woods, dan akses underwater cave.
+- Empat arah eksplorasi dari spawn terbuka; salah satu rute memperlihatkan bahaya The Scar.
+- Character movement, camera, tile collision, dan pixel-perfect rendering.
+- Gathering dan block interaction.
+- Inventory sederhana.
+- Satu senjata melee dan satu ranged atau skill.
+- Satu sin yang bisa digunakan dengan benar, sementara struktur mendukung tujuh sin.
+- Satu musuh biasa dan satu encounter boss/mini-boss.
+- Satu NPC dengan dialog dan pilihan.
 - Satu common chest dan satu hidden chest.
-- Resource gathering dan crafting dasar.
-- Satu senjata melee, satu alternatif serangan, dan satu skill sin.
+- Satu waypoint dan respawn test.
 - Save/load untuk world dan player.
 
 Acceptance criteria:
-- Pemain dapat memulai dari menu, bermain, menyelesaikan tujuan, dan kembali ke menu.
-- Eksplorasi, mining/building, combat, loot, dan dialog terhubung dalam satu loop.
+- Pemain dapat memulai di Whispering Glade dan bergerak ke semua rute lokal tanpa story/level gate.
+- Recommended level hanya informasi; tidak menghentikan pemain memasuki wilayah berbahaya.
+- Eksplorasi, mining/building, combat, loot, dialog, dan world persistence terhubung dalam satu loop.
 - Pilihan dialog mengubah state yang dapat diamati.
-- Save/load mengembalikan posisi, inventory, world changes, dan quest flags utama.
+- Save/load mengembalikan posisi, inventory, world changes, waypoint, dan quest flags utama.
 - Tidak ada blocker bug yang membuat vertical slice tidak dapat diselesaikan.
 
-**Gate:** jangan memperluas ke enam kerajaan sebelum vertical slice ini stabil dan menyenangkan untuk dimainkan.
+**Quality checkpoint internal:** jangan memperluas implementasi ke semua region sebelum vertical slice stabil dan menyenangkan untuk dimainkan. Ini checkpoint produksi, bukan world gate di dalam game.
 
-**Output:** playable vertical slice versi pertama.
+**Output:** playable open-world vertical slice versi pertama.
 
----
+
 
 ## M7 — Narrative & Companion Systems
 
@@ -265,33 +269,38 @@ Acceptance criteria:
 
 ## M8 — World Expansion
 
-**Tujuan:** memperluas dunia secara bertahap sampai keenam kerajaan dapat dikunjungi dan dibedakan secara gameplay.
+**Tujuan:** membangun Aethermoor sebagai satu jaringan open-world dengan 20 region utama dan enam kerajaan yang dapat dijelajahi sejak awal.
 
 Pekerjaan:
-- Biome definitions.
-- Surface/underground layers.
-- Procedural terrain variation atau seeded generation.
-- Authored landmarks dan story locations.
-- Resource distribution per biome.
-- Enemy spawn rules per area.
-- Hidden rooms, traversal puzzles, dan secrets.
-- Kingdom region streaming dengan chunk.
-- Buat region dan identitas gameplay untuk keenam kerajaan: Sylvaen'thal, Drakemoor, Khazad-Dûm, Nosferatum, Grob'thak, dan Umbra-Vale.
-- Tetapkan minimal satu lokasi cerita utama dan satu konflik/encounter signature untuk setiap kerajaan.
-- Pisahkan konten wajib chapter kerajaan dari questline fokus aliansi dan aktivitas opsional.
-- Map/journal area discovery.
+- Buat world map dan region connectivity berdasarkan [WORLD_BUILDING.md](WORLD_BUILDING.md).
+- Buat data definition untuk 20 region, sub-area, recommended level, danger rating, dan ambient profile.
+- Buat route connectivity tanpa level/story gate.
+- Implementasikan surface/underground layers serta underwater/vertical traversal sesuai prototype.
+- Implementasikan authored landmarks dan story locations.
+- Implementasikan procedural terrain variation atau seeded generation untuk area yang cocok.
+- Implementasikan resource distribution per biome.
+- Implementasikan enemy spawn rules dengan level wilayah yang dirancang, bukan player-level scaling.
+- Implementasikan visual/audio danger telegraph.
+- Implementasikan The Scar Outer/Heart dan Void Throne sebagai nested area/landmark, bukan region kerajaan tambahan.
+- Buat region dan identitas gameplay untuk enam kerajaan.
+- Implementasikan world state changes setelah story triggers.
+- Implementasikan death recovery: 20% gold drop, corpse run, Memory Echo, dan “Sangat Dekat” boss learning assist.
+- Implementasikan waypoint, checkpoint, fast travel restriction, dan mount.
+- Implementasikan region discovery/journal dan boss memory.
 
 Acceptance criteria:
-- Area baru dapat ditambahkan melalui data/config dan modul area, bukan rewrite world system.
-- Seed menghasilkan world variation yang bisa direproduksi.
-- Landmark cerita tetap berada pada lokasi yang dirancang.
-- Resource dan enemy mengikuti aturan biome.
-- Perpindahan area tidak merusak world state atau save data.
-- Keenam region kerajaan memiliki identitas visual, resource, faksi/NPC, dan encounter yang dapat dibedakan.
-- Setiap kerajaan dapat dikunjungi dan dikunjungi kembali tanpa kehilangan state.
-- Forest of Whispers tetap menjadi area pembuka/perbatasan netral dan tidak dihitung sebagai salah satu dari enam kerajaan.
+- 20 region dapat diakses dan terkoneksi melalui jalur dunia; tidak ada invisible wall atau story flag yang menutup akses region utama.
+- Keenam kerajaan dapat dikunjungi dari awal dan dapat dikunjungi ulang tanpa kehilangan state.
+- Recommended level dan danger rating memberi informasi tanpa menjadi syarat masuk.
+- Dunia menyampaikan bahaya melalui visual, audio, NPC, dan environment.
+- Enemy level tidak otomatis mengikuti level pemain.
+- Story trigger mengubah world state/cerita tetapi tidak mengunci peta.
+- Kematian hanya menjatuhkan gold sesuai aturan; inventory dan quest progress tetap.
+- Waypoint, respawn, dan fast travel konsisten terhadap world state.
+- Save/load mempertahankan perubahan terrain, discovered region, waypoint, mount/quest state, dan story flags.
+- 20 region dan luas 15.000 km² tetap menjadi target desain; skala teknis final ditentukan dari profiling/prototype.
 
-**Output:** enam region kerajaan yang dapat dijelajahi secara bertahap, dengan Forest of Whispers sebagai area awal dan referensi vertical slice.
+**Output:** world map Aethermoor yang tersambung, terbuka, persisten, dan dapat dieksplorasi secara bebas.
 
 
 
@@ -335,36 +344,37 @@ Acceptance criteria:
 
 ## M10 — Acts, Choices & Endings
 
-**Tujuan:** mengintegrasikan keseluruhan narasi utama dan memastikan semua enam kerajaan hadir dalam satu playthrough.
+**Tujuan:** mengintegrasikan main story dengan world yang terbuka dan menerima sequence break.
 
 Pekerjaan:
-- Act 1 lengkap dengan Forest of Whispers sebagai wilayah pembuka netral.
-- Enam chapter cerita utama kerajaan: Sylvaen'thal, Drakemoor, Khazad-Dûm, Nosferatum, Grob'thak, dan Umbra-Vale.
-- Rancang urutan kunjungan yang fleksibel sesuai progression dan akses cerita.
-- Pemain menentukan tiga kerajaan sebagai fokus aliansi utama yang memperoleh questline lebih dalam.
-- Tiga kerajaan lainnya tetap memiliki chapter wajib, konflik, keputusan, reward, dan konsekuensi cerita yang lebih ringkas.
-- Pastikan hasil keputusan dari semua kerajaan tersimpan sebagai world/story state.
-- Empat manusia terpilih dan konflik mereka.
-- Draven confrontation.
+- Act 1 lengkap dengan Whispering Glade/Whispering Woods sebagai opening region.
+- Event Awakening dan pertemuan awal Aria yang dapat dilewati.
+- First Fracture Report melalui interaksi NPC di kerajaan.
+- Meeting Kaizo di Crossroads.
+- Draven Confrontation setelah tiga kingdom visited flags dan pemain kembali ke Crossroads.
+- Story response The Scar setelah Draven confrontation, tanpa membuka akses geografis baru.
+- Enam kingdom story flags dan konflik utama di semua kerajaan.
+- Urutan kunjungan kerajaan fleksibel.
+- Event formal Draven Final setelah tiga THE FIVE dikalahkan pada jalur normal.
+- Pastikan Draven, The Scar, Void Throne, Forgotten Isle, dan boss dapat ditemukan lebih awal untuk sequence breaking.
+- Story response untuk victory terlalu dini agar tidak menyebabkan soft-lock.
 - Plot twist Fracture agent dengan foreshadowing dari beberapa kerajaan.
 - Jalur Restore, Seal, Become.
-- Seven Keys dan lore collection.
-- Void Throne dan Act 3.
+- True Ending eligibility diperiksa berdasarkan syarat tanpa mengunci Forgotten Isle secara geografis.
 - Good, Evil, dan True/Balance ending.
-- Epilog berdasarkan companion, keputusan, dan kondisi aliansi keenam kerajaan.
+- Epilog berdasarkan companion, keputusan, dan kondisi enam kerajaan.
 
 Acceptance criteria:
-- Cerita dapat diselesaikan dari Act 1 hingga ending.
-- **Semua enam kerajaan dikunjungi dalam satu playthrough**, bukan hanya tiga dari enam.
-- Pemain dapat memilih tiga kerajaan untuk jalur aliansi yang lebih mendalam tanpa menghilangkan chapter utama tiga kerajaan lainnya.
-- Keputusan penting memiliki konsekuensi yang konsisten.
-- Kondisi masing-masing kerajaan memengaruhi bantuan, akses, atau situasi final Act 3.
-- Ending ditentukan oleh state yang dapat dilacak dan diuji.
-- Setiap ending memiliki syarat yang dapat dipenuhi secara wajar.
-- Story flags tidak hilang setelah save/load.
-- Minimal satu playthrough penuh dapat diuji tanpa softlock.
+- Cerita normal dapat diselesaikan dari Act 1 hingga ending dengan semua enam kingdom story flags.
+- Keenam kerajaan dapat dikunjungi dalam urutan apa pun dan tidak memiliki geographic/story access gate.
+- Draven confrontation trigger dapat berjalan setelah tiga kerajaan dikunjungi.
+- Story trigger tidak mengasumsikan pemain selalu datang dalam urutan yang sama.
+- Boss atau landmark yang ditemukan lebih awal tidak membuat quest state soft-lock.
+- Sequence-break early boss victory menghasilkan state/ending yang valid, meski dapat melewati beat cerita atau epilog kerajaan yang belum diselesaikan.
+- Kondisi enam kerajaan, companion, ending, dan story flags tetap tersimpan setelah save/load.
+- Minimal satu playthrough normal dan satu sequence-break path dapat diuji.
 
-**Output:** main story playable dari awal sampai akhir, dengan enam kerajaan sebagai bagian wajib perjalanan dan tiga jalur aliansi fokus yang dipilih pemain.
+**Output:** main story lengkap yang terintegrasi dengan open world dan mendukung urutan eksplorasi non-linear.
 
 
 
@@ -471,3 +481,4 @@ Urutan pekerjaan setelah dokumen ini disepakati:
 - **v0.3:** Menambahkan tahap audit konsep pada M0, persetujuan desain sebagai gate, dan sinkronisasi GDD dengan prompt sumber.
 - **v0.4:** Menambahkan integrasi spesifikasi weapon/loot v3.0 ke M9, termasuk roster SS/SSS/L, THE FIVE, curse, drop source, dan progression testing.
 - **v0.5:** Mengunci jalur first-L, The Paradox sebagai L weapon kelima, tiga lapisan loot, mapping lokasi boss yang disetujui, dan guardrails efek weapon ekstrem.
+- **v0.6:** Menambahkan Aethermoor Unbound v1.0 ke M6, M8, M10: 20 region, open access, danger feedback, death/Memory Echo, story triggers non-gating, boss sequence breaks, waypoint, mount, dan companion roster.
