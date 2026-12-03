@@ -1,7 +1,7 @@
 # SEVEN SINS: The Fractured Soul
 ## Development Roadmap
 
-**Versi:** 0.4 — Weapon & Loot v3.0 Integrated  
+**Versi:** 0.5 — Approved Weapon Progression & Loot Rules  
 **Status:** Draft kerja  
 **Acuan desain:** `GDD.md`  
 **Metode:** Modular development, milestone-based, vertical slice first
@@ -303,7 +303,10 @@ Pekerjaan:
 - Implementasikan enam kategori weapon berdasarkan [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md): Blade, Blunt, Polearm, Ranged, Magic, Exotic.
 - Implementasikan data rank E hingga L, dengan roster target 15 SS, 10 SSS, dan 5 L.
 - Implementasikan weapon traits, active skill, transform, curse, durability, synergy, dan enchant sesuai spesifikasi yang sudah diuji.
-- Implementasikan lima L-Tier Boss THE FIVE dan reward/prerequisite masing-masing setelah progression gate diselesaikan.
+- Implementasikan lima L-Tier Boss THE FIVE mengikuti urutan progression yang sudah disetujui: Warden of Eden sebagai first-L exception; Titan, Unmoved, dan Nameless setelah EDEN'S END; Devourer sebagai gate terakhir The Paradox.
+- Validasi prasyarat counter weapon dan akses area untuk setiap L-Tier Boss.
+- Terapkan tiga lapisan loot: source selection, weapon-rank pool override, dan signature/guaranteed reward.
+- Terapkan guardrails untuk instant kill, defense ignore, terrain destruction, object creation, time rewind, dan temporary skill disable.
 - Implementasikan upgrade, repair, dan fusion melalui data/config.
 - Implementasikan armor/accessory.
 - Implementasikan loot tables, chest tiers, boss drop, legendary relic, dan reward sources.
@@ -321,6 +324,10 @@ Acceptance criteria:
 - Lima boss THE FIVE mempunyai encounter, counter/weakness, akses, dan reward yang dapat diselesaikan tanpa progression deadlock.
 - Semua L weapon curse berfungsi dan trade-off-nya dapat dirasakan pemain.
 - Seluruh kondisi unlock dan source reward dapat diuji melalui checklist progression.
+- Pemain dapat memperoleh L weapon pertama dari Warden sebelum melawan empat L boss lainnya.
+- The Devourer tidak memiliki prerequisite yang membutuhkan reward-nya sendiri; empat L weapon lain harus dapat diperoleh terlebih dahulu.
+- Loot roll tidak menerapkan tabel rank global dan tabel chest sebagai dua roll beruntun untuk satu weapon drop.
+- Efek ekstrem tidak dapat melewati quest gates, duplicate reward, atau merusak protected world state.
 
 **Output:** progression system yang dapat mendukung konten Act 1 dan Act 2.
 
@@ -463,3 +470,4 @@ Urutan pekerjaan setelah dokumen ini disepakati:
 - **v0.2:** Mengubah cakupan Act 2 menjadi kunjungan wajib ke seluruh enam kerajaan dalam satu playthrough. Skema tiga kerajaan fokus aliansi dicatat sebagai proposal.
 - **v0.3:** Menambahkan tahap audit konsep pada M0, persetujuan desain sebagai gate, dan sinkronisasi GDD dengan prompt sumber.
 - **v0.4:** Menambahkan integrasi spesifikasi weapon/loot v3.0 ke M9, termasuk roster SS/SSS/L, THE FIVE, curse, drop source, dan progression testing.
+- **v0.5:** Mengunci jalur first-L, The Paradox sebagai L weapon kelima, tiga lapisan loot, mapping lokasi boss yang disetujui, dan guardrails efek weapon ekstrem.
