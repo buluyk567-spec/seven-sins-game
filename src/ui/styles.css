@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #111018;
+  color: #f3edf8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --surface-border: rgba(218, 196, 236, 0.16);
+  --muted: #aaa1b7;
+  --accent: #c6a4ed;
+}
+
+* { box-sizing: border-box; }
+html, body { min-width: 320px; min-height: 100%; margin: 0; }
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 10%, rgba(105, 64, 145, 0.2), transparent 55%),
+    linear-gradient(145deg, #111018 0%, #171421 55%, #100f16 100%);
+}
+
+.app-root {
+  display: grid;
+  min-height: 100vh;
+  padding: 28px;
+  place-items: center;
+}
+
+.foundation-card {
+  width: min(100%, 680px);
+  padding: clamp(28px, 6vw, 56px);
+  border: 1px solid var(--surface-border);
+  border-radius: 20px;
+  background: linear-gradient(155deg, rgba(35, 29, 47, 0.96), rgba(24, 21, 32, 0.96));
+  box-shadow: 0 28px 100px rgba(0, 0, 0, 0.38);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 18px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+.foundation-card h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.8rem, 9vw, 5.2rem);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.subtitle {
+  margin: 14px 0 30px;
+  color: #d5c9e2;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 3vw, 1.35rem);
+  letter-spacing: 0.12em;
+}
+
+.status { margin: 0; color: var(--muted); font-size: 0.98rem; line-height: 1.7; }
+.version { margin: 26px 0 0; color: #837a91; font-size: 0.72rem; letter-spacing: 0.04em; }
+.foundation-card--error { border-color: rgba(248, 113, 113, 0.4); }
+.foundation-card--error .eyebrow { color: #fca5a5; }
+
+@media (max-width: 480px) {
+  .app-root { padding: 16px; }
+  .foundation-card { border-radius: 16px; }
+}
