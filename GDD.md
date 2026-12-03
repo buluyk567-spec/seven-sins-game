@@ -2,7 +2,7 @@
 ## Game Design Document (GDD)
 
 **Dokumen:** GDD  
-**Versi:** 0.2 — Revisi Struktur Enam Kerajaan  
+**Versi:** 0.3 — Audit Konsep Inti  
 **Status:** Draft kerja; menjadi acuan desain untuk prototype  
 **Genre:** 2D Pixel-Art Side-Scrolling Sandbox Action RPG  
 **Mode utama:** Single-player  
@@ -213,51 +213,53 @@ MC tiba di Aethermoor bersama empat manusia lain. Kelimanya memperoleh anugerah 
 ### Struktur tiga act
 
 **ACT 1 — Awakening**
-- MC terbangun di **Forest of Whispers**, wilayah perbatasan liar yang berada di luar kedaulatan resmi enam kerajaan. Forest of Whispers adalah area pembuka, bukan kerajaan ketujuh dan bukan pengganti kunjungan ke salah satu dari enam kerajaan.
-- Pertemuan pertama dengan Void Beast memperkenalkan ancaman The Great Fracture dan dasar combat.
-- Tujuh suara mulai terdengar; pemain diperkenalkan pada switching kepribadian secara bertahap.
-- MC bertemu Aria dan mempelajari gambaran awal tentang Great Fracture serta keberadaan enam kerajaan.
-- Pemain menghadapi keputusan awal: membantu desa Hobbit atau merampoknya. Keputusan ini menjadi pengenalan Moral Compass, bukan penentu ending secara langsung.
-- Companion mulai diperkenalkan melalui pertemuan dan petunjuk awal.
-- Act berakhir ketika jalur perjalanan menuju wilayah enam kerajaan terbuka.
+- MC bangun sendirian di **Forest of Whispers** dan diserang Void Beast.
+- Insiden pertama memperkenalkan ancaman Void serta kemunculan tujuh suara di dalam diri MC.
+- MC bertemu Aria dan mempelajari informasi awal tentang The Great Fracture.
+- Chapter awal memberi pilihan membantu desa Hobbit atau merampok mereka.
+- Enam kandidat companion diperkenalkan selama perjalanan Act 1.
+- Forest of Whispers adalah lokasi pembuka. Status politik/geografisnya—misalnya wilayah kerajaan, perbatasan, atau kawasan tersendiri—belum diputuskan.
 
 **ACT 2 — Fractured Alliances**
-- Pemain **wajib mengunjungi keenam kerajaan dalam satu playthrough**: Sylvaen'thal, Drakemoor, Khazad-Dûm, Nosferatum, Grob'thak, dan Umbra-Vale.
-- Urutan kunjungan dibuat fleksibel sejauh progression, akses wilayah, dan kebutuhan cerita memungkinkan. Pemain tidak dipaksa mengikuti satu urutan linear yang sama pada setiap playthrough.
-- Setiap kerajaan memiliki minimal satu chapter cerita utama yang wajib dimainkan. Chapter tersebut memperkenalkan konflik lokal, lokasi atau landmark khas, NPC/faksi penting, satu keputusan bermakna, serta reward atau petunjuk yang relevan terhadap Great Fracture.
-- Dari enam kerajaan tersebut, pemain dapat menentukan **tiga kerajaan sebagai fokus aliansi utama**. Tiga pilihan ini mendapatkan questline lebih dalam, rangkaian keputusan faksi tambahan, peluang interaksi companion yang lebih banyak, eksplorasi tambahan, dan konsekuensi politik yang lebih besar.
-- Tiga kerajaan yang tidak dipilih sebagai fokus aliansi tetap dikunjungi dan tetap memiliki chapter cerita utama, konflik, keputusan, serta kontribusi terhadap jalan cerita. Kontennya lebih ringkas, bukan dihilangkan.
-- Pilihan, urutan kunjungan, dan hasil penyelesaian chapter memengaruhi hubungan kerajaan dengan MC, akses resource, bantuan, kondisi wilayah, dan dukungan potensial pada Act 3.
-- Konflik dengan Draven berkembang sepanjang perjalanan, bukan hanya muncul pada satu pertemuan.
-- Petunjuk tentang manusia terpilih yang menjadi agen Fracture tersebar di beberapa kerajaan. Plot twist diungkap setelah pemain memiliki cukup konteks; pengungkapannya tidak boleh bergantung hanya pada tiga kerajaan fokus.
-- Menjelang akhir Act 2, pemain semakin jelas menentukan pendekatan terhadap Fracture: Restore, Seal, atau Become.
+- **Keputusan pemain: keenam kerajaan utama wajib dikunjungi dalam satu playthrough.** Ini menggantikan rancangan awal yang hanya menyebut kunjungan ke tiga dari enam kerajaan.
+- Enam kerajaan yang harus dikunjungi adalah Sylvaen'thal, Drakemoor, Khazad-Dûm, Nosferatum, Grob'thak, dan Umbra-Vale.
+- Konfrontasi dengan Draven dan hubungan dengan empat manusia terpilih lainnya berkembang sepanjang Act 2.
+- Pemain mulai menentukan pendekatan terhadap The Great Fracture: Restore the Fracture, Seal the Fracture, atau Become the Fracture.
+- Plot twist Act 2 tetap menjadi persyaratan cerita: salah satu manusia terpilih ternyata merupakan agen Fracture sejak awal. Identitas karakter dan rangkaian petunjuknya belum ditentukan.
+- Urutan kunjungan yang fleksibel, tiga kerajaan fokus aliansi, serta pembagian chapter panjang/ringkas adalah **proposal desain yang menunggu persetujuan pemain**, bukan canon yang sudah dikunci.
 
 **ACT 3 — The Last Sin**
-- Setelah chapter utama keenam kerajaan diselesaikan, pemain membuka perjalanan menuju Void Throne.
-- Konsekuensi pilihan, hubungan companion, kondisi keenam kerajaan, kingdom resources, dan pengumpulan lore bertemu dalam persiapan akhir.
-- Kerajaan yang memiliki hubungan baik atau aliansi kuat dapat memberi bantuan, akses, informasi, atau keuntungan tertentu. Kerajaan yang diabaikan secara politik atau dirugikan dapat menolak bantuan, meminta syarat, atau mendukung pihak lain.
-- Final battle atau final choice menyesuaikan kondisi playthrough, termasuk sin dominance, Moral Compass, companion, item penting, dan hasil keputusan di enam kerajaan.
-- Kebenaran tentang hubungan MC dan Aethermoor terungkap dan menjadi dasar pilihan terakhir pemain.
-
-**Aturan struktur kerajaan per playthrough**
-- Enam kerajaan adalah destinasi wajib cerita utama, bukan enam opsi yang hanya tiga di antaranya pernah dikunjungi.
-- Tiga kerajaan fokus aliansi adalah pilihan kedalaman konten dan konsekuensi, bukan pilihan untuk melewati kerajaan lain.
-- Setiap kerajaan harus memiliki identitas visual, konflik, karakter/faksi, aktivitas eksplorasi, reward, dan hasil state yang berbeda.
-- Perbedaan durasi antara chapter fokus dan chapter ringkas harus tetap terasa wajar; chapter ringkas tidak boleh terasa seperti sekadar kunjungan formal.
-
-**Plot twist yang belum dikunci:** identitas manusia terpilih yang menjadi agen Fracture harus diputuskan saat narrative design. Petunjuk, foreshadowing, motivasi, dan dampaknya wajib dirancang agar twist terasa masuk akal, bukan kejutan mendadak.
+- Pemain menuju Void Throne untuk menghadapi konsekuensi The Great Fracture.
+- Final battle atau final choice dipengaruhi alignment, pilihan cerita, hubungan companion, dan hasil perjalanan di enam kerajaan.
+- **Reveal utama dari konsep asli:** MC sebenarnya adalah kesadaran asli Aethermoor yang terpecah. Menyelamatkan dunia berkaitan dengan menyatukan kembali kesadaran tersebut.
+- Pilihan terakhir menentukan apakah MC memulihkan, menyegel, atau menjadi bagian dari Fracture.
 
 
 
 ### Tiga ending
 
-1. **The Sage's Sacrifice** — MC menyatukan tujuh kepribadian dan mengorbankan diri untuk memulihkan Aethermoor.
-2. **The Fractured Tyrant** — MC menyerap kekuatan Fracture dan menjadi entitas penguasa baru.
-3. **The Eternal Balance** — MC menyegel Fracture dan menjadi penjaga keseimbangan antara tujuh dosa.
+Syarat berikut berasal dari prompt konsep asli. Nilai ambang dan prioritas kondisi masih perlu diuji serta diselaraskan.
 
-Syarat ending awal mengikuti konsep prompt sumber, tetapi ambang Moral Compass, jumlah companion loyal, item khusus, dan syarat tersembunyi masih berstatus **tuning values** sampai sistem choice diuji.
+1. **The Sage's Sacrifice — Good Ending**
+   - Syarat konsep: Moral Compass ≥ +60, minimal dua companion berstatus Loyal, dan memilih Restore the Fracture.
+   - MC menyatukan tujuh kepribadian menjadi satu dan mengorbankan diri.
+   - Aethermoor diselamatkan dan MC dikenang sebagai legenda.
+   - Epilog memperlihatkan companion mengenang MC dan dunia pulih perlahan.
 
----
+2. **The Fractured Tyrant — Evil Ending**
+   - Syarat konsep: Moral Compass ≤ -60, atau Pride/Wrath dominan, atau MC bersekutu dengan Draven.
+   - MC menyerap kekuatan Fracture dan menjadi dewa/penguasa baru.
+   - Tujuh kepribadian memberontak; MC hancur dari dalam lalu bangkit sebagai entitas baru.
+   - Epilog awal menyebut companion dapat mati atau dijadikan budak.
+
+3. **The Eternal Balance — True/Neutral Ending**
+   - Syarat konsep: Moral Compass antara -20 hingga +20, tujuh sin seimbang, memilih Seal the Fracture, memiliki minimal satu companion, dan memperoleh Item of Balance melalui side quest ras sampingan.
+   - MC tidak mengorbankan diri dan hidup abadi sebagai penjaga ambang antara tujuh dosa.
+   - Epilog awal menyebut companion menjadi "tujuh penjaga baru".
+
+**Catatan konsistensi:** syarat Evil Ending menggunakan kondisi OR yang berpotensi bertabrakan dengan syarat Good/True Ending. Selain itu, frasa "tujuh penjaga baru" perlu diselaraskan dengan batas maksimal tiga companion yang dapat direkrut. Kedua hal tersebut dicatat untuk persetujuan, bukan diubah sepihak.
+
+
 
 ## 7. Companion System
 
@@ -382,6 +384,20 @@ Efek harus diuji agar tidak ada satu sin yang selalu menjadi pilihan terbaik.
 
 ## 10. Treasure, Loot, dan Progression
 
+### Referensi detail weapon dan loot
+
+Rincian nama senjata, daftar archetype, contoh senjata per kerajaan, rank, drop table, sin synergy, companion loot perks, chest, key items, dan material tetap disimpan dalam dokumen sumber [prompts/03-weapon-and-loot.md](prompts/03-weapon-and-loot.md). Dokumen tersebut adalah referensi konten; keputusan arsitektur aktif tetap mengikuti GDD modular ini, bukan instruksi lama yang meminta satu file HTML.
+
+Enam kategori senjata yang dirancang:
+1. Blade.
+2. Blunt.
+3. Polearm.
+4. Ranged.
+5. Magic.
+6. Exotic.
+
+Sembilan rank yang dirancang: E, D, C, B, A, S, SS, SSS, dan L. Angka damage, drop rate, upgrade cost, durability, serta peluang fusion pada dokumen sumber masih merupakan nilai rancangan awal dan belum dianggap hasil balancing final.
+
 ### Chest access tiers
 
 1. Common Chest — loot standar.
@@ -428,7 +444,9 @@ Progression tidak boleh bergantung hanya pada grind random. Eksplorasi, skill pe
 - Pilihan dapat memiliki tag sin, perubahan moral compass, perubahan disposition, quest flags, atau akses area.
 - Opsi yang memerlukan sin tertentu ditandai sebagai locked option dengan alasan yang jelas.
 - NPC memiliki disposition, dengan rancangan awal Hostile → Neutral → Friendly → Loyal.
-- Beberapa keputusan penting dapat menggunakan timer, tetapi timer tidak digunakan secara berlebihan.
+- Setiap dialog dirancang memiliki sekitar 2–4 pilihan ketika konteksnya memungkinkan.
+- Pilihan dapat menampilkan ikon/tag kepribadian yang relevan; opsi tertentu dapat terkunci jika sin yang disyaratkan tidak aktif.
+- Prompt asli menetapkan timer 5 detik untuk momen pilihan krusial. Penggunaan dan frekuensinya perlu diuji agar tidak mengganggu pemain.
 - Journal mencatat keputusan penting, quest, lore, dan konsekuensi yang sudah diketahui pemain.
 
 **Prinsip:** pilihan harus memberi konsekuensi yang dapat dirasakan, tetapi tidak semua percakapan perlu mengubah ending.
@@ -587,21 +605,33 @@ Fitur tersebut dapat dipertimbangkan setelah fondasi dan vertical slice stabil.
 
 ## 15. Open Decisions / Hal yang Belum Dikunci
 
-Hal berikut sengaja belum ditetapkan secara final:
+### Keputusan teknis dan produksi
 1. Native Canvas atau Phaser.
 2. Ukuran dunia, batas chunk, dan aturan world seed.
 3. Seberapa banyak terrain yang bisa dihancurkan/ditempatkan.
 4. Apakah dunia berbentuk satu world besar atau beberapa region yang terhubung.
-5. Detail hunger/survival: apakah menjadi sistem wajib atau hanya elemen pendukung.
-6. Rumus final Sin Alignment dan Moral Compass.
-7. Identitas manusia terpilih yang menjadi agen Fracture.
-8. Formula drop, rank, durability, upgrade, dan fusion.
-9. Detail struktur rumah dan syarat NPC tinggal.
-10. Jumlah sub-area, quest opsional, dan dungeon tambahan per kingdom (enam kerajaan wajib dikunjungi sudah menjadi keputusan desain).
+5. Detail hunger/survival: prompt asli menyebut HP, MP, dan Hunger Bar; tingkat pengaruhnya terhadap survival loop masih perlu ditentukan.
+6. Detail struktur rumah dan syarat NPC tinggal.
+7. Jumlah sub-area, quest opsional, dan dungeon tambahan per kingdom.
 
-Keputusan ini dibuat saat milestone yang relevan, bukan ditebak sebelum ada prototype atau kebutuhan desain yang jelas.
+### Keputusan desain yang memerlukan persetujuan
+1. Apakah pemain memilih tiga kerajaan sebagai fokus aliansi mendalam, sementara tiga kerajaan lain tetap wajib dikunjungi dengan chapter lebih ringkas.
+2. Apakah urutan kunjungan keenam kerajaan bebas atau mengikuti urutan progression tertentu.
+3. Status geografis/politik Forest of Whispers.
+4. Prioritas ending jika syarat Good, Evil, atau True terpenuhi secara bersamaan.
+5. Bagaimana frasa "tujuh penjaga baru" pada True Ending dijelaskan dengan batas maksimal tiga companion yang dapat direkrut.
+6. Bagaimana batas satu senjata rank SS per run diterapkan ketika beberapa kerajaan memiliki rancangan legendary weapon rank SS.
+7. Apakah akses upgrade +3/+4 yang mensyaratkan Grimbor harus benar-benar terkunci tanpa merekrutnya, atau membutuhkan jalur alternatif.
+8. Di mana Seven Keys (satu per sin) diperoleh, mengingat jumlah kerajaan utama ada enam.
+9. Apakah tujuh halaman Diary of the First Fracture memang tersebar di Forest of Whispers ditambah enam kerajaan.
+10. Apakah "Sin Meter" pasif, Sin Alignment per dosa, dan Sin Dominance merupakan satu sistem yang sama atau tracker berbeda.
+11. Bagaimana prioritas tabel drop rank umum, drop khusus berdasarkan jenis chest, serta rarity roll chest dipisahkan.
+12. Status rank item "Sylvan Whisper" (C pada loot Sylvaen'thal, tetapi A pada contoh rank) dan pengecualian rank D untuk boss Void Beast dibanding tabel boss drop umum.
+13. Apakah target awal 30+ dialog node, 15+ choice, dan 6 combat encounter adalah batas minimum vertical slice atau target prototype terpisah.
 
----
+Daftar ini bukan penambahan fitur. Ini adalah catatan konflik, ketidakjelasan, dan keputusan kreatif yang sudah tersirat pada konsep sumber. Tidak ada keputusan baru pada daftar ini yang akan dianggap final sebelum disetujui pemain.
+
+Keputusan teknis/desain dapat ditutup bertahap pada milestone terkait.
 
 ## 16. Prinsip Pengembangan
 
@@ -613,8 +643,9 @@ Keputusan ini dibuat saat milestone yang relevan, bukan ditebak sebelum ada prot
 6. Setiap fitur baru harus mempertimbangkan integrasi dengan sistem yang sudah ada.
 7. Milestone dinyatakan selesai berdasarkan acceptance criteria dan pengujian, bukan hanya karena kode berhasil dibuat.
 
-**Dokumen ini adalah baseline desain versi 0.1.** Perubahan berikutnya dicatat sebagai revisi GDD agar arah proyek tetap konsisten.
+**Dokumen ini adalah baseline desain versi 0.3.** Konsep asli tetap menjadi sumber; proposal desain dan pertanyaan yang belum disetujui ditandai secara eksplisit.
 
 ## Riwayat Revisi
 
-- **v0.2:** Menetapkan keenam kerajaan sebagai destinasi wajib dalam satu playthrough. Pemain memilih tiga kerajaan untuk questline aliansi yang lebih mendalam; tiga lainnya tetap memiliki chapter cerita utama yang lebih ringkas. Forest of Whispers ditegaskan sebagai wilayah perbatasan netral, bukan kerajaan ketujuh. Hasil semua kerajaan ikut memengaruhi Act 3.
+- **v0.2:** Menetapkan keenam kerajaan sebagai destinasi wajib dalam satu playthrough. Usulan tiga kerajaan fokus aliansi serta status Forest of Whispers masih menunggu persetujuan.
+- **v0.3:** Audit terhadap prompt asli; memulihkan reveal identitas MC, memperjelas spesifikasi pilihan dialog dan ending sumber, menandai ketidaksesuaian aturan sebagai keputusan yang menunggu persetujuan.
