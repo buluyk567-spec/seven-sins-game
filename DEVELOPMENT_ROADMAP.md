@@ -1,7 +1,7 @@
 # SEVEN SINS: The Fractured Soul
 ## Development Roadmap
 
-**Versi:** 0.1 — Baseline Roadmap  
+**Versi:** 0.2 — Revisi Struktur Enam Kerajaan  
 **Status:** Draft kerja  
 **Acuan desain:** `GDD.md`  
 **Metode:** Modular development, milestone-based, vertical slice first
@@ -260,7 +260,7 @@ Acceptance criteria:
 
 ## M8 — World Expansion
 
-**Tujuan:** memperluas area setelah sistem inti stabil.
+**Tujuan:** memperluas dunia secara bertahap sampai keenam kerajaan dapat dikunjungi dan dibedakan secara gameplay.
 
 Pekerjaan:
 - Biome definitions.
@@ -271,6 +271,9 @@ Pekerjaan:
 - Enemy spawn rules per area.
 - Hidden rooms, traversal puzzles, dan secrets.
 - Kingdom region streaming dengan chunk.
+- Buat region dan identitas gameplay untuk keenam kerajaan: Sylvaen'thal, Drakemoor, Khazad-Dûm, Nosferatum, Grob'thak, dan Umbra-Vale.
+- Tetapkan minimal satu lokasi cerita utama dan satu konflik/encounter signature untuk setiap kerajaan.
+- Pisahkan konten wajib chapter kerajaan dari questline fokus aliansi dan aktivitas opsional.
 - Map/journal area discovery.
 
 Acceptance criteria:
@@ -279,10 +282,13 @@ Acceptance criteria:
 - Landmark cerita tetap berada pada lokasi yang dirancang.
 - Resource dan enemy mengikuti aturan biome.
 - Perpindahan area tidak merusak world state atau save data.
+- Keenam region kerajaan memiliki identitas visual, resource, faksi/NPC, dan encounter yang dapat dibedakan.
+- Setiap kerajaan dapat dikunjungi dan dikunjungi kembali tanpa kehilangan state.
+- Forest of Whispers tetap menjadi area pembuka/perbatasan netral dan tidak dihitung sebagai salah satu dari enam kerajaan.
 
-**Output:** beberapa area yang terhubung, dengan Forest of Whispers tetap menjadi area referensi.
+**Output:** enam region kerajaan yang dapat dijelajahi secara bertahap, dengan Forest of Whispers sebagai area awal dan referensi vertical slice.
 
----
+
 
 ## M9 — Progression & Advanced Systems
 
@@ -313,31 +319,38 @@ Acceptance criteria:
 
 ## M10 — Acts, Choices & Endings
 
-**Tujuan:** mengintegrasikan keseluruhan narasi utama.
+**Tujuan:** mengintegrasikan keseluruhan narasi utama dan memastikan semua enam kerajaan hadir dalam satu playthrough.
 
 Pekerjaan:
-- Act 1 lengkap.
-- Pilihan tiga kerajaan untuk Act 2.
+- Act 1 lengkap dengan Forest of Whispers sebagai wilayah pembuka netral.
+- Enam chapter cerita utama kerajaan: Sylvaen'thal, Drakemoor, Khazad-Dûm, Nosferatum, Grob'thak, dan Umbra-Vale.
+- Rancang urutan kunjungan yang fleksibel sesuai progression dan akses cerita.
+- Pemain menentukan tiga kerajaan sebagai fokus aliansi utama yang memperoleh questline lebih dalam.
+- Tiga kerajaan lainnya tetap memiliki chapter wajib, konflik, keputusan, reward, dan konsekuensi cerita yang lebih ringkas.
+- Pastikan hasil keputusan dari semua kerajaan tersimpan sebagai world/story state.
 - Empat manusia terpilih dan konflik mereka.
 - Draven confrontation.
-- Plot twist Fracture agent dengan foreshadowing.
+- Plot twist Fracture agent dengan foreshadowing dari beberapa kerajaan.
 - Jalur Restore, Seal, Become.
 - Seven Keys dan lore collection.
 - Void Throne dan Act 3.
 - Good, Evil, dan True/Balance ending.
-- Epilog berdasarkan companion dan keputusan.
+- Epilog berdasarkan companion, keputusan, dan kondisi aliansi keenam kerajaan.
 
 Acceptance criteria:
 - Cerita dapat diselesaikan dari Act 1 hingga ending.
+- **Semua enam kerajaan dikunjungi dalam satu playthrough**, bukan hanya tiga dari enam.
+- Pemain dapat memilih tiga kerajaan untuk jalur aliansi yang lebih mendalam tanpa menghilangkan chapter utama tiga kerajaan lainnya.
 - Keputusan penting memiliki konsekuensi yang konsisten.
+- Kondisi masing-masing kerajaan memengaruhi bantuan, akses, atau situasi final Act 3.
 - Ending ditentukan oleh state yang dapat dilacak dan diuji.
 - Setiap ending memiliki syarat yang dapat dipenuhi secara wajar.
 - Story flags tidak hilang setelah save/load.
 - Minimal satu playthrough penuh dapat diuji tanpa softlock.
 
-**Output:** main story playable dari awal sampai akhir.
+**Output:** main story playable dari awal sampai akhir, dengan enam kerajaan sebagai bagian wajib perjalanan dan tiga jalur aliansi fokus yang dipilih pemain.
 
----
+
 
 ## M11 — Polish, Optimization & Release Candidate
 
@@ -435,3 +448,7 @@ Urutan pekerjaan setelah dokumen ini disepakati:
 7. Tambahkan mining, placement, inventory, dan satu loop eksplorasi sederhana.
 
 **Prioritas pertama bukan membuat seluruh Seven Sins sekaligus. Prioritas pertama adalah membuktikan satu karakter dapat bergerak, menjelajah, menggali, membangun, dan bertarung dalam satu dunia kecil yang stabil.**
+
+## Riwayat Revisi
+
+- **v0.2:** Mengubah cakupan Act 2 dari kunjungan tiga dari enam kerajaan menjadi kunjungan wajib ke seluruh enam kerajaan dalam satu playthrough. Tiga kerajaan dipilih sebagai fokus questline aliansi mendalam; tiga lainnya tetap memiliki chapter utama ringkas. M8 dan M10 diperbarui dengan acceptance criteria yang sesuai.
