@@ -1,0 +1,71 @@
+# APPROVED PROJECT DECISIONS
+
+Unresolved design questions remain in DESIGN_REVIEW.md and must not be silently promoted to canon.
+
+### D-001 — Milestone-based project versions
+**Status:** Approved  
+Use versions such as v0.001, v0.002, and v0.003 for meaningful milestones. A version is not required for every code edit; meaningful changes still receive descriptive commits and changelog entries.
+
+### D-002 — Separate version domains
+**Status:** Approved  
+Project version, schema version, and save-format version are independent. Save-format changes require an explicit migration strategy when persistence is implemented.
+
+### D-003 — GitHub as project continuity source
+**Status:** Approved  
+The repository records approved concepts, implementation, decisions, unresolved issues, and next tasks. New conversations must inspect the current repository rather than rely only on chat history.
+
+### D-004 — Modular separation of responsibilities
+**Status:** Approved  
+data/ contains static definitions; state/ contains mutable playthrough state; systems/ contains gameplay rules; core/ coordinates startup/runtime; render/ draws the game; ui/ presents the interface; assets/ stores media; tests/ and tools/ support verification/development.
+
+### D-005 — Modular source, optional single-file distribution
+**Status:** Approved  
+index.html is the entry point. Source stays modular and uses native JavaScript ES modules. A future single-file HTML may be generated through a build step; generated output is not editable source.
+
+### D-006 — Engine and build tooling are not selected
+**Status:** Pending evaluation  
+Do not assume Phaser, native Canvas, Vite, or another framework/tool. Evaluate a prototype and low-spec performance first.
+
+### D-007 — Data, state, and systems are distinct
+**Status:** Approved  
+Definitions describe what content exists; state describes what happened in a playthrough; systems apply rules and update state.
+
+### D-008 — Definitions and owned instances are distinct
+**Status:** Approved  
+Where entities have per-instance mutable properties, keep the base definition separate from the player's owned instance. Examples include weapon definition/instance and item definition/stack instance.
+
+### D-009 — Catalog data is declarative
+**Status:** Approved  
+Serializable content data must not embed raw executable functions. Conditions and effects/actions should be declarative descriptors interpreted by systems.
+
+### D-010 — Region-based loading
+**Status:** Approved  
+World content is organized by region; sub-areas and chunks are separate concepts. Runtime region/chunk content should be loaded only when required and released when safe.
+
+### D-011 — Persistent world state survives unloading
+**Status:** Approved  
+Opened chests, defeated bosses, activated waypoints, recruited companions, and story changes must survive region unloading and be restored on reload.
+
+### D-012 — Performance is an architecture requirement
+**Status:** Approved  
+Use camera culling, chunk loading, region unloading, asset lifecycle management, and controlled active effects/AI. Hiding objects from rendering alone does not release memory. Measure on representative low-spec hardware.
+
+### D-013 — Loading screens are acceptable
+**Status:** Approved  
+A loading screen may save the outgoing region, unload it, load the destination, and restore destination state.
+
+### D-014 — Open-world access
+**Status:** Approved in GDD/World Building  
+All 20 main regions and six kingdoms are accessible from the beginning. Recommended levels are warnings, not access gates.
+
+### D-015 — Companion recruitment versus active party
+**Status:** Approved  
+All six companions may be recruited in one playthrough. Active party slot count is unresolved. The former maximum of three recruited companions is superseded.
+
+### D-016 — Preserve approved weapon/loot progression
+**Status:** Approved  
+Preserve P1–P5 and L-tier progression in WEAPON_LOOT_DESIGN.md. Boss access and reward prerequisites remain separate.
+
+### D-017 — v0.001 is foundation only
+**Status:** Approved  
+This milestone creates structure, continuity documents, and a minimal bootstrap screen. It does not implement gameplay, schema, rendering, save/load, or region streaming. Entity contracts belong to v0.002.
