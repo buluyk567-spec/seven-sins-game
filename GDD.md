@@ -2,7 +2,7 @@
 ## Game Design Document (GDD)
 
 **Dokumen:** GDD  
-**Versi:** 0.1 — Baseline Konsep  
+**Versi:** 0.2 — Revisi Struktur Enam Kerajaan  
 **Status:** Draft kerja; menjadi acuan desain untuk prototype  
 **Genre:** 2D Pixel-Art Side-Scrolling Sandbox Action RPG  
 **Mode utama:** Single-player  
@@ -213,27 +213,41 @@ MC tiba di Aethermoor bersama empat manusia lain. Kelimanya memperoleh anugerah 
 ### Struktur tiga act
 
 **ACT 1 — Awakening**
-- MC terbangun di Forest of Whispers.
-- Pertemuan pertama dengan Void Beast.
-- Tujuh suara mulai terdengar.
-- MC bertemu Aria dan mempelajari Great Fracture.
-- Pemain menghadapi keputusan awal: membantu desa Hobbit atau merampoknya.
-- Companion mulai diperkenalkan.
+- MC terbangun di **Forest of Whispers**, wilayah perbatasan liar yang berada di luar kedaulatan resmi enam kerajaan. Forest of Whispers adalah area pembuka, bukan kerajaan ketujuh dan bukan pengganti kunjungan ke salah satu dari enam kerajaan.
+- Pertemuan pertama dengan Void Beast memperkenalkan ancaman The Great Fracture dan dasar combat.
+- Tujuh suara mulai terdengar; pemain diperkenalkan pada switching kepribadian secara bertahap.
+- MC bertemu Aria dan mempelajari gambaran awal tentang Great Fracture serta keberadaan enam kerajaan.
+- Pemain menghadapi keputusan awal: membantu desa Hobbit atau merampoknya. Keputusan ini menjadi pengenalan Moral Compass, bukan penentu ending secara langsung.
+- Companion mulai diperkenalkan melalui pertemuan dan petunjuk awal.
+- Act berakhir ketika jalur perjalanan menuju wilayah enam kerajaan terbuka.
 
 **ACT 2 — Fractured Alliances**
-- Pemain memilih dan mengunjungi tiga dari enam kerajaan utama.
-- Aliansi dengan kerajaan, companion, dan manusia terpilih dibentuk berdasarkan tindakan.
-- Konflik dengan Draven berkembang.
-- Plot twist mengenai salah satu manusia terpilih sebagai agen Fracture diungkap melalui petunjuk bertahap.
-- Pemain mulai menentukan pendekatan terhadap Fracture: Restore, Seal, atau Become.
+- Pemain **wajib mengunjungi keenam kerajaan dalam satu playthrough**: Sylvaen'thal, Drakemoor, Khazad-Dûm, Nosferatum, Grob'thak, dan Umbra-Vale.
+- Urutan kunjungan dibuat fleksibel sejauh progression, akses wilayah, dan kebutuhan cerita memungkinkan. Pemain tidak dipaksa mengikuti satu urutan linear yang sama pada setiap playthrough.
+- Setiap kerajaan memiliki minimal satu chapter cerita utama yang wajib dimainkan. Chapter tersebut memperkenalkan konflik lokal, lokasi atau landmark khas, NPC/faksi penting, satu keputusan bermakna, serta reward atau petunjuk yang relevan terhadap Great Fracture.
+- Dari enam kerajaan tersebut, pemain dapat menentukan **tiga kerajaan sebagai fokus aliansi utama**. Tiga pilihan ini mendapatkan questline lebih dalam, rangkaian keputusan faksi tambahan, peluang interaksi companion yang lebih banyak, eksplorasi tambahan, dan konsekuensi politik yang lebih besar.
+- Tiga kerajaan yang tidak dipilih sebagai fokus aliansi tetap dikunjungi dan tetap memiliki chapter cerita utama, konflik, keputusan, serta kontribusi terhadap jalan cerita. Kontennya lebih ringkas, bukan dihilangkan.
+- Pilihan, urutan kunjungan, dan hasil penyelesaian chapter memengaruhi hubungan kerajaan dengan MC, akses resource, bantuan, kondisi wilayah, dan dukungan potensial pada Act 3.
+- Konflik dengan Draven berkembang sepanjang perjalanan, bukan hanya muncul pada satu pertemuan.
+- Petunjuk tentang manusia terpilih yang menjadi agen Fracture tersebar di beberapa kerajaan. Plot twist diungkap setelah pemain memiliki cukup konteks; pengungkapannya tidak boleh bergantung hanya pada tiga kerajaan fokus.
+- Menjelang akhir Act 2, pemain semakin jelas menentukan pendekatan terhadap Fracture: Restore, Seal, atau Become.
 
 **ACT 3 — The Last Sin**
-- Perjalanan menuju Void Throne.
-- Konsekuensi pilihan, hubungan, dan pengumpulan lore bertemu.
-- Final battle atau final choice menyesuaikan kondisi playthrough.
-- Kebenaran tentang hubungan MC dan Aethermoor terungkap.
+- Setelah chapter utama keenam kerajaan diselesaikan, pemain membuka perjalanan menuju Void Throne.
+- Konsekuensi pilihan, hubungan companion, kondisi keenam kerajaan, kingdom resources, dan pengumpulan lore bertemu dalam persiapan akhir.
+- Kerajaan yang memiliki hubungan baik atau aliansi kuat dapat memberi bantuan, akses, informasi, atau keuntungan tertentu. Kerajaan yang diabaikan secara politik atau dirugikan dapat menolak bantuan, meminta syarat, atau mendukung pihak lain.
+- Final battle atau final choice menyesuaikan kondisi playthrough, termasuk sin dominance, Moral Compass, companion, item penting, dan hasil keputusan di enam kerajaan.
+- Kebenaran tentang hubungan MC dan Aethermoor terungkap dan menjadi dasar pilihan terakhir pemain.
+
+**Aturan struktur kerajaan per playthrough**
+- Enam kerajaan adalah destinasi wajib cerita utama, bukan enam opsi yang hanya tiga di antaranya pernah dikunjungi.
+- Tiga kerajaan fokus aliansi adalah pilihan kedalaman konten dan konsekuensi, bukan pilihan untuk melewati kerajaan lain.
+- Setiap kerajaan harus memiliki identitas visual, konflik, karakter/faksi, aktivitas eksplorasi, reward, dan hasil state yang berbeda.
+- Perbedaan durasi antara chapter fokus dan chapter ringkas harus tetap terasa wajar; chapter ringkas tidak boleh terasa seperti sekadar kunjungan formal.
 
 **Plot twist yang belum dikunci:** identitas manusia terpilih yang menjadi agen Fracture harus diputuskan saat narrative design. Petunjuk, foreshadowing, motivasi, dan dampaknya wajib dirancang agar twist terasa masuk akal, bukan kejutan mendadak.
+
+
 
 ### Tiga ending
 
@@ -583,7 +597,7 @@ Hal berikut sengaja belum ditetapkan secara final:
 7. Identitas manusia terpilih yang menjadi agen Fracture.
 8. Formula drop, rank, durability, upgrade, dan fusion.
 9. Detail struktur rumah dan syarat NPC tinggal.
-10. Jumlah konten final per kingdom.
+10. Jumlah sub-area, quest opsional, dan dungeon tambahan per kingdom (enam kerajaan wajib dikunjungi sudah menjadi keputusan desain).
 
 Keputusan ini dibuat saat milestone yang relevan, bukan ditebak sebelum ada prototype atau kebutuhan desain yang jelas.
 
@@ -600,3 +614,7 @@ Keputusan ini dibuat saat milestone yang relevan, bukan ditebak sebelum ada prot
 7. Milestone dinyatakan selesai berdasarkan acceptance criteria dan pengujian, bukan hanya karena kode berhasil dibuat.
 
 **Dokumen ini adalah baseline desain versi 0.1.** Perubahan berikutnya dicatat sebagai revisi GDD agar arah proyek tetap konsisten.
+
+## Riwayat Revisi
+
+- **v0.2:** Menetapkan keenam kerajaan sebagai destinasi wajib dalam satu playthrough. Pemain memilih tiga kerajaan untuk questline aliansi yang lebih mendalam; tiga lainnya tetap memiliki chapter cerita utama yang lebih ringkas. Forest of Whispers ditegaskan sebagai wilayah perbatasan netral, bukan kerajaan ketujuh. Hasil semua kerajaan ikut memengaruhi Act 3.
