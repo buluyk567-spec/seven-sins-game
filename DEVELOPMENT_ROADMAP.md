@@ -1,7 +1,7 @@
 # SEVEN SINS: The Fractured Soul
 ## Development Roadmap
 
-**Versi:** 0.3 — Concept Audit & Baseline Lock  
+**Versi:** 0.4 — Weapon & Loot v3.0 Integrated  
 **Status:** Draft kerja  
 **Acuan desain:** `GDD.md`  
 **Metode:** Modular development, milestone-based, vertical slice first
@@ -300,16 +300,16 @@ Acceptance criteria:
 **Tujuan:** memperdalam build, equipment, dan reward.
 
 Pekerjaan:
-- Weapon categories dan moveset tambahan.
-- Rank E hingga L.
-- Weapon traits, synergy, dan enchant.
-- Upgrade, repair, dan fusion.
-- Armor/accessory.
-- Loot tables dan chest tiers.
-- Boss drop dan legendary relic.
-- Crafting station lanjutan.
-- Status effects dan sin-specific moveset.
-- Economy/currency balancing.
+- Implementasikan enam kategori weapon berdasarkan [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md): Blade, Blunt, Polearm, Ranged, Magic, Exotic.
+- Implementasikan data rank E hingga L, dengan roster target 15 SS, 10 SSS, dan 5 L.
+- Implementasikan weapon traits, active skill, transform, curse, durability, synergy, dan enchant sesuai spesifikasi yang sudah diuji.
+- Implementasikan lima L-Tier Boss THE FIVE dan reward/prerequisite masing-masing setelah progression gate diselesaikan.
+- Implementasikan upgrade, repair, dan fusion melalui data/config.
+- Implementasikan armor/accessory.
+- Implementasikan loot tables, chest tiers, boss drop, legendary relic, dan reward sources.
+- Implementasikan crafting station lanjutan.
+- Implementasikan status effects dan sin-specific moveset.
+- Lakukan economy, weapon damage, cooldown, boss HP/damage, drop chance, dan progression balancing.
 
 Acceptance criteria:
 - Senjata berbeda terasa memiliki fungsi dan trade-off.
@@ -317,6 +317,10 @@ Acceptance criteria:
 - Tidak ada rank/weapon yang membuat seluruh build lain tidak relevan.
 - Loot penting untuk quest/ending tidak dapat hilang karena RNG buruk.
 - Reward chest/boss/secret sesuai tingkat tantangannya.
+- Data roster memuat target 15 SS, 10 SSS, dan 5 L tanpa duplikasi ID.
+- Lima boss THE FIVE mempunyai encounter, counter/weakness, akses, dan reward yang dapat diselesaikan tanpa progression deadlock.
+- Semua L weapon curse berfungsi dan trade-off-nya dapat dirasakan pemain.
+- Seluruh kondisi unlock dan source reward dapat diuji melalui checklist progression.
 
 **Output:** progression system yang dapat mendukung konten Act 1 dan Act 2.
 
@@ -458,3 +462,4 @@ Urutan pekerjaan setelah dokumen ini disepakati:
 
 - **v0.2:** Mengubah cakupan Act 2 menjadi kunjungan wajib ke seluruh enam kerajaan dalam satu playthrough. Skema tiga kerajaan fokus aliansi dicatat sebagai proposal.
 - **v0.3:** Menambahkan tahap audit konsep pada M0, persetujuan desain sebagai gate, dan sinkronisasi GDD dengan prompt sumber.
+- **v0.4:** Menambahkan integrasi spesifikasi weapon/loot v3.0 ke M9, termasuk roster SS/SSS/L, THE FIVE, curse, drop source, dan progression testing.
