@@ -1,7 +1,7 @@
 # SEVEN SINS: The Fractured Soul
 ## Design Review — Approval Register
 
-**Versi:** 0.2 — Weapon/Loot v3.0 Review  
+**Versi:** 0.3 — P1–P5 Approved  
 **Tahap:** 1 — Audit dan Finalisasi Konsep Inti  
 **Status:** Menunggu keputusan pemain  
 **Dokumen acuan:** `GDD.md`, `prompts/03-weapon-and-loot.md`
@@ -24,7 +24,19 @@ Instruksi lama yang meminta semua kode berada dalam satu file HTML dianggap suda
 
 ---
 
-## B. Proposal yang belum disetujui
+## B. Keputusan baru yang telah disetujui
+
+| ID | Keputusan |
+|---|---|
+| P1 | Empat L weapon pertama diperoleh sebelum The Paradox; The Devourer memberikan The Paradox sebagai reward kelima. |
+| P2 | Warden of Eden menjadi first-L exception dan memberikan Eden's End secara guaranteed. |
+| P3 | Dragon Peaks → Drakemoor; Dwarf Deepest → Khazad-Dûm; Vampire Underworld/Graveyard/Castle → Nosferatum; Elf Forest/Sacred Grove → Sylvaen'thal; Dark Elf area → Umbra-Vale; Fracture Zone dan Void Dimension adalah zona khusus Great Fracture, bukan kerajaan baru. |
+| P4 | Loot dipisah menjadi source selection, weapon-rank pool, dan signature/guaranteed reward. Tabel chest meng-override fallback umum. Sisa 0,5% pada fallback E–S berarti tidak ada weapon drop. Chest rarity lama digunakan untuk loot non-weapon/bonus, bukan roll rank kedua. |
+| P5 | Efek ekstrem tetap kuat tetapi tidak boleh merusak boss phase, quest, reward ownership, protected terrain, atau world progression. Instant kill berlaku pada non-boss; time rewind hanya combat state; skill lock bersifat sementara. |
+
+Pemetaan Ocean/Serpent Zone dan Hidden Library **belum diputuskan**.
+
+## C. Proposal yang belum disetujui
 
 ### P-01 — Kedalaman konten enam kerajaan
 **Konteks:** keenam kerajaan harus dikunjungi dalam satu playthrough.
@@ -47,7 +59,7 @@ Instruksi lama yang meminta semua kode berada dalam satu file HTML dianggap suda
 
 ---
 
-## C. Konflik dan aturan yang perlu diselaraskan
+## D. Konflik dan aturan yang perlu diselaraskan
 
 ### C-01 — Prioritas tiga ending
 - Good: Moral Compass ≥ +60, minimal dua companion Loyal, dan memilih Restore the Fracture.
@@ -63,11 +75,11 @@ True Ending menyebut companion menjadi "tujuh penjaga baru", sedangkan sistem re
 
 **Perlu keputusan:** siapa/apa yang dimaksud tujuh penjaga baru? Apakah frasa itu simbolis, melibatkan tujuh entitas/sin, atau memiliki arti lain? Tidak ada interpretasi yang dikunci dalam audit ini.
 
-### C-03 — Batas dan koleksi senjata rank SS (diperbarui oleh Weapon System v3.0)
+### C-03 — Batas dan koleksi senjata rank SS (diselesaikan)
 
-Dokumen weapon v3.0 menetapkan 15 senjata SS berbeda, dengan progression yang menyebut 1–2 SS opsional pada akhir Act 2, sekitar 2–3 SS saat memulai Act 3, dan seluruh 15 SS mungkin dikumpulkan dalam perfect run.
+Spesifikasi v3.0 menetapkan 15 senjata SS dan progression memungkinkan beberapa SS dikumpulkan dalam satu run. **Aturan lama "hanya 1 SS per run" dianggap digantikan oleh roster dan progression v3.0.**
 
-**Status:** aturan lama "hanya 1 SS per run" pada konsep sebelumnya dianggap **digantikan** oleh spesifikasi v3.0. Hal yang masih perlu dipastikan saat balancing adalah apakah progression dan loot sources memungkinkan target jumlah tersebut secara konsisten tanpa memaksa grind yang berlebihan.
+Balancing jumlah yang bisa diperoleh per run tetap diuji pada milestone progression, tetapi tidak ada hard cap satu SS yang berlaku sekarang.
 
 
 
@@ -91,15 +103,18 @@ Prompt menyebut Sin Meter pasif yang naik berdasarkan pilihan, Sin Alignment unt
 
 **Perlu keputusan:** apakah Sin Meter adalah nama lain dari akumulasi Sin Alignment, atau tracker terpisah dengan fungsi berbeda?
 
-### C-08 — Drop rates dan rarity chest (diperbarui)
+### C-08 — Drop rates dan rarity chest (keputusan P4 disetujui)
 
-Spesifikasi weapon v3.0 mencatat distribusi rank E–S: E 40%, D 25%, C 18%, B 10%, A 5%, S 1.5%, ditambah roster SS/SSS/L dari boss dan quest. Dokumen sumber versi sebelumnya juga memuat rarity roll chest dan tabel rank berdasarkan chest.
+**Diselesaikan melalui P4:**
+- Loot source menentukan reward pool.
+- Tabel rank khusus chest menjadi override dan tidak di-roll berurutan dengan tabel rank global untuk satu weapon drop.
+- Tabel umum E–S digunakan sebagai fallback; sisa 0,5% berarti tidak ada weapon drop.
+- Signature reward boss/quest diberikan secara guaranteed.
+- Chest rarity lama dipakai untuk loot non-weapon atau bonus loot, bukan roll rank senjata kedua.
 
-**Perlu keputusan:** tentukan denominator dan urutan roll:
-- Apakah persentase E–S adalah distribusi dari semua weapon drop, semua chest drop, atau jenis roll tertentu?
-- Apakah rarity chest dan rank weapon merupakan dua tahap terpisah?
-- Kapan tabel umum digunakan dan kapan tabel boss/chest khusus menjadi override?
-- Bagaimana reward guaranteed dari boss berinteraksi dengan loot tambahan/random?
+Implementasi tetap harus diuji agar setiap tabel memiliki denominator 100% termasuk hasil no-weapon jika relevan.
+
+
 
 ### C-09 — Rank contoh senjata yang berbeda
 - Sylvan Whisper tercatat sebagai rank C pada loot Sylvaen'thal, tetapi muncul sebagai contoh rank A.
@@ -114,54 +129,40 @@ Prompt awal meminta minimum 30 dialog node, 15 choice, dan 6 combat encounter un
 
 ---
 
-## D. Canon yang dipulihkan dari prompt sumber
+### C-11 — First L weapon dan urutan THE FIVE (diselesaikan melalui P1–P2)
 
-Hal berikut sudah dimasukkan/ditandai di GDD karena tertulis jelas pada konsep awal:
-- Reveal: MC adalah kesadaran asli Aethermoor yang terpecah; menyelamatkan dunia berkaitan dengan menyatukan diri.
-- Pilihan dialog umumnya 2–4 opsi.
-- Timer 5 detik digunakan pada momen pilihan krusial.
-- Ending Good/Evil/True beserta syarat awalnya dicatat sebagai rancangan, bukan hasil balancing final.
-- Detail weapon/loot terbaru mengacu ke [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md) versi 3.0; `prompts/03-weapon-and-loot.md` tetap dipertahankan sebagai arsip versi sebelumnya.
+- Warden of Eden adalah first-L exception.
+- Akses Warden mempertahankan prasyarat sumber Eden's End: Draven no-hit, Moral Compass ±10, companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan all Elf treasure.
+- Warden memberikan Eden's End secara guaranteed.
+- Setelah Eden's End didapat, pemain dapat menghadapi Titan, Unmoved, dan Nameless dengan counter weapon masing-masing.
+- The Devourer menjadi gate terakhir The Paradox setelah pemain memiliki empat L weapon lainnya.
 
----
+### C-12 — The Paradox: prerequisite melingkar (diselesaikan melalui P1)
 
-## E. Aturan persetujuan
+Syarat "harus memiliki The Paradox untuk memperoleh The Paradox" dihapus. The Paradox adalah reward kelima yang guaranteed dari The Devourer setelah pemain memiliki Eden's End, Titan's Last Word, Spear of Destiny, dan Codex of Genesis.
 
-1. Jangan menambahkan karakter, kingdom, item, weapon, boss, questline, ending, atau fitur gameplay baru dari asumsi AI.
-2. Saran desain boleh diajukan, tetapi statusnya tetap proposal.
-3. Setelah pemain menyetujui keputusan, perbarui GDD, roadmap, dan dokumen terkait.
-4. Jika sebuah aturan belum diputuskan, pertahankan sebagai open decision dan jangan mengunci perilaku dalam kode.
+### C-13 — Konsistensi daftar L weapon dan THE FIVE (diselesaikan melalui P1–P2)
 
-### C-11 — First L weapon dan urutan THE FIVE (ditemukan pada Weapon System v3.0)
+Warden of Eden menjadi satu-satunya pengecualian untuk first-L gate. Empat boss THE FIVE lainnya mengikuti aturan memiliki minimal satu L weapon lebih dahulu; The Devourer memerlukan empat L weapon yang sudah diperoleh. Counter weapon spesifik dari sumber tetap berlaku untuk Titan, Unmoved, dan Nameless.
 
-Catatan THE FIVE menyebut pemain harus memiliki L weapon untuk melawan mereka dengan fair dan THE FIVE muncul setelah pemain memperoleh L weapon pertama "via Draven". Namun daftar L weapon memuat Eden's End sebagai reward Warden of Eden dengan syarat Draven no-hit, sedangkan tabel L mencantumkan Warden of Eden sebagai boss pemberi Eden's End. Hubungan antara Draven, Warden of Eden, dan akses pertama ke THE FIVE belum sepenuhnya jelas.
 
-**Perlu keputusan:** siapa sumber L weapon pertama yang benar-benar dapat diperoleh sebelum melawan THE FIVE, dan apakah Draven atau Warden of Eden merupakan gate awal?
 
-### C-12 — The Paradox: prerequisite melingkar
+### C-14 — Perbedaan nama dan lokasi boss/area (sebagian diselesaikan melalui P3)
 
-Bagian sumber The Paradox menyebut syarat "defeat all 5 L-Tier Bosses + have all 5 L-weapons", lalu menulis alternatif dengan Paradox Fragment dari lima boss. Namun L drop table menyebut The Devourer memberi The Paradox dengan prasyarat memiliki empat L weapon lainnya. Sementara The Devourer sendiri termasuk THE FIVE.
+Pemetaan yang telah disetujui:
+- Dragon Peaks → Drakemoor.
+- Dwarf Deepest Forge/Mine → Khazad-Dûm.
+- Vampire Underworld/Graveyard/Castle → Nosferatum.
+- Elf Forest/Sacred Grove → Sylvaen'thal.
+- Dark Elf area → Umbra-Vale.
+- Fracture Zone dan Void Dimension → zona/ruang khusus terkait Great Fracture, bukan kerajaan baru.
 
-**Perlu keputusan:** tentukan urutan fragment, empat L weapon pertama, akses The Devourer, dan reward The Paradox agar tidak terjadi circular dependency.
+Masih terbuka:
+- Ocean/Serpent Zone belum memiliki region induk.
+- Hidden Library belum memiliki region induk.
+- The Devourer muncul sebagai sumber Event Horizon (SS) di Void Dimension dan juga sebagai L-Tier Boss pemberi The Paradox di Vampire Underworld. Perlu dipastikan apakah keduanya satu boss dengan dua fase/lokasi, dua encounter berbeda dengan nama sama, atau satu entry lokasi yang belum konsisten.
 
-### C-13 — Konsistensi daftar L weapon dan THE FIVE
 
-Setiap L weapon disebut memiliki boss counter. Daftar reward THE FIVE memberikan:
-- The Titan → Titan's Last Word.
-- The Unmoved → Spear of Destiny.
-- The Nameless → Codex of Genesis.
-- The Warden of Eden → Eden's End.
-- The Devourer → The Paradox.
-
-Namun pernyataan "L weapon harus dimiliki untuk melawan THE FIVE" berpotensi membuat seluruh reward terkunci sebelum pemain memiliki L weapon pertama.
-
-**Perlu keputusan:** apakah L weapon pertama berasal dari encounter lain, atau aturan akses boss memiliki pengecualian yang sudah dimaksudkan dalam desain sumber?
-
-### C-14 — Perbedaan nama dan lokasi boss/area
-
-Dokumen v3.0 menggunakan nama seperti Dragon Peaks, ocean/serpent zone, Dwarf deepest forge/mine, Vampire underworld, Void dimension, dan Elf Sacred Grove. Sebagian lokasi tersebut belum dipetakan secara eksplisit ke daftar enam kerajaan/region pada GDD.
-
-**Perlu keputusan:** konfirmasi apakah nama tersebut adalah sub-area dari kerajaan yang sudah ada, area netral, atau region tambahan. Tidak ada kingdom baru yang ditambahkan dalam audit ini.
 
 ### C-15 — Sumber rank SS/SSS dan target progression per run
 
@@ -169,8 +170,47 @@ Dokumen v3.0 menargetkan 15 SS, 10 SSS, dan 5 L untuk perfect run. Progression m
 
 **Perlu keputusan:** apakah angka progression adalah item yang dimiliki sekaligus, total yang ditemukan, atau total yang dapat dikumpulkan sebelum ending? Pastikan target perfect run tidak bertentangan dengan satu-playthrough campaign dan gate kerajaan.
 
-### C-16 — Efek weapon ekstrem dan aturan dunia
+### C-16 — Efek weapon ekstrem dan aturan dunia (guardrails P5 disetujui)
 
-Beberapa efek menyebut one-shot, instant kill, ignore all defense, rewind time, spawn any object, destroy terrain, menghapus skill slot, serta menghentikan/menembus mekanik boss. Curse dimaksudkan untuk menyeimbangkan L weapon, tetapi interaksi efek dengan boss, quest, terrain, dan save state belum dirinci.
+**Aturan dasar yang telah disetujui:**
+- Instant kill hanya berlaku pada musuh non-boss.
+- Defense ignore tidak melewati scripted immunity, puzzle barrier, atau phase gate.
+- Terrain destruction hanya berlaku pada tile breakable dan tidak merusak arena boundary atau objek progression penting.
+- Object creation hanya boleh membuat objek dari katalog yang diizinkan; tidak boleh membuat quest item, relic unik, boss, atau NPC penting.
+- Time rewind lima detik hanya mengembalikan combat state yang direkam; tidak membatalkan quest, reward, loot ownership, currency, save, atau world progression.
+- Skill remove/lock adalah debuff sementara, bukan penghapusan permanen.
+- One-shot pada non-boss tidak otomatis berlaku pada boss; boss damage mengikuti nilai skill dan aturan encounter.
 
-**Perlu keputusan saat combat design:** tentukan kategori target yang kebal/terpengaruh, pengecualian boss, batas penggunaan, dan apakah efek tertentu bersifat naratif, combat-only, atau eksplorasi. Angka sumber tetap dicatat sebagai konsep, belum menjadi aturan implementasi.
+Nilai damage, cooldown, dan interaksi spesifik tiap weapon tetap harus diuji dalam combat balance.
+
+### C-17 — The Devourer memiliki dua reward-source entry
+
+The Devourer tercatat sebagai sumber Event Horizon (SS) di Void Dimension dan sebagai THE FIVE/L-Tier Boss pemberi The Paradox di Vampire Underworld.
+
+**Perlu keputusan:** apakah keduanya satu boss dengan dua encounter/fase, atau dua encounter yang berbeda? Jangan menggandakan atau menggabungkan boss ID sebelum diputuskan.
+
+### C-18 — Definisi "Draven no-hit" untuk membuka Warden
+
+Syarat Eden's End menyebut kemenangan tanpa terkena hit dari Draven, sementara progression juga menyebut Draven Final Form sebagai ultimate boss setelah THE FIVE.
+
+**Perlu keputusan:** apakah tantangan no-hit dilakukan pada konfrontasi Draven sebelumnya atau Draven Final Form? Dokumen belum mengunci interpretasi ini.
+
+
+
+## E. Canon yang dipulihkan dari prompt sumber
+
+Hal berikut sudah dimasukkan/ditandai di GDD karena tertulis jelas pada konsep awal:
+- Reveal: MC adalah kesadaran asli Aethermoor yang terpecah; menyelamatkan dunia berkaitan dengan menyatukan diri.
+- Pilihan dialog umumnya 2–4 opsi.
+- Timer 5 detik digunakan pada momen pilihan krusial.
+- Ending Good/Evil/True beserta syarat awalnya dicatat sebagai rancangan, bukan hasil balancing final.
+- Detail weapon/loot terbaru mengacu ke [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md) versi 3.1; `prompts/03-weapon-and-loot.md` tetap dipertahankan sebagai arsip versi sebelumnya.
+
+---
+
+## F. Aturan persetujuan
+
+1. Jangan menambahkan karakter, kingdom, item, weapon, boss, questline, ending, atau fitur gameplay baru dari asumsi AI.
+2. Saran desain boleh diajukan, tetapi statusnya tetap proposal.
+3. Setelah pemain menyetujui keputusan, perbarui GDD, roadmap, dan dokumen terkait.
+4. Jika sebuah aturan belum diputuskan, pertahankan sebagai open decision dan jangan mengunci perilaku dalam kode.
