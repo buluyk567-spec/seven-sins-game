@@ -1,2 +1,31 @@
-# seven-sins-game
-Proyek game HTML dark fantasy dengan sistem 7 dosa
+# SEVEN SINS: The Fractured Soul
+
+Proyek game **2D pixel-art dark fantasy** dengan gameplay **hybrid Sandbox + Action RPG**, cerita bercabang, dan sistem tujuh kepribadian berdasarkan Seven Deadly Sins.
+
+## Arah proyek
+
+- **Gameplay:** hybrid sandbox dan narrative Action RPG.
+- **Cerita:** keseimbangan antara main story dan kebebasan eksplorasi.
+- **Arsitektur:** modular; source code, data, UI, dan aset dipisah.
+- **Target awal:** single-player browser game yang berjalan lokal.
+- **Prioritas:** membangun vertical slice Forest of Whispers sebelum memperluas seluruh dunia.
+
+## Dokumen utama
+
+- [Game Design Document (GDD)](GDD.md) — visi, gameplay, dunia, cerita, karakter, sistem, dan keputusan desain.
+- [Development Roadmap](DEVELOPMENT_ROADMAP.md) — milestone, acceptance criteria, testing, dan urutan pengerjaan.
+- [Prompt referensi weapon & loot](prompts/03-weapon-and-loot.md) — rancangan awal senjata, rank, treasure, dan loot.
+
+## Status saat ini
+
+**Tahap: Design baseline / sebelum implementation.**
+
+Repository saat ini berisi dokumentasi konsep. Implementasi game belum dimulai. Engine/rendering (native Canvas atau Phaser) akan dipilih setelah prototype teknis kecil diuji.
+
+## Prinsip pengembangan
+
+1. Kerjakan bertahap melalui milestone.
+2. Pertahankan arsitektur modular.
+3. Uji fitur sebelum mengintegrasikannya.
+4. Jangan menghapus ide dari dokumen sumber tanpa mencatat keputusan.
+5. Gunakan `main` untuk versi stabil dan checkpoint Git untuk setiap milestone penting.
