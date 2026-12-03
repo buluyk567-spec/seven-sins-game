@@ -2,7 +2,7 @@
 ## Game Design Document (GDD)
 
 **Dokumen:** GDD  
-**Versi:** 0.4 — Weapon & Loot v3.0 Integrated  
+**Versi:** 0.5 — Approved Weapon Progression & Loot Rules  
 **Status:** Draft kerja; menjadi acuan desain untuk prototype  
 **Genre:** 2D Pixel-Art Side-Scrolling Sandbox Action RPG  
 **Mode utama:** Single-player  
@@ -348,6 +348,25 @@ Musuh dirancang dengan state sederhana yang dapat berkembang, misalnya:
 
 Setiap keluarga musuh dapat memiliki pola berbeda. Boss membutuhkan telegraph serangan, fase, arena, dan kondisi kemenangan yang jelas.
 
+### THE FIVE dan progression L weapon
+
+L weapon memiliki jalur progression yang tidak boleh circular:
+1. THE WARDEN OF EDEN adalah pengecualian first-L boss. Aksesnya mempertahankan prerequisite sumber: Draven no-hit, Moral Compass ±10, companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan all Elf treasure.
+2. Warden memberikan EDEN'S END secara guaranteed.
+3. Setelah EDEN'S END dimiliki, pemain dapat menantang THE TITAN, THE UNMOVED, dan THE NAMELESS dengan counter weapon yang disyaratkan masing-masing.
+4. THE DEVOURER menjadi encounter terakhir untuk memperoleh THE PARADOX dan membutuhkan empat L weapon lainnya.
+5. Dengan demikian, lima boss THE FIVE memberikan lima L weapon; urutan tiga boss tengah dapat fleksibel sesuai syarat masing-masing.
+
+### Guardrails untuk efek senjata ekstrem
+
+- Instant kill berlaku pada musuh non-boss; boss tetap mengikuti HP dan phase encounter.
+- Defense ignore tidak melewati scripted immunity, puzzle barrier, atau phase gate.
+- Penghancuran terrain hanya mengenai tile breakable, bukan arena boundary atau objek progression penting.
+- Spawn/create object hanya dari katalog yang diizinkan dan tidak dapat membuat quest item, relic, boss, atau NPC penting.
+- Time rewind lima detik hanya memulihkan state combat yang tercatat; tidak membatalkan quest, reward, loot ownership, currency, atau world progression.
+- Skill lock/remove bersifat debuff sementara, bukan penghapusan kemampuan permanen.
+- Efek one-shot pada non-boss tidak otomatis berlaku pada boss; damage boss mengikuti nilai skill dan aturan encounter.
+
 ### Weapon categories
 
 Enam kategori senjata:
@@ -392,9 +411,9 @@ Efek harus diuji agar tidak ada satu sin yang selalu menjadi pilihan terbaik.
 
 ### Referensi detail weapon dan loot
 
-Rincian lengkap 15 senjata SS, 10 SSS, 5 L, lima boss THE FIVE, weapon curse, source reward, drop table, rank distribution, dan progression path berada di [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md). File tersebut adalah spesifikasi konten weapon/loot versi 3.0.
+Rincian lengkap 15 senjata SS, 10 SSS, 5 L, lima boss THE FIVE, weapon curse, source reward, drop table, rank distribution, progression path, dan aturan efek ekstrem berada di [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md). File tersebut adalah spesifikasi konten weapon/loot versi 3.1.
 
-Dokumen sumber lama [prompts/03-weapon-and-loot.md](prompts/03-weapon-and-loot.md) tetap disimpan sebagai arsip, bukan referensi utama ketika terdapat perbedaan dengan spesifikasi v3.0.
+Dokumen sumber lama [prompts/03-weapon-and-loot.md](prompts/03-weapon-and-loot.md) tetap disimpan sebagai arsip, bukan referensi utama ketika terdapat perbedaan dengan spesifikasi v3.1.
 
 Enam kategori senjata yang digunakan tetap Blade, Blunt, Polearm, Ranged, Magic, dan Exotic. Seluruh angka balancing pada spesifikasi v3.0 berstatus rancangan dan harus diuji sebelum diimplementasikan sebagai nilai final.
 
@@ -410,6 +429,19 @@ Enam kategori senjata yang digunakan tetap Blade, Blunt, Polearm, Ranged, Magic,
 
 ### Loot design
 
+Loot menggunakan tiga lapisan yang telah disepakati:
+1. **Loot source:** menentukan sumber reward dan reward pool yang tersedia.
+2. **Weapon rank pool:** menggunakan tabel rank khusus berdasarkan chest/source. Tabel khusus menjadi override; jangan melakukan roll tabel global dan tabel khusus secara berurutan untuk satu weapon drop.
+3. **Signature/guaranteed reward:** boss atau quest dengan weapon reward khusus memberikan senjata tersebut secara guaranteed ketika syarat terpenuhi.
+
+Aturan detail:
+- Common Chest: E 70%, D 25%, C 5%.
+- Hidden Chest: D 50%, C 35%, B 15%.
+- Boss Drop umum: C 40%, B 40%, A 20%.
+- Secret Vault: B 40%, A 40%, S 20%.
+- Legendary Chest: A 50%, S 30%, SS 20%.
+- Distribusi umum E–S 40/25/18/10/5/1,5% hanya digunakan sebagai fallback jika source tidak memiliki tabel khusus; sisa 0,5% berarti tidak ada weapon drop.
+- Chest rarity lama (Common/Uncommon/Rare/Epic/Legendary) digunakan untuk kualitas non-weapon atau bonus loot, bukan sebagai roll kedua untuk menentukan weapon rank.
 - Loot table dapat berbeda per area, musuh, chest, dan kondisi dunia.
 - Reward bisa berupa weapon, armor, accessory, consumable, currency, crafting material, key item, dan lore.
 - Pilihan moral, sin aktif, companion, serta quest dapat membuka atau memengaruhi loot.
@@ -645,10 +677,11 @@ Keputusan teknis/desain dapat ditutup bertahap pada milestone terkait.
 6. Setiap fitur baru harus mempertimbangkan integrasi dengan sistem yang sudah ada.
 7. Milestone dinyatakan selesai berdasarkan acceptance criteria dan pengujian, bukan hanya karena kode berhasil dibuat.
 
-**Dokumen ini adalah baseline desain versi 0.4.** Spesifikasi weapon/loot v3.0 sudah diintegrasikan sebagai referensi konten terbaru; proposal desain dan pertanyaan yang belum disetujui tetap ditandai secara eksplisit.
+**Dokumen ini adalah baseline desain versi 0.5.** Spesifikasi weapon/loot v3.0 sudah diintegrasikan sebagai referensi konten terbaru; proposal desain dan pertanyaan yang belum disetujui tetap ditandai secara eksplisit.
 
 ## Riwayat Revisi
 
 - **v0.2:** Menetapkan keenam kerajaan sebagai destinasi wajib dalam satu playthrough. Usulan tiga kerajaan fokus aliansi serta status Forest of Whispers masih menunggu persetujuan.
 - **v0.3:** Audit terhadap prompt asli; memulihkan reveal identitas MC, memperjelas spesifikasi pilihan dialog dan ending sumber, menandai ketidaksesuaian aturan sebagai keputusan yang menunggu persetujuan.
 - **v0.4:** Mengintegrasikan WEAPON_LOOT_DESIGN.md versi 3.0 sebagai referensi konten terbaru: 15 SS, 10 SSS, 5 L, THE FIVE, curse, drop table, dan progression.
+- **v0.5:** Menetapkan jalur first-L melalui Warden, urutan The Paradox tanpa circular dependency, mapping boss-area yang disetujui, loot roll pipeline tiga lapis, dan guardrails efek senjata ekstrem.
