@@ -1,7 +1,7 @@
 # SEVEN SINS: The Fractured Soul
 ## Design Review — Approval Register
 
-**Versi:** 0.3 — P1–P5 Approved  
+**Versi:** 0.4 — Aethermoor Unbound Integrated  
 **Tahap:** 1 — Audit dan Finalisasi Konsep Inti  
 **Status:** Menunggu keputusan pemain  
 **Dokumen acuan:** `GDD.md`, `prompts/03-weapon-and-loot.md`
@@ -33,6 +33,10 @@ Instruksi lama yang meminta semua kode berada dalam satu file HTML dianggap suda
 | P3 | Dragon Peaks → Drakemoor; Dwarf Deepest → Khazad-Dûm; Vampire Underworld/Graveyard/Castle → Nosferatum; Elf Forest/Sacred Grove → Sylvaen'thal; Dark Elf area → Umbra-Vale; Fracture Zone dan Void Dimension adalah zona khusus Great Fracture, bukan kerajaan baru. |
 | P4 | Loot dipisah menjadi source selection, weapon-rank pool, dan signature/guaranteed reward. Tabel chest meng-override fallback umum. Sisa 0,5% pada fallback E–S berarti tidak ada weapon drop. Chest rarity lama digunakan untuk loot non-weapon/bonus, bukan roll rank kedua. |
 | P5 | Efek ekstrem tetap kuat tetapi tidak boleh merusak boss phase, quest, reward ownership, protected terrain, atau world progression. Instant kill berlaku pada non-boss; time rewind hanya combat state; skill lock bersifat sementara. |
+| W-01 | Semua 20 region dan enam kerajaan dapat dijelajahi sejak awal; urutan kunjungan kingdom fleksibel. Recommended level bukan required level. |
+| W-02 | Story triggers mengubah keadaan cerita/dunia, bukan membuka akses geografis. Semua boss/landmark dapat ditemukan dan dicoba sejak awal; sequence breaking diterima. |
+| W-03 | Whispering Glade adalah spawn di Mirror Lake, dalam Whispering Woods. Forest of Whispers menjadi istilah payung opening/vertical slice. |
+| W-04 | Semua enam companion dapat direkrut dalam satu playthrough; True Ending membutuhkan minimal tiga companion. Active party slots masih belum ditentukan. |
 
 Pemetaan Ocean/Serpent Zone dan Hidden Library **belum diputuskan**.
 
@@ -45,17 +49,11 @@ Pemetaan Ocean/Serpent Zone dan Hidden Library **belum diputuskan**.
 
 **Perlu keputusan:** setujukah pembagian tiga kerajaan fokus + tiga kerajaan chapter ringkas, atau keenam kerajaan harus mendapat kedalaman chapter yang relatif setara?
 
-### P-02 — Urutan kunjungan kerajaan
-**Proposal:** urutan kunjungan fleksibel, tetapi tetap dibatasi progression dan kebutuhan cerita.
+### P-02 — Urutan kunjungan kerajaan (diselesaikan oleh World Building v1.0)
+Urutan kunjungan fleksibel. Keenam kerajaan dapat didatangi sejak awal dan tidak memiliki geographic/story access gate. Story flags dan konflik tetap dicatat berdasarkan tindakan pemain.
 
-**Perlu keputusan:** urutan bebas, semi-bebas dengan beberapa gerbang progression, atau urutan cerita tetap?
-
-### P-03 — Status Forest of Whispers
-**Konteks:** Forest of Whispers adalah lokasi pembuka Act 1.
-
-**Proposal sebelumnya:** wilayah netral/perbatasan di luar enam kerajaan. Status ini belum pernah dikunci oleh pemain.
-
-**Perlu keputusan:** Forest berada di luar wilayah kerajaan, termasuk wilayah salah satu kerajaan, atau memiliki status lain?
+### P-03 — Status Forest of Whispers (nama lokasi diselesaikan; sovereignty tetap terbuka)
+Whispering Glade berada di tepi Mirror Lake dalam region Whispering Woods. Forest of Whispers menjadi istilah payung untuk opening chapter/vertical slice. Whispering Woods tidak dihitung sebagai kerajaan ketujuh. Status kedaulatan/politik wilayah wilderness ini belum ditetapkan.
 
 ---
 
@@ -70,10 +68,10 @@ Pemetaan Ocean/Serpent Zone dan Hidden Library **belum diputuskan**.
 
 **Perlu keputusan:** tentukan prioritas ending atau aturan eksklusif agar satu playthrough hanya memenuhi satu ending final.
 
-### C-02 — Tujuh penjaga baru vs batas tiga companion
-True Ending menyebut companion menjadi "tujuh penjaga baru", sedangkan sistem recruitment membatasi pemain maksimal tiga companion dari enam kandidat.
+### C-02 — Tujuh penjaga baru vs roster enam companion
+World Building v1.0 memperbarui aturan recruitment: seluruh enam companion dapat direkrut dalam satu playthrough dan True Ending membutuhkan minimal tiga. Batas maksimal tiga companion yang direkrut telah dihapus; active party slots masih belum diputuskan.
 
-**Perlu keputusan:** siapa/apa yang dimaksud tujuh penjaga baru? Apakah frasa itu simbolis, melibatkan tujuh entitas/sin, atau memiliki arti lain? Tidak ada interpretasi yang dikunci dalam audit ini.
+True Ending masih menyebut "tujuh penjaga baru". Interpretasi yang mungkin adalah MC ditambah enam companion, tetapi makna ini belum dikunci sebagai canon dan tetap perlu keputusan pemain.
 
 ### C-03 — Batas dan koleksi senjata rank SS (diselesaikan)
 
@@ -84,9 +82,9 @@ Balancing jumlah yang bisa diperoleh per run tetap diuji pada milestone progress
 
 
 ### C-04 — Upgrade +3/+4 dan Grimbor
-Upgrade +3/+4 disebut membutuhkan Grimbor sebagai companion, tetapi pemain hanya dapat merekrut maksimal tiga dari enam companion.
+Seluruh enam companion kini dapat direkrut dalam satu playthrough, tetapi upgrade +3/+4 tetap mensyaratkan Grimbor pada rancangan lama.
 
-**Perlu keputusan:** apakah tidak merekrut Grimbor memang harus menutup upgrade tersebut, atau apakah akses upgrade perlu aturan alternatif? Tidak ada NPC/vendor alternatif yang ditambahkan.
+**Masih perlu keputusan:** apakah syarat ini memerlukan Grimbor berada di active party, cukup direkrut, atau hanya harus menyelesaikan personal quest First Anvil? Active party slots belum ditetapkan.
 
 ### C-05 — Seven Keys dan enam kerajaan
 Seven Keys disebut satu kunci untuk masing-masing dari tujuh sin, sementara dunia memiliki enam kerajaan utama.
@@ -147,18 +145,19 @@ Warden of Eden menjadi satu-satunya pengecualian untuk first-L gate. Empat boss 
 
 
 
-### C-14 — Perbedaan nama dan lokasi boss/area (sebagian diselesaikan melalui P3)
+### C-14 — Perbedaan nama dan lokasi boss/area (diperbarui oleh World Building v1.0)
 
-Pemetaan yang telah disetujui:
+Pemetaan kanonis:
 - Dragon Peaks → Drakemoor.
 - Dwarf Deepest Forge/Mine → Khazad-Dûm.
 - Vampire Underworld/Graveyard/Castle → Nosferatum.
 - Elf Forest/Sacred Grove → Sylvaen'thal.
 - Dark Elf area → Umbra-Vale.
-- Fracture Zone dan Void Dimension → zona/ruang khusus terkait Great Fracture, bukan kerajaan baru.
+- Fracture Zone / The Scar / Void Dimension → zona khusus Great Fracture, bukan kerajaan baru.
+- Whispering Glade / Mirror Lake / Whispering Falls / Deep Woods → sub-area Whispering Woods.
 
 Masih terbuka:
-- Ocean/Serpent Zone belum memiliki region induk.
+- Ocean/Serpent Zone belum dipetakan secara tepat ke Broken Sea, Sunken Isles, atau Coral Abyss.
 - Hidden Library belum memiliki region induk.
 - The Devourer muncul sebagai sumber Event Horizon (SS) di Void Dimension dan juga sebagai L-Tier Boss pemberi The Paradox di Vampire Underworld. Perlu dipastikan apakah keduanya satu boss dengan dua fase/lokasi, dua encounter berbeda dengan nama sama, atau satu entry lokasi yang belum konsisten.
 
@@ -201,9 +200,14 @@ Syarat Eden's End menyebut kemenangan tanpa terkena hit dari Draven, sementara p
 
 Hal berikut sudah dimasukkan/ditandai di GDD karena tertulis jelas pada konsep awal:
 - Reveal: MC adalah kesadaran asli Aethermoor yang terpecah; menyelamatkan dunia berkaitan dengan menyatukan diri.
+- Aethermoor terdiri dari 20 region utama; semua region dan enam kerajaan dapat dijelajahi sejak awal.
+- Recommended level dan danger rating adalah peringatan, bukan level gate.
+- Death system menjatuhkan gold, bukan inventory atau quest progress.
+- Enam companion dapat direkrut; True Ending membutuhkan minimal tiga.
 - Pilihan dialog umumnya 2–4 opsi.
 - Timer 5 detik digunakan pada momen pilihan krusial.
 - Ending Good/Evil/True beserta syarat awalnya dicatat sebagai rancangan, bukan hasil balancing final.
+- World map dan open-world rules mengacu ke [WORLD_BUILDING.md](WORLD_BUILDING.md) versi 1.0.
 - Detail weapon/loot terbaru mengacu ke [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md) versi 3.1; `prompts/03-weapon-and-loot.md` tetap dipertahankan sebagai arsip versi sebelumnya.
 
 ---
@@ -214,3 +218,23 @@ Hal berikut sudah dimasukkan/ditandai di GDD karena tertulis jelas pada konsep a
 2. Saran desain boleh diajukan, tetapi statusnya tetap proposal.
 3. Setelah pemain menyetujui keputusan, perbarui GDD, roadmap, dan dokumen terkait.
 4. Jika sebuah aturan belum diputuskan, pertahankan sebagai open decision dan jangan mengunci perilaku dalam kode.
+
+
+### C-19 — Boss dapat ditantang sebelum reward prerequisites terpenuhi
+
+World Building v1.0 menetapkan semua boss dapat ditemukan dan ditantang sejak awal. Weapon v3.1 tetap memiliki syarat counter weapon/quest untuk reward L tertentu.
+
+**Perlu keputusan implementasi:** jika boss dikalahkan sebelum syarat reward khusus terpenuhi, apakah encounter dapat diulang, reward khusus tertunda, atau reward alternatif diberikan? Akses wilayah dan arena tetap tidak boleh dikunci.
+
+### C-20 — Sequence-break Draven vs enam kingdom story flags
+
+Jalur cerita normal menyelesaikan enam kingdom story flags. World Building v1.0 juga mengizinkan Draven ditantang sejak awal dan victory sequence-break dapat menyingkat cerita.
+
+**Perlu keputusan implementasi:** tetapkan bentuk outcome/ending jika Draven dikalahkan sebelum keenam kingdom story flags selesai, tanpa membuat pemain soft-lock atau menganggap wilayah kerajaan tertutup.
+
+### C-21 — World scale dan active party slots
+
+- Target 15.000 km² adalah skala worldbuilding; unit teknis world dan chunk belum diuji.
+- Enam companion dapat direkrut, tetapi active party slot belum ditetapkan.
+- Kedua hal tersebut harus diputuskan saat technical/party-system design.
+
