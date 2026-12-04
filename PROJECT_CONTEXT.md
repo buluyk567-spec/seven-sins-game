@@ -1,6 +1,6 @@
 # PROJECT CONTEXT — SEVEN SINS: THE FRACTURED SOUL
 
-**Project version:** v0.002 — Entity Schema & Validation (verified)  
+**Project version:** v0.003 — Data Catalog (in progress)  
 **Repository:** https://github.com/buluyk567-spec/seven-sins-game
 
 Read this first when continuing the project in a new conversation. It summarizes status and navigation; it does not override detailed design documents or implemented source.
@@ -17,24 +17,25 @@ Single-player 2D pixel-art side-scrolling dark fantasy; hybrid sandbox and Actio
 
 Inspect the latest main branch commit and file tree before editing. Report conflicts between authoritative sources rather than silently changing an established rule.
 
-## Current milestone: v0.002 — Entity Schema & Validation
-**Status:** Schema and validator implemented; 17 automated tests passed in GitHub Actions run #21.
+## Current milestone: v0.003 — Data Catalog
+**Status:** In progress. The canonical Seven Sins and six Kingdom foundation catalogs are committed; the latest catalog validation run is pending.
 
-Included:
-- Modular repository/source layout and project continuity documents.
-- index.html browser entry point and native JavaScript ES-module bootstrap.
-- Entity schema version 1 in src/data/schema.js.
-- Dependency-free entity, dataset, and reference validator in src/data/validate.js.
-- SCHEMA_GUIDE.md documenting contract boundaries and deliberate unresolved values.
-- Node built-in test suite in tests/data-validation.test.js and npm test script.
-- GitHub Actions workflow configured to run npm test on pushes and pull requests.
+### Completed in Batch 1
+- Seven Sin definitions from GDD v0.6, preserving names, aura labels, skill names, and gameplay identities.
+- Six Kingdom definitions from World Building v1.0, preserving canonical names, primary races, and territorial descriptions.
+- Stable lowercase ASCII kebab-case ID convention and catalog manifest.
+- Catalog validation tests covering manifest counts, schema contracts, canonical order/names, and Drakemoor's Dragon Peaks territory.
 
-Not implemented:
-- Populated data catalogs for the full game.
-- Gameplay systems, renderer, movement, combat, dialogue runtime, quest runtime, save/load, or region streaming.
-- Asset production and build/bundle pipeline.
+### Still pending in v0.003
+- Initial weapon definitions based on the approved Weapon & Loot Design progression.
+- Initial item and equipment definitions.
+- Initial enemy and boss definitions.
+- Initial six companion definitions, without inventing unresolved recruitment or party rules.
+- Further catalog batches and full cross-reference validation as dependent catalogs become available.
 
-**Verification note:** The Node.js test suite completed successfully in GitHub Actions run #21. [View run](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
+**Verification note:** v0.002 schema validation passed in GitHub Actions run #21. The new v0.003 catalog tests have been committed and await the latest Actions result.
+
+**Not implemented:** Gameplay systems, combat, renderer, save/load, region streaming, and final assets remain outside the current catalog batch.
 
 ## Architecture principles
 - **Data:** static definitions of content (weapons, enemies, regions, dialog, quests).
@@ -73,12 +74,14 @@ Keep project version, schema version, and save-format version separate. Current 
 - src/data/SCHEMA_GUIDE.md
 
 ## Next work
-1. Run `npm test` and resolve any test failures.
-2. Confirm the schema test workflow or manual test output.
-3. Complete v0.002 acceptance checks and document its verified checkpoint.
-4. Proceed to v0.003 — Data Catalog, starting with the seven Sin definitions and core shared data.
+1. Verify the latest v0.003 catalog test run in GitHub Actions.
+2. Add weapon catalog entries in controlled batches, following WEAPON_LOOT_DESIGN.md and preserving P1–P5 / L-tier rules.
+3. Add item and equipment entries only where source material supports the definitions.
+4. Add enemy and boss entries from GDD and World Building without inventing unresolved reward or sequence-break behavior.
+5. Add the six companion definitions while keeping active-party capacity unresolved.
+6. Add the region catalog in v0.004, then validate Kingdom region references and other world cross-references.
 
-Keep unresolved questions unresolved, especially active party slot count, Sin Meter versus Sin Alignment/Dominance, ending-condition conflicts, and incomplete boss reward/sequence-break behavior.
+Keep unresolved decisions open, especially Sin Meter versus Sin Alignment/Dominance, ending-condition conflicts, active party slots, Devourer dual source, Draven no-hit, early reward handling, and world scale.
 
 ## New-conversation handoff
 1. Inspect latest main commit and repository tree.
