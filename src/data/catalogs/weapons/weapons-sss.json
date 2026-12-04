@@ -1,0 +1,625 @@
+[
+  {
+    "id": "the-unmaker",
+    "name": "THE UNMAKER",
+    "category": "blade",
+    "weaponType": "Void Blade",
+    "rank": "SSS",
+    "baseDamage": 95,
+    "description": "Combat identity: Weapon debuff dengan penetrasi defense, penghapusan buff sementara, dan transformasi menjadi sabit dengan jangkauan lebih besar. Senjata memiliki personality dan dapat berdialog dengan MC.\n\nVisual concept (art-direction interpretation): Bilah void hitam pekat dengan bagian tengah seolah berlubang dan tepian yang tidak sepenuhnya lurus. Siluet pedang dapat terurai menjadi lengkung sabit saat True Form, seolah materialnya tidak stabil.\n\nAcquisition: Menyelesaikan Song of the Seven (7/7) dan mengalahkan 7 Void Bosses.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "the-unmaker-half-defense",
+        "name": "Void Rend",
+        "description": "Mengabaikan 50% defense target.",
+        "effects": [
+          {
+            "type": "ignore_defense",
+            "params": {
+              "percent": 50
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "the-unmaker-unmake",
+        "name": "Unmake",
+        "description": "Target kehilangan 1 buff dan 1 skill slot selama 15 detik. Skill slot hanya dinonaktifkan sementara, tidak dihapus permanen; penerapan pada boss mengikuti encounter rules. Cooldown 30 detik.",
+        "cooldownSeconds": 30,
+        "durationSeconds": 15,
+        "effects": [
+          {
+            "type": "remove_target_buff",
+            "params": {
+              "count": 1
+            }
+          },
+          {
+            "type": "temporarily_disable_skill_slot",
+            "params": {
+              "count": 1,
+              "durationSeconds": 15,
+              "permanentRemoval": false,
+              "respectsEncounterRules": true
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "the-unmaker-true-form",
+        "name": "True Form",
+        "description": "Berubah menjadi Void Scythe dengan jangkauan 3 kali lipat selama 15 detik.",
+        "durationSeconds": 15,
+        "effects": [
+          {
+            "type": "morph_weapon",
+            "params": {
+              "form": "void_scythe",
+              "rangeMultiplier": 3
+            }
+          }
+        ]
+      }
+    ],
+    "curses": [
+      {
+        "id": "the-unmaker-void-drain",
+        "name": "Void Drain",
+        "description": "HP MC terkuras 1% per detik selama senjata dipakai.",
+        "effects": [
+          {
+            "type": "equipped_health_drain",
+            "params": {
+              "percentPerSecond": 1
+            }
+          }
+        ]
+      }
+    ],
+    "uniqueProperties": [
+      "Weapon memiliki personality dan dialog khusus dengan MC."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "genesis-edge",
+    "name": "GENESIS EDGE",
+    "category": "blade",
+    "weaponType": "Primordial Longsword",
+    "rank": "SSS",
+    "baseDamage": 90,
+    "description": "Combat identity: Pedang sustain yang memulihkan HP di luar combat, mereset cooldown melalui Rewrite, lalu mengubah setiap hit menjadi sumber healing orb.\n\nVisual concept (art-direction interpretation): Longsword primordial dengan bilah lurus putih-keemasan, guard sederhana, dan pola lingkaran penciptaan pada pangkal. Saat Genesis Mode aktif, setiap tebasan meninggalkan jejak orb cahaya yang kembali ke pemilik.\n\nAcquisition: The First Smith's Memory quest chain, terdiri dari 5 quest di 5 kingdom.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "genesis-edge-out-of-combat-regeneration",
+        "name": "Primordial Recovery",
+        "description": "Memulihkan HP 5% per detik ketika tidak sedang combat.",
+        "effects": [
+          {
+            "type": "out_of_combat_health_regeneration",
+            "params": {
+              "percentPerSecond": 5
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "genesis-edge-rewrite",
+        "name": "Rewrite",
+        "description": "Mereset seluruh cooldown. Cooldown 20 detik.",
+        "cooldownSeconds": 20,
+        "effects": [
+          {
+            "type": "reset_all_cooldowns",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "genesis-edge-genesis-mode",
+        "name": "Genesis Mode",
+        "description": "Setiap hit menghasilkan healing orb selama 15 detik.",
+        "durationSeconds": 15,
+        "effects": [
+          {
+            "type": "spawn_healing_orb_on_hit",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "curses": [],
+    "uniqueProperties": [],
+    "lootTableIds": []
+  },
+  {
+    "id": "titans-fist",
+    "name": "TITAN'S FIST",
+    "category": "blunt",
+    "weaponType": "Colossal Hammer",
+    "rank": "SSS",
+    "baseDamage": 100,
+    "description": "Combat identity: Heavy blunt weapon yang mengguncang area setiap kali mengenai target. World Split merusak tanah yang dapat dihancurkan, sedangkan Colossus Mode membuatnya masif dan tahan knockback.\n\nVisual concept (art-direction interpretation): Palu kolosal dengan kepala seperti balok batu-besi, satu sisi menyerupai kepalan raksasa. Retakan pijar membelah kepala palu dan serpihan batu mengambang di sekelilingnya saat Colossus Mode.\n\nAcquisition: The Titan, optional super-boss di Dwarf Deepest Forge.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "titans-fist-mini-earthquake",
+        "name": "Mini Earthquake",
+        "description": "Setiap hit menciptakan mini-earthquake dengan AoE 50.",
+        "effects": [
+          {
+            "type": "on_hit_ground_quake",
+            "params": {
+              "areaOfEffect": 50
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "titans-fist-world-split",
+        "name": "World Split",
+        "description": "Membelah tanah sehingga musuh jatuh. Penghancuran terrain hanya berlaku pada tile breakable, bukan boundary atau struktur progression. Cooldown 60 detik.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "breakable_terrain_fissure",
+            "params": {
+              "affectsBreakableTilesOnly": true,
+              "protectQuestStructures": true
+            }
+          },
+          {
+            "type": "ground_fall_control",
+            "params": {
+              "targetEffect": "enemies_fall"
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "titans-fist-colossus-mode",
+        "name": "Colossus Mode",
+        "description": "Ukuran menjadi 3 kali lipat dan pemakai kebal knockback selama 20 detik.",
+        "durationSeconds": 20,
+        "effects": [
+          {
+            "type": "weapon_size_multiplier",
+            "params": {
+              "multiplier": 3
+            }
+          },
+          {
+            "type": "knockback_immunity",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "curses": [
+      {
+        "id": "titans-fist-heavy-burden",
+        "name": "Heavy Burden",
+        "description": "Tidak dapat berlari saat senjata ini dipakai; hanya dapat berjalan lambat.",
+        "effects": [
+          {
+            "type": "movement_restriction",
+            "params": {
+              "canRun": false,
+              "moveMode": "slow_walk"
+            }
+          }
+        ]
+      }
+    ],
+    "uniqueProperties": [],
+    "lootTableIds": []
+  },
+  {
+    "id": "the-world-serpent",
+    "name": "THE WORLD SERPENT",
+    "category": "polearm",
+    "weaponType": "Living Spear",
+    "rank": "SSS",
+    "baseDamage": 92,
+    "description": "Combat identity: Living weapon yang sesekali menyerang sendiri. Coil mengunci satu musuh, sementara senjata dapat memanjang untuk menyerang jarak apa pun pada interval tertentu.\n\nVisual concept (art-direction interpretation): Tombak hidup dengan batang menyerupai tubuh ular panjang, sisik kecil membentuk grip, dan mata hidup dekat kepala tombak. Mata tombak seperti rahang terbuka; batang dapat memanjang seperti ular yang meluruskan tubuh.\n\nAcquisition: Jörmungandr's Child, boss opsional di Ocean/Serpent Zone. Lokasi spesifik zone belum dipetakan ke region induk.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "the-world-serpent-autonomous-strike",
+        "name": "Living Instinct",
+        "description": "Tombak hidup sesekali melakukan serangan sendiri; frekuensinya belum ditentukan.",
+        "effects": [
+          {
+            "type": "autonomous_weapon_attack",
+            "params": {
+              "frequency": "occasional_unspecified"
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "the-world-serpent-coil",
+        "name": "Coil",
+        "description": "Melilit dan menahan musuh selama 3 detik. Cooldown 30 detik.",
+        "cooldownSeconds": 30,
+        "durationSeconds": 3,
+        "effects": [
+          {
+            "type": "root_or_trap_target",
+            "params": {
+              "durationSeconds": 3
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Dapat memanjang untuk mengenai target pada jarak apa pun, sekali setiap 10 detik."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "event-horizon",
+    "name": "EVENT HORIZON",
+    "category": "ranged",
+    "weaponType": "Bow",
+    "rank": "SSS",
+    "baseDamage": 88,
+    "description": "Combat identity: Bow kontrol ruang: setiap panah menciptakan mini black hole yang menarik musuh. Singularity memperbesar tarikan dan menambahkan 200 AoE.\n\nVisual concept (art-direction interpretation): Busur arcane dengan dua limb cekung mengarah ke pusat seperti garis horizon. String menahan anak panah gelap yang dikelilingi cincin gravitasi; proyektil menarik debu ke pusatnya.\n\nAcquisition: The Devourer, optional boss di Void Dimension. DESIGN_REVIEW C-17: The Devourer juga tercatat sebagai sumber L reward di Vampire Underworld; hubungan dua entry belum diputuskan.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "event-horizon-black-hole-arrow",
+        "name": "Black Hole Arrow",
+        "description": "Panah menciptakan mini black hole yang menarik musuh.",
+        "effects": [
+          {
+            "type": "projectile_gravity_pull",
+            "params": {
+              "areaEffect": "mini_black_hole"
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "event-horizon-singularity",
+        "name": "Singularity",
+        "description": "Tarikan besar yang diikuti 200 AoE damage. Cooldown 60 detik.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "large_area_gravity_pull",
+            "params": {}
+          },
+          {
+            "type": "area_damage",
+            "params": {
+              "damage": 200
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Panah tidak dapat diblokir atau dipantulkan."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "judgement-day",
+    "name": "JUDGEMENT DAY",
+    "category": "ranged",
+    "weaponType": "Cannon",
+    "rank": "SSS",
+    "baseDamage": 95,
+    "description": "Combat identity: Ranged artillery dengan ledakan area besar, tetapi menuntut jeda tembak delapan detik dan reload tiga detik yang dapat diganggu. Rain of Judgement mengganti satu tembakan berat dengan salvo.\n\nVisual concept (art-direction interpretation): Cannon besar dengan laras silinder pendek, ruang amunisi tebal, dan rangka penyangga berat. Bagian atas memuat rel peluncur untuk rentetan shell; bentuknya seperti meriam portabel, bukan senapan.\n\nAcquisition: The Judge, optional boss di Fracture Zone.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "judgement-day-heavy-ordnance",
+        "name": "Heavy Ordnance",
+        "description": "Memiliki serangan area besar dan laju satu tembakan setiap 8 detik.",
+        "effects": [
+          {
+            "type": "weapon_firing_interval",
+            "params": {
+              "seconds": 8
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "judgement-day-rain-of-judgement",
+        "name": "Rain of Judgement",
+        "description": "Menembakkan 20 shell ke suatu area. Cooldown 90 detik.",
+        "cooldownSeconds": 90,
+        "effects": [
+          {
+            "type": "area_shell_barrage",
+            "params": {
+              "shellCount": 20
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [
+      {
+        "id": "judgement-day-reload",
+        "name": "Interrupted Reload",
+        "description": "Waktu reload 3 detik dan dapat diinterupsi.",
+        "durationSeconds": 3,
+        "effects": [
+          {
+            "type": "interruptible_reload",
+            "params": {
+              "durationSeconds": 3
+            }
+          }
+        ]
+      }
+    ],
+    "uniqueProperties": [],
+    "lootTableIds": []
+  },
+  {
+    "id": "the-first-spell",
+    "name": "THE FIRST SPELL",
+    "category": "magic",
+    "weaponType": "Ancient Tome",
+    "rank": "SSS",
+    "baseDamage": 90,
+    "description": "Combat identity: Tome universal yang dapat melempar spell apa pun yang sudah terbuka. Original Magic menggabungkan tiga spell elemental sekaligus; kondisi keseimbangan tujuh Sin menghilangkan biaya MP.\n\nVisual concept (art-direction interpretation): Kitab kuno besar dengan sampul seperti batu berlapis logam, tiga lambang elemen tersusun vertikal, dan halaman yang melayang dari punggung buku. Simbol spell berubah saat halaman dibuka.\n\nAcquisition: The Archmage, optional boss di Hidden Library. Lokasi induk Hidden Library belum ditentukan.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "the-first-spell-universal-lexicon",
+        "name": "Universal Lexicon",
+        "description": "Dapat melempar spell apa pun yang sudah dibuka/unlocked oleh pemain.",
+        "effects": [
+          {
+            "type": "cast_any_unlocked_spell",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "the-first-spell-original-magic",
+        "name": "Original Magic",
+        "description": "Melempar ketiga elemental spell sekaligus. Cooldown 45 detik.",
+        "cooldownSeconds": 45,
+        "effects": [
+          {
+            "type": "cast_all_elemental_spells",
+            "params": {
+              "count": 3
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Biaya MP menjadi 0 jika MC memenuhi kondisi '7 sins balanced'; definisi angka/ambang balanced belum dirumuskan dan tidak ditambahkan di sini."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "heart-of-creation",
+    "name": "HEART OF CREATION",
+    "category": "magic",
+    "weaponType": "Orb",
+    "rank": "SSS",
+    "baseDamage": 85,
+    "description": "Combat identity: Fokus magic untuk regenerasi MP dan spell power. Create memungkinkan pembuatan objek dari katalog yang diizinkan, bukan objek quest atau reward eksklusif.\n\nVisual concept (art-direction interpretation): Orb seukuran kepalan tangan dengan inti putih berlapis lingkaran geometris. Pecahan kecil mengorbit di sekelilingnya; garis cahaya membentuk sketsa objek sebelum objek tercipta.\n\nAcquisition: The Creator, optional boss tersembunyi Act 3.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "heart-of-creation-mana-well",
+        "name": "Mana Well",
+        "description": "MP beregenerasi 10 per detik dan spell power bertambah 50%.",
+        "effects": [
+          {
+            "type": "mana_regeneration",
+            "params": {
+              "perSecond": 10
+            }
+          },
+          {
+            "type": "spell_power_bonus",
+            "params": {
+              "bonusPercent": 50
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "heart-of-creation-create",
+        "name": "Create",
+        "description": "Membuat objek seperti wall, bridge, atau weapon dari katalog yang diizinkan. Tidak dapat membuat quest item, unique relic, boss, NPC penting, atau reward yang melewati unlock. Cooldown 60 detik.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "spawn_approved_catalog_object",
+            "params": {
+              "examples": [
+                "wall",
+                "bridge",
+                "weapon"
+              ],
+              "excludes": [
+                "quest_item",
+                "unique_relic",
+                "boss",
+                "important_npc",
+                "locked_reward"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Tidak dapat dilucuti/disarmed."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "fracture-walker",
+    "name": "FRACTURE-WALKER",
+    "category": "exotic",
+    "weaponType": "Void Gauntlets",
+    "rank": "SSS",
+    "baseDamage": 98,
+    "description": "Combat identity: Mobility exotic: teleport dash dengan invulnerability window singkat, Blink Strike di belakang target, dan Void Form untuk melewati dinding selama transformasi.\n\nVisual concept (art-direction interpretation): Sepasang gauntlet tipis berlapis pecahan void, dengan garis celah bercahaya pada ruas jari. Siluetnya menempel rapat ke tangan dan meninggalkan jejak bayangan terbelah ketika pemakai teleport dash.\n\nAcquisition: Void Walker quest chain, 5 quest di Fracture zones.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "fracture-walker-teleport-dash",
+        "name": "Fracture Dash",
+        "description": "Teleport dash memberi 0,1 detik invulnerability.",
+        "durationSeconds": 0.1,
+        "effects": [
+          {
+            "type": "teleport_dash_invulnerability",
+            "params": {
+              "durationSeconds": 0.1
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "fracture-walker-blink-strike",
+        "name": "Blink Strike",
+        "description": "Teleport ke belakang musuh dan melakukan critical hit. Cooldown 20 detik.",
+        "cooldownSeconds": 20,
+        "effects": [
+          {
+            "type": "teleport_behind_target",
+            "params": {}
+          },
+          {
+            "type": "critical_hit",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "fracture-walker-void-form",
+        "name": "Void Form",
+        "description": "Menembus dinding dan menjadi immune selama 15 detik; batas collision/quest world tetap berlaku.",
+        "durationSeconds": 15,
+        "effects": [
+          {
+            "type": "phase_through_walls",
+            "params": {
+              "respectsProtectedWorldBoundaries": true
+            }
+          },
+          {
+            "type": "immunity",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "curses": [],
+    "uniqueProperties": [],
+    "lootTableIds": []
+  },
+  {
+    "id": "the-first-sin",
+    "name": "THE FIRST SIN",
+    "category": "exotic",
+    "weaponType": "Adam's Blade (Exotic)",
+    "rank": "SSS",
+    "baseDamage": 105,
+    "description": "Combat identity: Exotic yang memperkuat seluruh tujuh Sin. Original Sin menerapkan tujuh debuff sekaligus; Seven-in-One mengaktifkan seluruh tujuh skill personality untuk durasi singkat.\n\nVisual concept (art-direction interpretation): Bilah primordial seperti pedang pertama manusia: satu mata lebar, guard minimal, dan material menyerupai batu/logam pertama. Tujuh garis warna mengalir dari gagang ke ujung, mewakili tujuh Sin tanpa menjadikannya tujuh bilah terpisah.\n\nAcquisition: Mengumpulkan 7 Sin Essence dari 7 sin-themed bosses lalu menempa di Void Forge.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "the-first-sin-sevenfold-alignment",
+        "name": "Sevenfold Alignment",
+        "description": "Bonus dari seluruh 7 Sin Alignment meningkat 10%.",
+        "effects": [
+          {
+            "type": "sin_alignment_bonus",
+            "params": {
+              "sinIds": [
+                "pride",
+                "greed",
+                "lust",
+                "sloth",
+                "wrath",
+                "envy",
+                "gluttony"
+              ],
+              "bonusPercent": 10
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "the-first-sin-original-sin",
+        "name": "Original Sin",
+        "description": "Menerapkan seluruh tujuh debuff pada musuh. Cooldown 60 detik; jenis debuff belum dirinci dalam sumber.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "apply_all_seven_sin_debuffs",
+            "params": {
+              "count": 7
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "the-first-sin-seven-in-one",
+        "name": "Seven-in-One",
+        "description": "Menggunakan ketujuh personality skill secara bersamaan selama 20 detik.",
+        "durationSeconds": 20,
+        "effects": [
+          {
+            "type": "activate_all_sin_personality_skills",
+            "params": {
+              "count": 7
+            }
+          }
+        ]
+      }
+    ],
+    "curses": [],
+    "uniqueProperties": [],
+    "lootTableIds": []
+  }
+]
