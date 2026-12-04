@@ -2,7 +2,7 @@
 
 Proyek game **2D pixel-art dark fantasy** dengan gameplay **hybrid Sandbox + Action RPG**, cerita bercabang, dan tujuh kepribadian berdasarkan Seven Deadly Sins.
 
-**Project version: v0.003 — Data Catalog (in progress)**
+**Project version: v0.003 — Data Catalog + M1 Core Prototype experiment**
 
 ## Mulai dari sini
 Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) terlebih dahulu untuk mengetahui posisi proyek dan melanjutkan pekerjaan di percakapan baru.
@@ -26,6 +26,8 @@ Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) terlebih dahulu untuk mengetahui p
 - [Development Roadmap](DEVELOPMENT_ROADMAP.md) — milestone dan acceptance criteria.
 - [Design Review](DESIGN_REVIEW.md) — konflik dan pertanyaan desain yang belum diputuskan.
 - [Data Schema Guide](src/data/SCHEMA_GUIDE.md) — entity contracts, validator behavior, and unresolved boundaries.
+- [Item System Design](ITEM_SYSTEM_DESIGN.md) — revised non-weapon item design draft v1.1.
+- [M1 Task Board](TASK_BOARD.md) — current prototype progress and acceptance checklist.
 
 ## Struktur source
 - **index.html** — browser entry point.
@@ -40,17 +42,47 @@ Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) terlebih dahulu untuk mengetahui p
 - **tests/** — Node built-in schema validation tests.
 - **tools/** — development and validation utilities.
 
+## M1 — First in-game visual experiment
+
+The current build opens directly into a first Canvas 2D experiment of **Whispering Glade / Mirror Lake**:
+- Move left/right with `A`/`D` or arrow keys.
+- Jump with `Space`.
+- Test a temporary ground dash with `Shift`.
+- Toggle diagnostics with `F3`.
+
+The player silhouette and environment geometry are placeholders. Canvas 2D is being evaluated only; the final renderer/engine is still undecided. Combat, inventory, HP/MP HUD, Sin switching, tile interaction, and final character art are not implemented yet.
+
+### Run locally on Windows
+
+1. Open the repository page and choose **Code → Download ZIP**: https://github.com/buluyk567-spec/seven-sins-game
+2. Extract the ZIP to a folder.
+3. Open Command Prompt or PowerShell in that folder (the folder containing `index.html`).
+4. Run:
+
+```powershell
+py -m http.server 8000
+```
+
+If `py` is unavailable, try `python -m http.server 8000`.
+
+5. Open http://localhost:8000 in the browser.
+6. To stop the local server, return to the terminal and press `Ctrl+C`.
+
+Do not open `index.html` by double-clicking it; the project uses JavaScript modules and should be served over localhost.
+
+### Automated tests
+
+Run `npm test` from the repository root using Node.js 22 or a compatible version. The M1 movement and camera tests are included in the same suite.
+
 ## Status implementasi
 
 **v0.001:** Project foundation and modular source layout.
 
-**v0.002:** Entity schema version 1, validator, schema guide, and automated tests are committed. All 17 schema tests passed in [GitHub Actions run #21](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
+**v0.002:** Entity schema version 1, validator, schema guide, and automated tests are committed.
 
-**v0.003 — In progress:** The seven canonical Sin definitions, six Kingdom definitions, and 30 high-tier weapons (15 SS, 10 SSS, 5 L) are populated in JSON catalogs. Every high-tier weapon includes combat details and a separately labeled visual concept. Item/equipment, enemy/boss, and companion catalog batches remain in progress. The weapon suite passed 24 tests with zero failures in [GitHub Actions run #58](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258604079) using Node.js 22.
+**v0.003 — In progress:** Seven canonical Sin definitions, six Kingdom definitions, and 30 high-tier weapons (15 SS, 10 SSS, 5 L) are populated in JSON catalogs. ITEM_SYSTEM_DESIGN.md v1.1 has been added as a revised draft; item/equipment JSON population remains pending.
 
-Gameplay systems, renderer, save system, region streaming, and final assets have not been implemented.
-
-Run tests with `npm test` from the repository root using a compatible Node.js version.
+**M1 — Core Prototype:** The first opening-area Canvas 2D experiment is committed. GitHub Actions run [#67](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47281040694) passed all 31 automated tests. Browser visual/input/performance playtest is still required; the final engine is not selected.
 
 ## Prinsip pengembangan
 1. Kerjakan bertahap melalui milestone dan commit yang jelas.
