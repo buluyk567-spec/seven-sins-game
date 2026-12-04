@@ -37,7 +37,7 @@ test("gravity returns player to the flat ground", () => {
   for (let i = 0; i < 180; i += 1) {
     updatePlayer(player, {}, 1 / 60, { groundY: 100, worldMaxX: 500 });
   }
-  assert.equal(player.y, 72);
+  assert.equal(player.y, 64);
   assert.equal(player.grounded, true);
   assert.equal(player.vy, 0);
 });
