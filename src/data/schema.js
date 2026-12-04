@@ -22,7 +22,7 @@ const object = (properties, required = [], options = {}) => ({
   ...options
 });
 const enumeration = (values, options = {}) => string({ enum: values, ...options });
-const nullableString = () => string({ nullable: true });
+const nullableString = () => string({ nullable: true, minLength: 1 });
 const jsonObject = () => object({}, [], { additionalProperties: { type: "json" } });
 
 const vector2 = object({
@@ -624,6 +624,7 @@ export const REFERENCE_RULES = Object.freeze([
   { entityType: "CompanionDefinition", path: "homeRegionId", collections: ["regions"] },
   { entityType: "CompanionDefinition", path: "homeSubAreaId", collections: ["subAreas"], nullable: true },
   { entityType: "CompanionDefinition", path: "recruitmentQuestId", collections: ["quests"] },
+  { entityType: "CompanionDefinition", path: "personalDialogIds[]", collections: ["dialogs"] },
   { entityType: "QuestDefinition", path: "giverNpcId", collections: ["npcs"], nullable: true },
   { entityType: "QuestDefinition", path: "prerequisiteQuestIds[]", collections: ["quests"] },
   { entityType: "CraftingRecipeDefinition", path: "ingredients[].itemDefinitionId", collections: ["items"] },
@@ -641,6 +642,9 @@ export const REFERENCE_RULES = Object.freeze([
   { entityType: "NPCState", path: "npcId", collections: ["npcs"] },
   { entityType: "CompanionState", path: "companionId", collections: ["companions"] },
   { entityType: "QuestState", path: "questId", collections: ["quests"] },
+  { entityType: "WorldState", path: "npcStates[].npcId", collections: ["npcs"] },
+  { entityType: "WorldState", path: "companionStates[].companionId", collections: ["companions"] },
+  { entityType: "WorldState", path: "questStates[].questId", collections: ["quests"] },
   { entityType: "WorldState", path: "regionProgress[].regionId", collections: ["regions"] },
   { entityType: "WorldState", path: "regionProgress[].openedChestIds[]", collections: ["chests"] },
   { entityType: "WorldState", path: "regionProgress[].defeatedBossIds[]", collections: ["bosses"] },
