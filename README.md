@@ -2,7 +2,7 @@
 
 Proyek game **2D pixel-art dark fantasy** dengan gameplay **hybrid Sandbox + Action RPG**, cerita bercabang, dan tujuh kepribadian berdasarkan Seven Deadly Sins.
 
-**Project version: v0.001 — Project Foundation**
+**Project version: v0.002 — Entity Schema & Validation (verification pending)**
 
 ## Mulai dari sini
 Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) terlebih dahulu untuk mengetahui posisi proyek dan melanjutkan pekerjaan di percakapan baru.
@@ -25,22 +25,25 @@ Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) terlebih dahulu untuk mengetahui p
 - [Weapon & Loot Design](WEAPON_LOOT_DESIGN.md) — weapon ranks, loot rules, dan progression P1–P5.
 - [Development Roadmap](DEVELOPMENT_ROADMAP.md) — milestone dan acceptance criteria.
 - [Design Review](DESIGN_REVIEW.md) — konflik dan pertanyaan desain yang belum diputuskan.
+- [Data Schema Guide](src/data/SCHEMA_GUIDE.md) — entity contracts, validator behavior, and unresolved boundaries.
 
 ## Struktur source
 - **index.html** — browser entry point.
 - **src/main.js** — application bootstrap.
 - **src/core/** — startup dan runtime coordination.
-- **src/data/** — schema dan static content definitions.
+- **src/data/** — entity schema, validation, and static content catalogs.
 - **src/state/** — mutable player/world/playthrough state.
 - **src/systems/** — gameplay rules and operations.
 - **src/render/** — rendering, camera, sprites, animation.
 - **src/ui/** — HUD, menus, dialogs, loading screen.
 - **assets/** — sprites, tilesets, backgrounds, audio, fonts.
-- **tests/** — automated and manual checks.
+- **tests/** — Node built-in schema validation tests.
 - **tools/** — development and validation utilities.
 
 ## Status implementasi
-**v0.001 — Project Foundation:** struktur modular, dokumen continuity, dan bootstrap screen sudah disiapkan. Gameplay, entity schema, validator, renderer, save system, region streaming, dan aset game belum diimplementasikan.
+**v0.002:** Entity schema version 1, validator, schema guide, and test cases are committed. Test execution is still pending confirmation. Gameplay, data catalogs, renderer, save system, region streaming, and final assets have not been implemented.
+
+Run tests with `npm test` from the repository root using a compatible Node.js version.
 
 ## Prinsip pengembangan
 1. Kerjakan bertahap melalui milestone dan commit yang jelas.
