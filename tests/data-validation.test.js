@@ -502,3 +502,26 @@ test("P5 extreme-effect guardrails are represented in the relevant weapon descri
   assert.equal(rewind.params.seconds, 5);
   assert.ok(rewind.params.excludes.includes("world_progress"));
 });
+
+
+test("weapon base damage and rank assignments match Weapon & Loot Design v3.1", async () => {
+  const [ss, sss, l] = await Promise.all([
+    loadCatalogJson("weapons/weapons-ss.json"),
+    loadCatalogJson("weapons/weapons-sss.json"),
+    loadCatalogJson("weapons/weapons-l.json")
+  ]);
+
+  assert.ok(ss.every(weapon => weapon.rank === "SS"));
+  assert.ok(sss.every(weapon => weapon.rank === "SSS"));
+  assert.ok(l.every(weapon => weapon.rank === "L"));
+
+  assert.deepEqual(ss.map(weapon => weapon.baseDamage), [
+    70, 65, 68, 75, 72, 68, 70, 60, 65, 62, 65, 63, 60, 65, 68
+  ]);
+  assert.deepEqual(sss.map(weapon => weapon.baseDamage), [
+    95, 90, 100, 92, 88, 95, 90, 85, 98, 105
+  ]);
+  assert.deepEqual(l.map(weapon => weapon.baseDamage), [
+    150, 145, 148, 140, 155
+  ]);
+});
