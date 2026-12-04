@@ -1,0 +1,811 @@
+[
+  {
+    "id": "the-first-blade",
+    "name": "THE FIRST BLADE",
+    "category": "blade",
+    "weaponType": "Ancient Longsword",
+    "rank": "SS",
+    "baseDamage": 70,
+    "description": "Combat identity: Pedang duel seimbang untuk kombo lima tebasan. Bonus khusus melawan manusia menjadikannya pilihan presisi melawan lawan humanoid.\n\nVisual concept (art-direction interpretation): Ancient longsword berbilah lurus dan ramping, guard sederhana dengan ukiran era purba, serta rune yang tampak seperti tulisan berubah ketika senjata berbicara. Terasa tua, terawat, dan memiliki aura artefak sadar.\n\nAcquisition: Void Mirror of Draven (opsional Act 2); Boss Level 45; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "the-first-blade-human-edge",
+        "name": "Human Edge",
+        "description": "+30% damage terhadap manusia.",
+        "effects": [
+          {
+            "type": "damage_bonus_vs_tag",
+            "params": {
+              "targetTag": "human",
+              "bonusPercent": 30
+            }
+          }
+        ]
+      },
+      {
+        "id": "the-first-blade-genesis-strike",
+        "name": "Genesis Strike",
+        "description": "Setiap rangkaian lima hit memicu serangan yang mengabaikan armor. Cooldown 30 detik.",
+        "cooldownSeconds": 30,
+        "effects": [
+          {
+            "type": "combo_strike",
+            "params": {
+              "hitCount": 5,
+              "ignoreArmor": true
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Senjata memiliki suara/personality dan memberikan lore saat sedang dipegang."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "bahamuts-last-breath",
+    "name": "BAHAMUT'S LAST BREATH",
+    "category": "blade",
+    "weaponType": "Greatsword",
+    "rank": "SS",
+    "baseDamage": 65,
+    "description": "Combat identity: Greatsword penghancur dengan payoff shockwave setiap hit kelima. Sky Fall mengubah lompatan menjadi serangan jatuh.\n\nVisual concept (art-direction interpretation): Greatsword besar dengan bilah lebar seperti taring naga, pangkal bertingkat menyerupai sisik, dan retakan pijar di sepanjang punggung pedang. Siluetnya berat dan agresif.\n\nAcquisition: Ancient Ash Drake, super-boss gunung berapi Drakemoor; Boss Level 48; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "bahamuts-last-breath-fifth-hit",
+        "name": "Draconic Shockwave",
+        "description": "Setiap hit kelima melepaskan shockwave dengan AoE 50.",
+        "effects": [
+          {
+            "type": "periodic_combo_shockwave",
+            "params": {
+              "hitCount": 5,
+              "areaOfEffect": 50
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "bahamuts-last-breath-sky-fall",
+        "name": "Sky Fall",
+        "description": "Melompat lalu menghantam tanah, menghasilkan 200 damage AoE. Cooldown 60 detik.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "leaping_area_slam",
+            "params": {
+              "damage": 200,
+              "areaOfEffect": true
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [],
+    "lootTableIds": []
+  },
+  {
+    "id": "edens-scar",
+    "name": "EDEN'S SCAR",
+    "category": "blade",
+    "weaponType": "Crystal Blade",
+    "rank": "SS",
+    "baseDamage": 68,
+    "description": "Combat identity: Senjata sustain: regenerasi HP konstan, Purge untuk pemulihan darurat, dan satu revive otomatis per hari dalam game.\n\nVisual concept (art-direction interpretation): Pedang kristal dengan inti bening hijau pucat, bilah sedikit organik seperti daun yang tumbuh menjadi pedang. Cahaya lembut mengalir di dalam kristal; retakan gelap menandai asalnya dari pohon terkorupsi.\n\nAcquisition: Corrupted Treant Prime di Elf Forest; membutuhkan 3 treasure dari kingdom lain; Boss Level 50; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "edens-scar-life-bloom",
+        "name": "Life Bloom",
+        "description": "Memulihkan HP sebesar 2% per detik.",
+        "effects": [
+          {
+            "type": "health_regeneration",
+            "params": {
+              "percentPerSecond": 2
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "edens-scar-purge",
+        "name": "Purge",
+        "description": "Menghapus seluruh debuff dan memulihkan 30% HP. Cooldown 45 detik.",
+        "cooldownSeconds": 45,
+        "effects": [
+          {
+            "type": "dispel_all_debuffs",
+            "params": {}
+          },
+          {
+            "type": "restore_health",
+            "params": {
+              "percent": 30
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [
+      {
+        "id": "edens-scar-last-bloom",
+        "name": "Last Bloom",
+        "description": "Sekali per hari dalam game, senjata menghidupkan kembali pemakainya secara otomatis.",
+        "effects": [
+          {
+            "type": "once_per_game_day_auto_revive",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "uniqueProperties": [
+      "Auto-revive memiliki batas satu kali per hari dalam game."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "worldbreaker",
+    "name": "WORLDBREAKER",
+    "category": "blunt",
+    "weaponType": "Warhammer",
+    "rank": "SS",
+    "baseDamage": 75,
+    "description": "Combat identity: Hammer berdampak area pada setiap pukulan. Shatter melemahkan armor, sedangkan Titan Mode memperbesar ukuran dan damage untuk jendela serangan singkat.\n\nVisual concept (art-direction interpretation): Warhammer berkepala besar dengan dua bidang penghantam asimetris, inti logam padat dan cincin pengunci seperti komponen mesin rune Dwarf. Gagang panjang memiliki penahan tangan untuk ayunan dua tangan.\n\nAcquisition: Anvil Prime, super-boss Dwarf Deepest Mine; Boss Level 52; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "worldbreaker-impact-wave",
+        "name": "Impact Wave",
+        "description": "Setiap hit menciptakan shockwave dengan AoE 30.",
+        "effects": [
+          {
+            "type": "on_hit_area_shockwave",
+            "params": {
+              "areaOfEffect": 30
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "worldbreaker-shatter",
+        "name": "Shatter",
+        "description": "Menghancurkan armor musuh; pada boss tercatat dapat mengurangi satu phase, tunduk pada aturan encounter. Cooldown 40 detik.",
+        "cooldownSeconds": 40,
+        "effects": [
+          {
+            "type": "destroy_enemy_armor",
+            "params": {
+              "bossPhaseReduction": 1,
+              "respectsEncounterRules": true
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "worldbreaker-titan-mode",
+        "name": "Titan Mode",
+        "description": "Ukuran senjata menjadi 2 kali lipat dan damage menjadi 3 kali lipat selama 20 detik.",
+        "durationSeconds": 20,
+        "effects": [
+          {
+            "type": "weapon_size_multiplier",
+            "params": {
+              "multiplier": 2
+            }
+          },
+          {
+            "type": "weapon_damage_multiplier",
+            "params": {
+              "multiplier": 3
+            }
+          }
+        ]
+      }
+    ],
+    "curses": [],
+    "uniqueProperties": [],
+    "lootTableIds": []
+  },
+  {
+    "id": "hammer-of-judgement",
+    "name": "HAMMER OF JUDGEMENT",
+    "category": "blunt",
+    "weaponType": "Warhammer",
+    "rank": "SS",
+    "baseDamage": 72,
+    "description": "Combat identity: Anti-undead dan anti-demon. Divine Smite memberi burst holy AoE; setiap undead yang dikalahkan dapat memperkuat batas HP permanen.\n\nVisual concept (art-direction interpretation): Warhammer suci dengan kepala persegi tegas, ornamen simbol pengadilan dan paku pendek pada sisi pemukul. Logam gelap dan aksen emas pucat memberi kesan relik paladin terkubur.\n\nAcquisition: Fallen Paladin, boss opsional Vampire Graveyard; Boss Level 47; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "hammer-of-judgement-holy-verdict",
+        "name": "Holy Verdict",
+        "description": "+50% damage terhadap undead dan demon.",
+        "effects": [
+          {
+            "type": "damage_bonus_vs_tags",
+            "params": {
+              "targetTags": [
+                "undead",
+                "demon"
+              ],
+              "bonusPercent": 50
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "hammer-of-judgement-divine-smite",
+        "name": "Divine Smite",
+        "description": "Serangan holy AoE yang menghasilkan 150 damage. Cooldown 45 detik.",
+        "cooldownSeconds": 45,
+        "effects": [
+          {
+            "type": "holy_area_damage",
+            "params": {
+              "damage": 150
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Setiap undead yang dibunuh menambah 1 permanent maximum HP, sampai maksimum bonus +100."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "longinus",
+    "name": "LONGINUS",
+    "category": "polearm",
+    "weaponType": "Spear",
+    "rank": "SS",
+    "baseDamage": 68,
+    "description": "Combat identity: Polearm dengan reach 100% lebih panjang dan kemampuan menembus objek/pertahanan sesuai guardrail P5. Gae Bolg menjadi lemparan lurus yang mengenai target dalam satu garis.\n\nVisual concept (art-direction interpretation): Tombak sangat panjang dengan mata ramping seperti jarum dari satu garis logam. Pangkal mata memiliki cincin penyeimbang; batang lurus tanpa ornamen besar agar siluet tusukan terbaca tajam.\n\nAcquisition: The Pierced One, boss opsional tersembunyi di Fracture Zone; Boss Level 53; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "longinus-extended-reach",
+        "name": "Extended Reach",
+        "description": "Reach serangan meningkat 100% dan tusukan dapat menembus dinding; tetap menghormati scripted immunity, puzzle barrier, dan gate encounter.",
+        "effects": [
+          {
+            "type": "weapon_reach_bonus",
+            "params": {
+              "bonusPercent": 100
+            }
+          },
+          {
+            "type": "pierce_geometry_and_targets",
+            "params": {
+              "includesWalls": true,
+              "respectsScriptedImmunity": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "longinus-defense-piercing",
+        "name": "Absolute Piercing",
+        "description": "Damage mengabaikan seluruh defense menurut spesifikasi senjata, tetapi tidak melewati scripted immunity atau phase gate.",
+        "effects": [
+          {
+            "type": "ignore_all_defense",
+            "params": {
+              "respectsEncounterRules": true
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "longinus-gae-bolg",
+        "name": "Gae Bolg",
+        "description": "Melempar tombak dalam satu garis dan mengenai target yang berada di jalurnya. Cooldown 30 detik.",
+        "cooldownSeconds": 30,
+        "effects": [
+          {
+            "type": "line_throw_attack",
+            "params": {
+              "hitsTargetsInLine": true
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [],
+    "lootTableIds": []
+  },
+  {
+    "id": "soul-reaper-prime",
+    "name": "SOUL REAPER PRIME",
+    "category": "polearm",
+    "weaponType": "Scythe",
+    "rank": "SS",
+    "baseDamage": 70,
+    "description": "Combat identity: Senjata sweep untuk menguasai kerumunan dalam busur 180°. Harvest mengeksekusi musuh yang sudah kritis, dan kill membangun bonus damage bertumpuk.\n\nVisual concept (art-direction interpretation): Scythe bergagang panjang gelap dengan bilah sabit besar berlapis seperti tulang. Pangkal bilah menampilkan rongga berbentuk mata; soul-orb kecil mengambang dekat pengait sebagai penanda Soul stack.\n\nAcquisition: Reaper of the Void, boss opsional Act 3; Boss Level 51; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "soul-reaper-prime-wide-sweep",
+        "name": "Reaper's Arc",
+        "description": "Sweep attack mengenai semua target dalam busur 180 derajat.",
+        "effects": [
+          {
+            "type": "sweep_attack",
+            "params": {
+              "arcDegrees": 180
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "soul-reaper-prime-harvest",
+        "name": "Harvest",
+        "description": "Mengeksekusi musuh biasa dengan HP di bawah 20%. Boss tetap mengikuti HP, phase, dan encounter rules. Cooldown 60 detik.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "execute_low_health_target",
+            "params": {
+              "healthThresholdPercent": 20,
+              "bossBehavior": "respect_encounter_rules"
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Setiap kill memberi 1 Soul stack, maksimum 10; setiap stack menambah damage 3%."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "starfall-bow",
+    "name": "STARFALL BOW",
+    "category": "ranged",
+    "weaponType": "Longbow",
+    "rank": "SS",
+    "baseDamage": 60,
+    "description": "Combat identity: Long-range homing bow yang mengubah panah menjadi proyektil meteor ber-AoE. Meteor Rain membanjiri satu area dengan sepuluh panah.\n\nVisual concept (art-direction interpretation): Longbow ramping dengan dua limb melengkung seperti pecahan komet. String tampak seperti benang cahaya; kepala anak panah berupa kristal menyala seperti meteor kecil.\n\nAcquisition: Fallen Star, boss opsional Dragon Peaks; Boss Level 46; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "starfall-bow-meteor-arrows",
+        "name": "Meteor Arrows",
+        "description": "Panah berubah menjadi meteor kecil dengan AoE 40.",
+        "effects": [
+          {
+            "type": "projectile_area_impact",
+            "params": {
+              "projectile": "meteor",
+              "areaOfEffect": 40
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "starfall-bow-meteor-rain",
+        "name": "Meteor Rain",
+        "description": "Menembakkan 10 panah ke suatu area. Cooldown 45 detik.",
+        "cooldownSeconds": 45,
+        "effects": [
+          {
+            "type": "area_projectile_barrage",
+            "params": {
+              "projectileCount": 10
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Panah memburu target secara otomatis (auto-home)."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "heavens-piercer",
+    "name": "HEAVEN'S PIERCER",
+    "category": "ranged",
+    "weaponType": "Javelin",
+    "rank": "SS",
+    "baseDamage": 65,
+    "description": "Combat identity: Senjata lempar yang menghubungkan hingga tiga target melalui chain lightning. Setelah dilempar, senjata kembali otomatis ke tangan.\n\nVisual concept (art-direction interpretation): Javelin ringan berujung kristal konduktor, batang perak-biru dan sirip kecil di belakang kepala tombak. Bentuknya terbaca sebagai senjata lempar satu tangan, bukan spear panjang untuk thrust.\n\nAcquisition: Storm Tyrant, boss opsional Dragon Peaks; Boss Level 49; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "heavens-piercer-chain-lightning",
+        "name": "Chain Lightning",
+        "description": "Lemparan memicu petir berantai yang dapat mengenai 3 target.",
+        "effects": [
+          {
+            "type": "chain_lightning_on_throw",
+            "params": {
+              "maxTargets": 3
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "heavens-piercer-sky-judgement",
+        "name": "Sky Judgement",
+        "description": "Memanggil petir dari langit. Cooldown 40 detik.",
+        "cooldownSeconds": 40,
+        "effects": [
+          {
+            "type": "summon_lightning_strike",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Javelin kembali ke tangan pemilik secara otomatis setelah dilempar."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "deathwhisper",
+    "name": "DEATHWHISPER",
+    "category": "ranged",
+    "weaponType": "Crossbow",
+    "rank": "SS",
+    "baseDamage": 62,
+    "description": "Combat identity: Crossbow stealth untuk menembus beberapa target dalam satu garis tanpa tanda suara. Assassinate memberi kesempatan eksekusi instan pada target non-boss.\n\nVisual concept (art-direction interpretation): Crossbow ringkas berprofil rendah dengan limb hitam ramping, rel baut tertutup, dan mekanisme senar hampir tak terlihat. Detail minimal agar siluetnya menyatu dengan karakter stealth; bolt berujung pucat tanpa kilatan besar.\n\nAcquisition: The Silent One, boss opsional wilayah Dark Elf; Boss Level 47; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "deathwhisper-silent-piercer",
+        "name": "Silent Piercer",
+        "description": "Tembakan senyap yang dapat menembus 4 target dalam satu garis.",
+        "effects": [
+          {
+            "type": "silent_piercing_projectile",
+            "params": {
+              "maxTargets": 4
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "deathwhisper-assassinate",
+        "name": "Assassinate",
+        "description": "Membidik dalam keadaan tak terlihat dan menginstakill target non-boss. Cooldown 90 detik; boss tidak dapat diinstakill oleh efek generik.",
+        "cooldownSeconds": 90,
+        "effects": [
+          {
+            "type": "stealth_execute_non_boss",
+            "params": {
+              "bossImmuneToGenericInstantKill": true
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Kill dengan Deathwhisper tidak membatalkan stealth."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "tear-of-yggdra",
+    "name": "TEAR OF YGGDRA",
+    "category": "magic",
+    "weaponType": "Crystal Staff",
+    "rank": "SS",
+    "baseDamage": 65,
+    "description": "Combat identity: Support staff untuk regenerasi MP, pemulihan area, dan pemulihan seluruh companion yang tumbang.\n\nVisual concept (art-direction interpretation): Staff kristal dengan batang menyerupai cabang pohon, inti kristal bening berbentuk tetes air di bagian atas, dan akar kecil membungkus dudukan kristal. Cahaya hijau lembut menegaskan identitas support.\n\nAcquisition: Yggdra's Echo, boss opsional Elf Sacred Grove; Boss Level 50; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "tear-of-yggdra-mana-flow",
+        "name": "Mana Flow",
+        "description": "MP beregenerasi otomatis sebesar 5 per detik.",
+        "effects": [
+          {
+            "type": "mana_regeneration",
+            "params": {
+              "perSecond": 5
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "tear-of-yggdra-world-tree-blessing",
+        "name": "World Tree Blessing",
+        "description": "Memulihkan HP area sebesar 50% dan memberi regenerasi selama 20 detik. Cooldown 60 detik.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "area_health_restore",
+            "params": {
+              "percent": 50
+            }
+          },
+          {
+            "type": "apply_health_regeneration",
+            "params": {
+              "durationSeconds": 20
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [
+      {
+        "id": "tear-of-yggdra-companion-revival",
+        "name": "Yggdra's Return",
+        "description": "Sekali per hari dalam game, menghidupkan kembali semua companion dengan 50% HP.",
+        "effects": [
+          {
+            "type": "revive_all_companions",
+            "params": {
+              "healthPercent": 50,
+              "limit": "once_per_game_day"
+            }
+          }
+        ]
+      }
+    ],
+    "uniqueProperties": [
+      "Revive seluruh companion dibatasi satu kali per hari dalam game."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "codex-of-the-void",
+    "name": "CODEX OF THE VOID",
+    "category": "magic",
+    "weaponType": "Tome",
+    "rank": "SS",
+    "baseDamage": 63,
+    "description": "Combat identity: Tome summoner dan crowd-control: memanggil tiga makhluk Void selama 15 detik, lalu membuka Void Rift untuk menghilangkan satu target.\n\nVisual concept (art-direction interpretation): Tome tebal berpenutup hitam seperti batu vulkanik, sudut logam kusam, dan simbol pusaran berlapis pada sampul. Tiga celah di pinggir halaman menjadi tempat munculnya bayangan makhluk Void yang dipanggil.\n\nAcquisition: The Hollow Sage, boss opsional Fracture Zone; Boss Level 52; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "codex-of-the-void-void-retinue",
+        "name": "Void Retinue",
+        "description": "Memanggil 3 makhluk Void selama 15 detik.",
+        "durationSeconds": 15,
+        "effects": [
+          {
+            "type": "summon_void_creatures",
+            "params": {
+              "count": 3
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "codex-of-the-void-void-rift",
+        "name": "Void Rift",
+        "description": "Memindahkan musuh ke Void dan menginstakill satu target. Cooldown 60 detik; boss tetap mengikuti encounter rules.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "banish_target_to_void",
+            "params": {
+              "instantKillCount": 1,
+              "bossBehavior": "respect_encounter_rules"
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Biaya penggunaan spell berkurang 50%."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "the-pale-kings-crown",
+    "name": "THE PALE KING'S CROWN",
+    "category": "exotic",
+    "weaponType": "Crown (accessory/weapon)",
+    "rank": "SS",
+    "baseDamage": 60,
+    "description": "Combat identity: Exotic regalia yang menggabungkan intimidasi, bonus damage humanoid, diskon harga NPC, dan charm singkat.\n\nVisual concept (art-direction interpretation): Mahkota tinggi dengan lima puncak runcing seperti taring, bagian tengah dihiasi batu merah tua dan rangka logam pucat. Bentuknya tetap terbaca sebagai mahkota yang dapat dipakai, bukan helm perang penuh.\n\nAcquisition: Vampire Lord Prime, super-boss; membutuhkan 3 blood relics; Boss Level 51; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "the-pale-kings-crown-intimidation",
+        "name": "Pale Dread",
+        "description": "Intimidate memiliki peluang 20% membuat musuh kabur.",
+        "effects": [
+          {
+            "type": "chance_to_frighten_enemy",
+            "params": {
+              "chance": 0.2
+            }
+          }
+        ]
+      },
+      {
+        "id": "the-pale-kings-crown-human-dominion",
+        "name": "Human Dominion",
+        "description": "+20% damage terhadap manusia.",
+        "effects": [
+          {
+            "type": "damage_bonus_vs_tag",
+            "params": {
+              "targetTag": "human",
+              "bonusPercent": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "the-pale-kings-crown-royal-bargain",
+        "name": "Royal Bargain",
+        "description": "Harga transaksi NPC berkurang 30%.",
+        "effects": [
+          {
+            "type": "npc_price_modifier",
+            "params": {
+              "discountPercent": 30
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "the-pale-kings-crown-command",
+        "name": "Command",
+        "description": "Charm musuh selama 5 detik. Cooldown 45 detik.",
+        "cooldownSeconds": 45,
+        "effects": [
+          {
+            "type": "charm_target",
+            "params": {
+              "durationSeconds": 5
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [],
+    "lootTableIds": []
+  },
+  {
+    "id": "mirror-of-sins",
+    "name": "MIRROR OF SINS",
+    "category": "exotic",
+    "weaponType": "Mirror-weapon",
+    "rank": "SS",
+    "baseDamage": 65,
+    "description": "Combat identity: Weapon adaptif yang meniru serangan terakhir musuh. Reflect menyalin skill yang baru saja digunakan lawan; weapon form dapat berganti sekaligus menukar kosmetik dan stat.\n\nVisual concept (art-direction interpretation): Cermin oval mengambang di dalam bingkai tipis seperti pecahan kaca hitam. Permukaannya memantulkan bayangan sedikit terlambat; tepian dapat berubah menjadi bilah, busur, atau siluet senjata lain saat berganti form.\n\nAcquisition: Void Mirror of MC, boss opsional Act 3 yang melibatkan pertarungan melawan tujuh personality MC; Boss Level 53; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "mirror-of-sins-last-attack",
+        "name": "Last Reflection",
+        "description": "Menyalin serangan terakhir musuh.",
+        "effects": [
+          {
+            "type": "copy_last_enemy_attack",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "mirror-of-sins-reflect",
+        "name": "Reflect",
+        "description": "Menyalin skill apa pun yang digunakan musuh. Cooldown 30 detik.",
+        "cooldownSeconds": 30,
+        "effects": [
+          {
+            "type": "copy_recent_enemy_skill",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Dapat berganti ke bentuk weapon apa pun; perubahan form mengubah tampilan dan stat (cosmetic + stat swap)."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "godslayers-gauntlet",
+    "name": "GODSLAYER'S GAUNTLET",
+    "category": "exotic",
+    "weaponType": "Gauntlet",
+    "rank": "SS",
+    "baseDamage": 68,
+    "description": "Combat identity: Gauntlet jarak dekat dengan kecepatan serang sangat tinggi, peluang execute pada non-boss, serta pukulan fokus yang mengabaikan defense.\n\nVisual concept (art-direction interpretation): Sarung tinju berat membungkus punggung tangan dengan pelat logam bertumpuk. Buku jari menonjol, inti energi berada di tengah telapak, dan pergelangan memiliki pengunci tebal untuk menahan pukulan.\n\nAcquisition: The Godslayer, boss opsional tersembunyi Act 3; Boss Level 55; reward guaranteed.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "godslayers-gauntlet-rapid-strikes",
+        "name": "Rapid Strikes",
+        "description": "Attack interval rancangan adalah 0,1 detik.",
+        "effects": [
+          {
+            "type": "attack_interval",
+            "params": {
+              "seconds": 0.1
+            }
+          }
+        ]
+      },
+      {
+        "id": "godslayers-gauntlet-godslayer-instinct",
+        "name": "Godslayer Instinct",
+        "description": "Peluang 5% menginstakill musuh non-boss; tidak berlaku sebagai one-shot generik pada boss.",
+        "effects": [
+          {
+            "type": "chance_instant_kill_non_boss",
+            "params": {
+              "chance": 0.05,
+              "bossImmuneToGenericInstantKill": true
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "godslayers-gauntlet-godfist",
+        "name": "Godfist",
+        "description": "Pukulan single-target menghasilkan 500 damage dan mengabaikan defense. Cooldown 60 detik.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "single_target_damage",
+            "params": {
+              "damage": 500,
+              "ignoreDefense": true,
+              "respectsScriptedImmunity": true
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [],
+    "curses": [],
+    "uniqueProperties": [
+      "Setiap kill menambah 1 permanent damage, maksimum bonus +50."
+    ],
+    "lootTableIds": []
+  }
+]
