@@ -108,7 +108,7 @@ Requires a Node.js version that supports the built-in test runner.
 npm test
 ```
 
-No third-party package is required for the current schema validator tests. The suite has been added, but the test result still needs to be confirmed before v0.002 is marked complete.
+No third-party package is required for the current schema validator tests. The suite passed all 17 tests in GitHub Actions run #21 using Node.js 22. [View test run](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
 
 ## 6. Design sources
 
