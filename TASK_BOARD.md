@@ -1,8 +1,8 @@
 # PROJECT TASK BOARD
 
 **Current project version:** v0.003  
-**Current milestone:** Data Catalog — canonical foundation batch  
-**Milestone status:** In progress — Batch 1 verified; [GitHub Actions run #36](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47248447690) passed 20/20 tests.
+**Current milestone:** Data Catalog — SS / SSS / L weapon batch  
+**Milestone status:** In progress — Sin/Kingdom and high-tier weapon batches verified; [GitHub Actions run #52](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258483205) passed 24/24 tests.
 
 ## Completed — v0.001 Project Foundation
 - [x] Create modular source and asset directory structure.
@@ -60,11 +60,23 @@
 - [x] Add automated tests for manifest consistency, schema validation, canonical IDs, and source-order preservation.
 - [x] Confirm the new catalog validation tests pass in GitHub Actions — run #36, 20/20.
 
+### Completed — Batch 2: SS / SSS / L weapons
+- [x] Add all 15 SS weapon definitions from Weapon & Loot Design v3.1.
+- [x] Add all 10 SSS weapon definitions from Weapon & Loot Design v3.1.
+- [x] Add all 5 L weapon definitions from Weapon & Loot Design v3.1.
+- [x] Record source-listed damage, passives, active skills, transforms, weapon-specific curses, unique properties, and acquisition requirements.
+- [x] Add distinct visual-concept paragraphs for silhouette/material/form; label them as art-direction interpretation rather than canon mechanics.
+- [x] Preserve P1–P5 constraints, The Five progression, and unresolved C-07/C-17/C-18 details.
+- [x] Keep undocumented attack rates/ranges and ambiguous numerical semantics unguessed.
+- [x] Add tests for the 30-entry roster, rank/damage fidelity, L passive/curse counts, and extreme-effect guardrails.
+- [x] Verify 24/24 automated tests in [GitHub Actions run #52](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258483205).
+
 ### Remaining catalog batches
-- [ ] Add initial weapon definitions from WEAPON_LOOT_DESIGN.md in manageable P1–P5 / L-tier batches.
+- [ ] Add initial item and equipment definitions from supported source material.
 - [ ] Add initial item and equipment definitions.
 - [ ] Add initial enemy and boss definitions from GDD / World Building.
 - [ ] Add all six companion definitions without guessing unresolved recruitment, betrayal, or active-party rules.
+- [ ] Add E–S weapon definitions only when the project provides named weapon records; v3.1 currently gives distributions/approximate counts, not a complete weapon roster.
 - [ ] Continue catalog validation after every batch.
 - [ ] Complete reference validation when dependent catalogs (regions, quests, dialogs, loot tables, and sub-areas) are available.
 
@@ -72,8 +84,10 @@
 - [x] Canonical Sin and Kingdom records match their authoritative design documents.
 - [x] Catalog data is JSON-serializable and separate from playthrough state and executable systems.
 - [x] Stable IDs and manifest are documented.
-- [x] GitHub Actions confirms catalog validation tests pass — run #36, 20/20.
-- [ ] Planned initial weapon, item/equipment, enemy/boss, and companion batches are completed and validated.
+- [x] GitHub Actions confirms catalog validation tests pass — run #36, 20/20 for foundation catalogs.
+- [x] GitHub Actions confirms the 30 SS/SSS/L weapon records and their details — run #52, 24/24.
+- [x] Defined high-tier weapons (15 SS, 10 SSS, 5 L) are catalogued and validated.
+- [ ] Item/equipment, enemy/boss, and companion batches are completed and validated.
 
 ## Tentative future milestones
 
