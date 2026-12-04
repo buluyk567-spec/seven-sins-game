@@ -1,0 +1,766 @@
+[
+  {
+    "id": "edens-end",
+    "name": "EDEN'S END",
+    "category": "blade",
+    "weaponType": "Sword of Unmaking",
+    "rank": "L",
+    "baseDamage": 150,
+    "description": "Combat identity: First-L blade dengan enam pasif ofensif/defensif ekstrem. Kekuatannya dibayar dengan pengurangan HP maksimum dan hilangnya kemampuan companion menyembuhkan MC.\n\nVisual concept (art-direction interpretation): Pedang panjang dengan bilah seolah terbelah dari dalam: satu sisi suci dan halus, sisi lain gelap seperti ruang kosong. Guard menyerupai cabang akar Eden yang patah; retakan bilah membentuk garis cahaya tipis. Dalam Godslayer Mode, bilah memanjang dan meninggalkan tiga afterimage.\n\nAcquisition: First-L reward: kalahkan THE WARDEN OF EDEN setelah memenuhi seluruh jalur unlock: kalahkan Draven tanpa terkena hit, Moral Compass dalam ±10, companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan semua Elf treasure. Reward guaranteed. DESIGN_REVIEW C-18: encounter Draven yang dimaksud no-hit belum diputuskan.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "edens-end-absolute-damage",
+        "name": "Absolute Damage",
+        "description": "+300% damage.",
+        "effects": [
+          {
+            "type": "damage_bonus",
+            "params": {
+              "bonusPercent": 300
+            }
+          }
+        ]
+      },
+      {
+        "id": "edens-end-critical-edge",
+        "name": "Critical Edge",
+        "description": "+50% critical chance.",
+        "effects": [
+          {
+            "type": "critical_chance_bonus",
+            "params": {
+              "bonusPercent": 50
+            }
+          }
+        ]
+      },
+      {
+        "id": "edens-end-lifesteal",
+        "name": "Lifesteal",
+        "description": "Mengubah 20% damage menjadi HP pemakai.",
+        "effects": [
+          {
+            "type": "lifesteal",
+            "params": {
+              "percent": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "edens-end-armor-unmaking",
+        "name": "Armor Unmaking",
+        "description": "Mengabaikan armor target, tetapi tetap menghormati scripted immunity dan phase gate.",
+        "effects": [
+          {
+            "type": "ignore_armor",
+            "params": {
+              "respectsEncounterRules": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "edens-end-reflection",
+        "name": "Reflected Ruin",
+        "description": "Memantulkan 20% damage.",
+        "effects": [
+          {
+            "type": "damage_reflection",
+            "params": {
+              "percent": 20
+            }
+          }
+        ]
+      },
+      {
+        "id": "edens-end-control-immunity",
+        "name": "Unbroken Will",
+        "description": "Kebal terhadap crowd control.",
+        "effects": [
+          {
+            "type": "crowd_control_immunity",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "edens-end-godslayer",
+        "name": "Godslayer",
+        "description": "Instakill target non-boss atau memberi 1000 damage ke boss. Instakill tidak berlaku pada boss; damage boss tetap mengikuti phase gate dan immunity window. Cooldown 60 detik.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "execute_non_boss_or_damage_boss",
+            "params": {
+              "nonBoss": "instant_kill",
+              "bossDamage": 1000,
+              "respectsEncounterRules": true
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "edens-end-godslayer-mode",
+        "name": "Godslayer Mode",
+        "description": "Attack speed menjadi 3 kali lipat selama 30 detik; hanya sekali per run.",
+        "durationSeconds": 30,
+        "effects": [
+          {
+            "type": "attack_speed_multiplier",
+            "params": {
+              "multiplier": 3
+            }
+          },
+          {
+            "type": "once_per_run",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "curses": [
+      {
+        "id": "edens-end-eden-curse",
+        "name": "Eden's Price",
+        "description": "HP maksimum berkurang 20% dan companion tidak dapat menyembuhkan MC.",
+        "effects": [
+          {
+            "type": "maximum_health_penalty",
+            "params": {
+              "percent": 20
+            }
+          },
+          {
+            "type": "disable_companion_healing_on_player",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "uniqueProperties": [
+      "Universal L rule: tidak dapat di-upgrade atau di-enchant; tidak digunakan di arena PvP jika mode tersebut ada.",
+      "Universal L death rule: jika MC mati saat L weapon equipped, senjata tidak tersedia selama 5 menit waktu in-game.",
+      "Universal L equip rule dalam sumber menyebut Sin Meter naik drastis; makna Sin Meter versus Sin Alignment/Dominance masih unresolved (DESIGN_REVIEW C-07)."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "titans-last-word",
+    "name": "TITAN'S LAST WORD",
+    "category": "blunt",
+    "weaponType": "Colossal Warhammer",
+    "rank": "L",
+    "baseDamage": 145,
+    "description": "Combat identity: L blunt counter dengan knockback, stun, ground slam, armor penetration, dan ketahanan stagger. Curse mengorbankan mobilitas vertikal.\n\nVisual concept (art-direction interpretation): Warhammer raksasa dengan kepala seperti forge block dua sisi: satu permukaan datar untuk smash dan satu tonjolan seperti pahat penghancur. Gagang sangat panjang; World Titan membuat kepala hammer lima kali lebih besar dari siluet normal.\n\nAcquisition: Kalahkan The Titan (L-Tier Boss, Dwarf) dengan TITAN'S FIST equipped; encounter mengikuti first-L progression dan syarat area.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "titans-last-word-damage",
+        "name": "Titanic Force",
+        "description": "+250% damage.",
+        "effects": [
+          {
+            "type": "damage_bonus",
+            "params": {
+              "bonusPercent": 250
+            }
+          }
+        ]
+      },
+      {
+        "id": "titans-last-word-knockback",
+        "name": "Unstoppable Knockback",
+        "description": "+100% knockback.",
+        "effects": [
+          {
+            "type": "knockback_bonus",
+            "params": {
+              "bonusPercent": 100
+            }
+          }
+        ]
+      },
+      {
+        "id": "titans-last-word-stun",
+        "name": "Forge Stun",
+        "description": "+50% stun.",
+        "effects": [
+          {
+            "type": "stun_bonus",
+            "params": {
+              "bonusPercent": 50
+            }
+          }
+        ]
+      },
+      {
+        "id": "titans-last-word-ground-slam",
+        "name": "Ground Slam",
+        "description": "Ground slam menghasilkan AoE 100.",
+        "effects": [
+          {
+            "type": "ground_slam_area",
+            "params": {
+              "areaOfEffect": 100
+            }
+          }
+        ]
+      },
+      {
+        "id": "titans-last-word-armor-breaker",
+        "name": "Armor Breaker",
+        "description": "Mengabaikan 80% armor.",
+        "effects": [
+          {
+            "type": "armor_penetration",
+            "params": {
+              "percent": 80,
+              "respectsScriptedImmunity": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "titans-last-word-stagger-immunity",
+        "name": "Iron Foundation",
+        "description": "Immune terhadap stagger.",
+        "effects": [
+          {
+            "type": "stagger_immunity",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "titans-last-word-final-word",
+        "name": "Final Word",
+        "description": "Menghasilkan 800 damage AoE dan menghancurkan terrain breakable saja. Tidak dapat menghancurkan collision boundary, arena gate, landmark terlindungi, atau struktur quest. Cooldown 90 detik.",
+        "cooldownSeconds": 90,
+        "effects": [
+          {
+            "type": "area_damage",
+            "params": {
+              "damage": 800
+            }
+          },
+          {
+            "type": "destroy_breakable_terrain",
+            "params": {
+              "protectBoundaries": true,
+              "protectQuestStructures": true
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "titans-last-word-world-titan",
+        "name": "World Titan",
+        "description": "Ukuran menjadi 5 kali lipat dan stamina tidak terbatas selama 25 detik; hanya sekali per run.",
+        "durationSeconds": 25,
+        "effects": [
+          {
+            "type": "weapon_size_multiplier",
+            "params": {
+              "multiplier": 5
+            }
+          },
+          {
+            "type": "unlimited_stamina",
+            "params": {}
+          },
+          {
+            "type": "once_per_run",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "curses": [
+      {
+        "id": "titans-last-word-heavy-curse",
+        "name": "Titan's Burden",
+        "description": "Tidak dapat melompat atau dash; movement speed berkurang 40%.",
+        "effects": [
+          {
+            "type": "movement_restriction",
+            "params": {
+              "canJump": false,
+              "canDash": false
+            }
+          },
+          {
+            "type": "movement_speed_penalty",
+            "params": {
+              "percent": 40
+            }
+          }
+        ]
+      }
+    ],
+    "uniqueProperties": [
+      "Universal L rule: tidak dapat di-upgrade atau di-enchant; tidak digunakan di arena PvP jika mode tersebut ada.",
+      "Universal L death rule: jika MC mati saat L weapon equipped, senjata tidak tersedia selama 5 menit waktu in-game.",
+      "Universal L equip rule dalam sumber menyebut Sin Meter naik drastis; makna Sin Meter versus Sin Alignment/Dominance masih unresolved (DESIGN_REVIEW C-07)."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "spear-of-destiny",
+    "name": "SPEAR OF DESTINY",
+    "category": "polearm",
+    "weaponType": "Primordial Spear",
+    "rank": "L",
+    "baseDamage": 148,
+    "description": "Combat identity: L polearm counter dengan jangkauan ekstrem, piercing, serangan yang secara desain mendahului animasi, serta guaranteed hit. Curse membuat MC menerima damage lebih besar tanpa defense.\n\nVisual concept (art-direction interpretation): Tombak primordial dengan mata panjang dan sangat tipis, ujungnya seperti garis cahaya yang menembus frame. Batang minim ornamen, dengan satu cincin kecil dekat pangkal. Animasi tusukan meninggalkan garis lintasan seolah hit terjadi sebelum gerakan terlihat.\n\nAcquisition: Kalahkan The Unmoved (L-Tier Boss, Dwarf) dengan LONGINUS equipped; encounter mengikuti first-L progression dan syarat area.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "spear-of-destiny-damage",
+        "name": "Fated Force",
+        "description": "+250% damage.",
+        "effects": [
+          {
+            "type": "damage_bonus",
+            "params": {
+              "bonusPercent": 250
+            }
+          }
+        ]
+      },
+      {
+        "id": "spear-of-destiny-reach",
+        "name": "Absolute Reach",
+        "description": "Reach meningkat 200%.",
+        "effects": [
+          {
+            "type": "weapon_reach_bonus",
+            "params": {
+              "bonusPercent": 200
+            }
+          }
+        ]
+      },
+      {
+        "id": "spear-of-destiny-piercing",
+        "name": "World Piercer",
+        "description": "Menembus semuanya menurut spesifikasi; scripted immunity, puzzle barrier, dan phase gate tetap berlaku.",
+        "effects": [
+          {
+            "type": "pierce_all_targets_and_geometry",
+            "params": {
+              "respectsScriptedImmunity": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "spear-of-destiny-temporal-hit",
+        "name": "Temporal Priority",
+        "description": "Serangan mengabaikan waktu animasi dan tercatat mengenai target sebelum animasi selesai.",
+        "effects": [
+          {
+            "type": "hit_before_animation_completion",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "id": "spear-of-destiny-critical-damage",
+        "name": "Critical Fate",
+        "description": "+100% critical damage.",
+        "effects": [
+          {
+            "type": "critical_damage_bonus",
+            "params": {
+              "bonusPercent": 100
+            }
+          }
+        ]
+      },
+      {
+        "id": "spear-of-destiny-undisarmable",
+        "name": "Unsevered Fate",
+        "description": "Tidak dapat dilucuti/disarmed.",
+        "effects": [
+          {
+            "type": "cannot_be_disarmed",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "spear-of-destiny-fate-piercer",
+        "name": "Fate Piercer",
+        "description": "Guaranteed hit pada target apa pun. Cooldown 60 detik; hasil tetap tunduk pada perlindungan encounter.",
+        "cooldownSeconds": 60,
+        "effects": [
+          {
+            "type": "guaranteed_hit",
+            "params": {
+              "respectsScriptedImmunity": true
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "spear-of-destiny-absolute-reach",
+        "name": "Absolute Reach",
+        "description": "Dapat mengenai apa pun yang terlihat di layar selama 20 detik.",
+        "durationSeconds": 20,
+        "effects": [
+          {
+            "type": "screenwide_visible_target_reach",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "curses": [
+      {
+        "id": "spear-of-destiny-fate-curse",
+        "name": "Fragile Fate",
+        "description": "MC menerima 50% damage tambahan dan tidak memiliki defense saat curse berlaku.",
+        "effects": [
+          {
+            "type": "incoming_damage_penalty",
+            "params": {
+              "percent": 50
+            }
+          },
+          {
+            "type": "disable_defense",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "uniqueProperties": [
+      "Universal L rule: tidak dapat di-upgrade atau di-enchant; tidak digunakan di arena PvP jika mode tersebut ada.",
+      "Universal L death rule: jika MC mati saat L weapon equipped, senjata tidak tersedia selama 5 menit waktu in-game.",
+      "Universal L equip rule dalam sumber menyebut Sin Meter naik drastis; makna Sin Meter versus Sin Alignment/Dominance masih unresolved (DESIGN_REVIEW C-07)."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "codex-of-genesis",
+    "name": "CODEX OF GENESIS",
+    "category": "magic",
+    "weaponType": "Book of All Magic",
+    "rank": "L",
+    "baseDamage": 140,
+    "description": "Combat identity: L magic counter dengan spell power masif, MP cost nol, cast instan, seluruh spell terbuka, summon slots tambahan, dan spell echo. Curse menutup pilihan physical attack.\n\nVisual concept (art-direction interpretation): Buku besar dengan sampul putih-emas berlapis simbol banyak aliran sihir. Di tengahnya ada lingkaran segel yang terbuka seperti iris mata, sementara halaman melayang di sisi buku saat mantra aktif. Siluetnya tetap terbaca sebagai kitab, bukan staff.\n\nAcquisition: Kalahkan The Nameless (L-Tier Boss, Void) dengan CODEX OF THE VOID equipped; encounter mengikuti first-L progression dan syarat area.\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "codex-of-genesis-spell-power",
+        "name": "Genesis Authority",
+        "description": "+300% spell damage.",
+        "effects": [
+          {
+            "type": "spell_damage_bonus",
+            "params": {
+              "bonusPercent": 300
+            }
+          }
+        ]
+      },
+      {
+        "id": "codex-of-genesis-zero-mana",
+        "name": "Infinite Lexicon",
+        "description": "Biaya MP menjadi 0.",
+        "effects": [
+          {
+            "type": "spell_mana_cost_multiplier",
+            "params": {
+              "multiplier": 0
+            }
+          }
+        ]
+      },
+      {
+        "id": "codex-of-genesis-instant-cast",
+        "name": "Instant Invocation",
+        "description": "Waktu cast menjadi instan.",
+        "effects": [
+          {
+            "type": "cast_time_override",
+            "params": {
+              "mode": "instant"
+            }
+          }
+        ]
+      },
+      {
+        "id": "codex-of-genesis-all-spells",
+        "name": "All Magic",
+        "description": "Seluruh spell terbuka/unlocked.",
+        "effects": [
+          {
+            "type": "unlock_all_spells",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "id": "codex-of-genesis-summon-slots",
+        "name": "Expanded Conjuration",
+        "description": "+5 summon slots.",
+        "effects": [
+          {
+            "type": "summon_slot_bonus",
+            "params": {
+              "amount": 5
+            }
+          }
+        ]
+      },
+      {
+        "id": "codex-of-genesis-spell-echo",
+        "name": "Spell Echo",
+        "description": "Spell di-echo dan dilempar dua kali.",
+        "effects": [
+          {
+            "type": "spell_echo",
+            "params": {
+              "castCount": 2
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "codex-of-genesis-genesis",
+        "name": "Genesis",
+        "description": "Menulis ulang kondisi party: heal seluruh party, revive anggota yang mati, dan reset cooldown. Hanya sekali per run.",
+        "effects": [
+          {
+            "type": "heal_full_party",
+            "params": {}
+          },
+          {
+            "type": "revive_dead_party_members",
+            "params": {}
+          },
+          {
+            "type": "reset_all_cooldowns",
+            "params": {}
+          },
+          {
+            "type": "once_per_run",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "codex-of-genesis-archmage-mode",
+        "name": "Archmage Mode",
+        "description": "Semua spell gratis dan MP tidak terbatas selama 30 detik.",
+        "durationSeconds": 30,
+        "effects": [
+          {
+            "type": "free_spell_casts",
+            "params": {}
+          },
+          {
+            "type": "infinite_mana",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "curses": [
+      {
+        "id": "codex-of-genesis-physical-seal",
+        "name": "Arcane Exile",
+        "description": "MC tidak dapat menggunakan physical attack saat Codex of Genesis dipakai.",
+        "effects": [
+          {
+            "type": "disable_physical_attacks",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "uniqueProperties": [
+      "Universal L rule: tidak dapat di-upgrade atau di-enchant; tidak digunakan di arena PvP jika mode tersebut ada.",
+      "Universal L death rule: jika MC mati saat L weapon equipped, senjata tidak tersedia selama 5 menit waktu in-game.",
+      "Universal L equip rule dalam sumber menyebut Sin Meter naik drastis; makna Sin Meter versus Sin Alignment/Dominance masih unresolved (DESIGN_REVIEW C-07)."
+    ],
+    "lootTableIds": []
+  },
+  {
+    "id": "the-paradox",
+    "name": "THE PARADOX",
+    "category": "exotic",
+    "weaponType": "Weapon of Everything",
+    "rank": "L",
+    "baseDamage": 155,
+    "description": "Combat identity: Senjata pamungkas adaptif dengan bonus damage/stat, morph setiap serangan, immunity CC, auto-dodge, magic reflection, dan lifesteal. Rewind terbatas pada combat-state yang tercatat, bukan rollback quest atau loot.\n\nVisual concept (art-direction interpretation): Bentuk senjata tidak pernah tetap: siluet berganti menjadi blade, hammer, spear, bow, tome, atau gauntlet sesuai serangan. Pusatnya berupa inti geometris yang retak menjadi beberapa lapisan waktu; setiap morph harus mudah terbaca agar tipe serangan tetap jelas.\n\nAcquisition: Kalahkan THE DEVOURER setelah memiliki empat L weapon lain: EDEN'S END, TITAN'S LAST WORD, SPEAR OF DESTINY, dan CODEX OF GENESIS. THE PARADOX adalah reward kelima dan guaranteed. Hubungan encounter The Devourer dengan entry Event Horizon SS masih unresolved (DESIGN_REVIEW C-17).\n\nBalance status: Damage and listed effects are copied from Weapon & Loot Design v3.1 and remain subject to combat playtesting. Unspecified attack rate, reach, and hidden numerical values are intentionally not invented.",
+    "passives": [
+      {
+        "id": "the-paradox-damage",
+        "name": "Paradoxical Force",
+        "description": "+350% damage.",
+        "effects": [
+          {
+            "type": "damage_bonus",
+            "params": {
+              "bonusPercent": 350
+            }
+          }
+        ]
+      },
+      {
+        "id": "the-paradox-all-stats",
+        "name": "Totality",
+        "description": "+100% seluruh stat.",
+        "effects": [
+          {
+            "type": "all_stats_bonus",
+            "params": {
+              "bonusPercent": 100
+            }
+          }
+        ]
+      },
+      {
+        "id": "the-paradox-morph",
+        "name": "Infinite Arsenal",
+        "description": "Morph ke bentuk weapon apa pun pada setiap serangan.",
+        "effects": [
+          {
+            "type": "morph_per_attack",
+            "params": {
+              "anyWeaponForm": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "the-paradox-control-immunity",
+        "name": "Unbound Form",
+        "description": "Immune terhadap seluruh crowd control.",
+        "effects": [
+          {
+            "type": "crowd_control_immunity",
+            "params": {}
+          }
+        ]
+      },
+      {
+        "id": "the-paradox-auto-dodge",
+        "name": "Paradox Dodge",
+        "description": "Auto-dodge memiliki peluang 30%.",
+        "effects": [
+          {
+            "type": "chance_auto_dodge",
+            "params": {
+              "chance": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "id": "the-paradox-magic-reflect-lifesteal",
+        "name": "Void Reversal",
+        "description": "Memantulkan 50% magic dan memberi lifesteal 30%.",
+        "effects": [
+          {
+            "type": "magic_reflection",
+            "params": {
+              "percent": 50
+            }
+          },
+          {
+            "type": "lifesteal",
+            "params": {
+              "percent": 30
+            }
+          }
+        ]
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "the-paradox-rewind",
+        "name": "Paradox",
+        "description": "Mengulang mundur 5 detik pada combat state yang dicatat. Tidak mengulang quest, menggandakan loot/currency, membatalkan reward yang sudah diklaim, atau me-rewind save/world progression. Cooldown 90 detik.",
+        "cooldownSeconds": 90,
+        "effects": [
+          {
+            "type": "rewind_recorded_combat_state",
+            "params": {
+              "seconds": 5,
+              "excludes": [
+                "quest_progress",
+                "loot",
+                "currency",
+                "claimed_rewards",
+                "save_state",
+                "world_progress"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "transforms": [
+      {
+        "id": "the-paradox-apotheosis",
+        "name": "Apotheosis",
+        "description": "MC menjadi boss-tier selama 20 detik; sekali per run.",
+        "durationSeconds": 20,
+        "effects": [
+          {
+            "type": "temporary_boss_tier_form",
+            "params": {}
+          },
+          {
+            "type": "once_per_run",
+            "params": {}
+          }
+        ]
+      }
+    ],
+    "curses": [
+      {
+        "id": "the-paradox-unstable-core",
+        "name": "Unstable Core",
+        "description": "HP MC terkuras 2% per detik dan senjata memberi random debuff setiap 10 detik.",
+        "effects": [
+          {
+            "type": "equipped_health_drain",
+            "params": {
+              "percentPerSecond": 2
+            }
+          },
+          {
+            "type": "periodic_random_debuff",
+            "params": {
+              "intervalSeconds": 10
+            }
+          }
+        ]
+      }
+    ],
+    "uniqueProperties": [
+      "Universal L rule: tidak dapat di-upgrade atau di-enchant; tidak digunakan di arena PvP jika mode tersebut ada.",
+      "Universal L death rule: jika MC mati saat L weapon equipped, senjata tidak tersedia selama 5 menit waktu in-game.",
+      "Universal L equip rule dalam sumber menyebut Sin Meter naik drastis; makna Sin Meter versus Sin Alignment/Dominance masih unresolved (DESIGN_REVIEW C-07)."
+    ],
+    "lootTableIds": []
+  }
+]
