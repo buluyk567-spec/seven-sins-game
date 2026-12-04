@@ -312,6 +312,24 @@ function validateSpecialRules(entityType, value, errors) {
       }
       seenRanks.add(entry.rank);
     });
+
+    if (value.noDropChance !== undefined) {
+      const rankChanceTotal = value.weaponRankPool.reduce(
+        (total, entry) => total + (entry && typeof entry.chance === "number" ? entry.chance : 0),
+        0
+      );
+      const combinedChance = rankChanceTotal + value.noDropChance;
+      if (Math.abs(combinedChance - 1) > 0.001) {
+        addError(
+          errors,
+          "weaponRankPool",
+          "LOOT_CHANCES_MUST_TOTAL_ONE",
+          "Weapon rank chances plus no-drop chance must total 1 when noDropChance is specified.",
+          entityType,
+          entityId
+        );
+      }
+    }
   }
 
   if (entityType === "DialogDefinition" && Array.isArray(value.nodes)) {
