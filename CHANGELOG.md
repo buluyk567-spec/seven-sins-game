@@ -19,6 +19,7 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 
 ### Verification
 - [x] GitHub Actions run #52 completed successfully: 24 tests passed, 0 failed using Node.js 22. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258483205).
+- [x] Documentation sync at latest main commit re-ran the same 24-test suite successfully in [GitHub Actions run #58](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258604079).
 
 ## [v0.003] — Data Catalog — In Progress — 2026-12-04
 
