@@ -4,24 +4,29 @@ Static, serializable definitions are organized by domain. Catalog JSON files con
 
 ## Current manifest
 
-Use [catalog-manifest.json](catalog-manifest.json) as the index of populated catalog files. It records the project version, entity schema version, entity type, source document, and expected record count.
+Use [catalog-manifest.json](catalog-manifest.json) as the index of populated catalog files. It records the project version, entity schema version, entity type, source document, and expected record count. Multiple rank-specific weapon files are combined into the shared `weapons` dataset for validation.
 
-## Populated — v0.003, Batch 1
+## Populated — v0.003
 
-- `sins/sins.json` — the seven canonical Sin definitions from GDD v0.6.
-- `kingdoms/kingdoms.json` — the six canonical Kingdom definitions from World Building v1.0.
+- `sins/sins.json` — seven canonical Sin definitions from GDD v0.6.
+- `kingdoms/kingdoms.json` — six canonical Kingdom definitions from World Building v1.0.
+- `weapons/weapons-ss.json` — 15 SS weapons.
+- `weapons/weapons-sss.json` — 10 SSS weapons.
+- `weapons/weapons-l.json` — 5 L weapons.
+
+See [weapons/README.md](weapons/README.md) for how each weapon record is structured and which details are source-derived versus visual interpretation.
 
 ## ID convention
 
-- IDs are stable, lowercase ASCII kebab-case (for example, `sylvaen-thal` and `khazad-dum`).
+- IDs are stable, lowercase ASCII kebab-case (for example, `sylvaen-thal`, `khazad-dum`, and `bahamuts-last-breath`).
 - Display names preserve canonical spelling, punctuation, and diacritics.
 - Never derive a display name from an ID or silently rename an existing ID.
 - References to not-yet-populated catalogs remain provisional until the target catalog is added and cross-reference validation runs.
 
 ## Validation
 
-Catalog batches are checked with the entity schema and `validateDataset()`. Cross-catalog reference checks only run when the target collection is supplied. Kingdom `regionIds` are therefore validated against the World Data catalog when it is introduced; the current Sin/Kingdom-only dataset does not pretend that the region catalog already exists.
+Catalog batches are checked with the entity schema and `validateDataset()`. Cross-catalog reference checks only run when the target collection is supplied. Kingdom `regionIds` are therefore validated against the World Data catalog when it is introduced; the current Sin/Kingdom/Weapon dataset does not pretend that the region catalog already exists.
 
 ## Planned catalog batches
 
-Weapons, items/equipment, enemies/bosses, companions, and world data will be populated in separate batches from their authoritative design documents. Do not invent missing balance values or promote unresolved Design Review items into canon.
+Items/equipment, enemies/bosses, companions, and world data remain to be populated in separate batches. Do not invent missing balance values or promote unresolved Design Review items into canon.
