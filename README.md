@@ -46,7 +46,7 @@ Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) terlebih dahulu untuk mengetahui p
 
 **v0.002:** Entity schema version 1, validator, schema guide, and automated tests are committed. All 17 schema tests passed in [GitHub Actions run #21](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
 
-**v0.003 — In progress:** The seven canonical Sin definitions, six Kingdom definitions, and 30 high-tier weapons (15 SS, 10 SSS, 5 L) are populated in JSON catalogs. Every high-tier weapon includes combat details and a separately labeled visual concept. Item/equipment, enemy/boss, and companion catalog batches remain in progress. The weapon suite passed 24 tests with zero failures in [GitHub Actions run #52](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258483205) using Node.js 22.
+**v0.003 — In progress:** The seven canonical Sin definitions, six Kingdom definitions, and 30 high-tier weapons (15 SS, 10 SSS, 5 L) are populated in JSON catalogs. Every high-tier weapon includes combat details and a separately labeled visual concept. Item/equipment, enemy/boss, and companion catalog batches remain in progress. The weapon suite passed 24 tests with zero failures in [GitHub Actions run #58](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258604079) using Node.js 22.
 
 Gameplay systems, renderer, save system, region streaming, and final assets have not been implemented.
 
