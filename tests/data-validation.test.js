@@ -151,6 +151,39 @@ test("weapon contracts reject an unknown rank", () => {
   assert.ok(result.errors.some(error => error.code === "INVALID_ENUM"));
 });
 
+test("fallback weapon rank pool preserves the 0.5% no-drop remainder", () => {
+  const result = validateEntity("LootTableDefinition", {
+    id: "loot-fallback",
+    name: "General Weapon Fallback",
+    sourceType: "other",
+    usesFallbackRankPool: true,
+    weaponRankPool: [
+      { rank: "E", chance: 0.40 },
+      { rank: "D", chance: 0.25 },
+      { rank: "C", chance: 0.18 },
+      { rank: "B", chance: 0.10 },
+      { rank: "A", chance: 0.05 },
+      { rank: "S", chance: 0.015 }
+    ],
+    noDropChance: 0.005
+  });
+
+  assert.equal(result.valid, true, JSON.stringify(result.errors));
+});
+
+test("loot rank and no-drop probabilities must total one when both are declared", () => {
+  const result = validateEntity("LootTableDefinition", {
+    id: "loot-invalid-total",
+    name: "Invalid Probability Pool",
+    sourceType: "other",
+    weaponRankPool: [{ rank: "E", chance: 0.9 }],
+    noDropChance: 0.2
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "LOOT_CHANCES_MUST_TOTAL_ONE"));
+});
+
 test("player state validates without assuming an active party capacity", () => {
   const result = validateEntity("PlayerState", makePlayerState());
 
