@@ -1,8 +1,8 @@
 # PROJECT TASK BOARD
 
 **Current project version:** v0.003  
-**Current milestone:** Data Catalog — SS / SSS / L weapon batch  
-**Milestone status:** In progress — Sin/Kingdom and high-tier weapon batches verified; [GitHub Actions run #58](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258604079) passed 24/24 tests.
+**Current milestone:** Data Catalog — high-tier weapons verified; non-weapon item design draft reviewed  
+**Milestone status:** In progress — Sin/Kingdom and SS/SSS/L weapon batches are verified. Item System Design v1.1 has been added as a revised design draft only; item/equipment JSON catalog population remains pending.
 
 ## Completed — v0.001 Project Foundation
 - [x] Create modular source and asset directory structure.
@@ -33,11 +33,9 @@
 - [x] Add Node built-in test suite and GitHub Actions workflow.
 - [x] Document entity behavior and deliberate unresolved values in src/data/SCHEMA_GUIDE.md.
 
-### Verification still required
-- [x] Run `npm test` on Node.js 22 through GitHub Actions.
-- [x] Confirm successful Schema validation tests workflow run #21.
+### Verification
+- [x] GitHub Actions schema validation passed in run #21.
 - [x] No failing tests in the verified run.
-- [x] Review schema examples against the first populated catalog data.
 
 ### Acceptance criteria
 - [x] Schema does not impose an active companion party maximum.
@@ -64,18 +62,28 @@
 - [x] Add all 15 SS weapon definitions from Weapon & Loot Design v3.1.
 - [x] Add all 10 SSS weapon definitions from Weapon & Loot Design v3.1.
 - [x] Add all 5 L weapon definitions from Weapon & Loot Design v3.1.
-- [x] Record source-listed damage, passives, active skills, transforms, weapon-specific curses, unique properties, and acquisition requirements.
+- [x] Record supported source-listed damage, passives, active skills, transforms, weapon-specific curses, unique properties, and acquisition requirements.
 - [x] Add distinct visual-concept paragraphs for silhouette/material/form; label them as art-direction interpretation rather than canon mechanics.
-- [x] Preserve P1–P5 constraints, The Five progression, and unresolved C-07/C-17/C-18 details.
-- [x] Keep undocumented attack rates/ranges and ambiguous numerical semantics unguessed.
-- [x] Add tests for the 30-entry roster, rank/damage fidelity, L passive/curse counts, and extreme-effect guardrails.
-- [x] Verify 24/24 automated tests in [GitHub Actions run #52](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258483205).
+- [x] Preserve P1–P5 constraints and unresolved Design Review items.
+- [x] Add automated tests for the 30-entry roster, rank/damage fidelity, L passive/curse counts, and extreme-effect guardrails.
+- [x] Verify 24/24 automated tests in [GitHub Actions run #63](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258703636).
+
+### Completed — Item system design review (documentation only)
+- [x] Read the player-provided Item System Overview v1.0.
+- [x] Compare its concepts against GDD, World Building, Weapon & Loot Design, Design Review, and schema version 1.
+- [x] Create ITEM_SYSTEM_DESIGN.md v1.1 with source concepts preserved and conflicts/pending references documented.
+- [x] Clarify the data-model boundary between inventory items, equipment, and temporary effects.
+- [x] Preserve the approved open-world rule; hold proposed kingdom/region key gates.
+- [x] Preserve C-05, C-06, C-07, Moral Compass, active-party, and boss-identity uncertainties.
+- [x] Keep the catalog manifest unchanged because no item/equipment JSON records are populated.
 
 ### Remaining catalog batches
-- [ ] Add initial item and equipment definitions from supported source material.
+- [ ] Add item definitions only after the supported entries and schema fields are approved.
+- [ ] Add equipment definitions only after supported armor/accessory entries and slot/rank details are approved.
+- [ ] Resolve item names appearing only in regional drop pools before creating definitions.
 - [ ] Add initial enemy and boss definitions from GDD / World Building.
 - [ ] Add all six companion definitions without guessing unresolved recruitment, betrayal, or active-party rules.
-- [ ] Add E–S weapon definitions only when the project provides named weapon records; v3.1 currently gives distributions/approximate counts, not a complete weapon roster.
+- [ ] Add E–S weapon definitions only when named weapon records are provided.
 - [ ] Continue catalog validation after every batch.
 - [ ] Complete reference validation when dependent catalogs (regions, quests, dialogs, loot tables, and sub-areas) are available.
 
@@ -84,9 +92,8 @@
 - [x] Catalog data is JSON-serializable and separate from playthrough state and executable systems.
 - [x] Stable IDs and manifest are documented.
 - [x] GitHub Actions confirms catalog validation tests pass — run #36, 20/20 for foundation catalogs.
-- [x] GitHub Actions confirms the 30 SS/SSS/L weapon records and their details — run #52, 24/24.
-- [x] Defined high-tier weapons (15 SS, 10 SSS, 5 L) are catalogued and validated.
-- [ ] Item/equipment, enemy/boss, and companion batches are completed and validated.
+- [x] GitHub Actions confirms the 30 SS/SSS/L weapon records and their details — run #63, 24/24.
+- [ ] Item/equipment catalog definitions, enemy/boss, and companion batches are completed and validated.
 
 ## Tentative future milestones
 
@@ -107,6 +114,9 @@ These are planning targets, not fixed schedules.
 - Active companion party slot count.
 - Sin Meter versus Sin Alignment/Dominance semantics.
 - Ending condition conflicts and meaning of "seven new guardians".
+- Seven Keys vs six kingdoms (C-05).
+- Diary page distribution (C-06).
+- Moral Compass and related choice/effect semantics.
+- The Devourer dual source, Draven no-hit condition, and boss reward/sequence-break behavior.
+- Hunger/inventory/crafting and other item-system questions listed in ITEM_SYSTEM_DESIGN.md.
 - Rendering engine/framework and build tooling.
-- Weapon tuning, region danger mapping, world scale, and other items in Design Review.
-

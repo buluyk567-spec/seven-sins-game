@@ -11,34 +11,44 @@ Single-player 2D pixel-art side-scrolling dark fantasy; hybrid sandbox and Actio
 ## Source-of-truth order
 1. Current implemented source and data.
 2. DECISIONS.md for approved project/technical decisions.
-3. GDD.md, WORLD_BUILDING.md, and WEAPON_LOOT_DESIGN.md for their respective design areas.
+3. GDD.md, WORLD_BUILDING.md, WEAPON_LOOT_DESIGN.md, and ITEM_SYSTEM_DESIGN.md for their respective design areas. ITEM_SYSTEM_DESIGN.md is currently a revised draft; it does not override established canon.
 4. DESIGN_REVIEW.md for unresolved conflicts and questions; do not silently treat these as approved.
 5. PROJECT_CONTEXT.md, TASK_BOARD.md, and CHANGELOG.md for status/navigation only.
 
 Inspect the latest main branch commit and file tree before editing. Report conflicts between authoritative sources rather than silently changing an established rule.
 
 ## Current milestone: v0.003 — Data Catalog
-**Status:** In progress. Seven Sins, six Kingdoms, and all 30 defined SS/SSS/L weapons are committed; [GitHub Actions run #58](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258604079) passed all 24 tests.
+**Status:** In progress. Seven Sins, six Kingdoms, and all 30 defined SS/SSS/L weapons are committed. Item System Design v1.1 has been added as a documentation-only revised draft; no item or equipment JSON records have been populated.
 
 ### Completed in Batch 1
 - Seven Sin definitions from GDD v0.6, preserving names, aura labels, skill names, and gameplay identities.
 - Six Kingdom definitions from World Building v1.0, preserving canonical names, primary races, and territorial descriptions.
 - Stable lowercase ASCII kebab-case ID convention and catalog manifest.
-- Catalog validation tests covering manifest counts, schema contracts, canonical order/names, and Drakemoor's Dragon Peaks territory.
+- Catalog validation tests covering manifest counts, schema contracts, canonical order/names, and Dragon Peaks territory.
+
+### Completed in Batch 2
+- 15 SS, 10 SSS, and 5 L weapon definitions, with supported source details and separate visual-concept interpretation.
+- Weapon catalog validation, including rank/damage fidelity, L passives/curses, and extreme-effect guardrails.
+- Latest documented weapon test checkpoint: [GitHub Actions run #63](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258703636), 24 tests passed.
+
+### Completed — Item System Design draft review
+- Player-provided Item System Overview v1.0 reviewed against the existing design canon and schema version 1.
+- Revised non-weapon item design recorded in [ITEM_SYSTEM_DESIGN.md](ITEM_SYSTEM_DESIGN.md), version 1.1.
+- Existing item names and source values are retained; unclear mechanics and conflicting references are marked pending.
+- The open-world rules remain unchanged: item keys do not create kingdom/region access gates.
+- Sin/Moral effects, C-05/C-06/C-07, active-party assumptions, and uncertain boss/item references remain unresolved.
+- This is a design document only. The manifest and item catalog directory remain unpopulated.
 
 ### Still pending in v0.003
-- High-tier weapon catalog completed: 15 SS, 10 SSS, and 5 L records with effects, acquisition notes, and art-direction visual concepts.
-- Initial item and equipment definitions.
-- Initial enemy and boss definitions.
+- Populate item definitions after the player approves supported item entries and schema needs.
+- Populate equipment definitions after supported armor/accessory entries and slot/rank details are approved.
+- Resolve names that appear only in area drop pools before creating their definitions.
+- Initial enemy and boss definitions from GDD / World Building.
 - Initial six companion definitions, without inventing unresolved recruitment or party rules.
 - Further catalog batches and full cross-reference validation as dependent catalogs become available.
 
-**Verification note:** v0.002 schema validation passed in GitHub Actions run #21. The foundation catalog tests passed in [GitHub Actions run #36](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47248447690) — 20 tests passed. The weapon catalog and fidelity tests passed in [GitHub Actions run #52](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258483205) — 24 tests passed, 0 failed (Node.js 22).
-
-**Not implemented:** Gameplay systems, combat, renderer, save/load, region streaming, and final assets remain outside the current catalog batch.
-
 ## Architecture principles
-- **Data:** static definitions of content (weapons, enemies, regions, dialog, quests).
+- **Data:** static definitions of content (weapons, items, equipment, enemies, regions, dialog, quests).
 - **State:** mutable playthrough facts (player stats, owned item instances, opened chests, defeated bosses, recruited companions, story flags).
 - **Systems:** executable rules that read data/state and update state.
 - **Core:** startup and shared runtime coordination.
@@ -61,11 +71,13 @@ Keep project version, schema version, and save-format version separate. Current 
 - Current World Building direction requires at least three recruited companions for the True Ending; preserve other unresolved ending details.
 - Preserve approved weapon/loot progression P1–P5 and L-tier reward requirements. Boss access and reward prerequisites are separate.
 - Do not guess unresolved design details; consult GDD and DESIGN_REVIEW.md.
+- ITEM_SYSTEM_DESIGN.md is a revised draft and cannot overrule existing canon or pending decisions.
 
 ## Main references
 - GDD.md
 - WORLD_BUILDING.md
 - WEAPON_LOOT_DESIGN.md
+- ITEM_SYSTEM_DESIGN.md
 - DEVELOPMENT_ROADMAP.md
 - DESIGN_REVIEW.md
 - DECISIONS.md
@@ -74,13 +86,14 @@ Keep project version, schema version, and save-format version separate. Current 
 - src/data/SCHEMA_GUIDE.md
 
 ## Next work
-1. Add item and equipment entries only where source material supports the definitions.
-2. Add enemy and boss entries from GDD and World Building without inventing unresolved reward or sequence-break behavior.
-3. Add the six companion definitions while keeping active-party capacity unresolved.
-4. Add E–S weapon definitions only after named definitions and supported stats are supplied; WEAPON_LOOT_DESIGN.md v3.1 currently gives only approximate counts and fallback probabilities for E–S.
-5. Add the region catalog in v0.004, then validate Kingdom region references and other world cross-references.
+1. Review ITEM_SYSTEM_DESIGN.md open questions with the player.
+2. Add item/equipment JSON records only after supported entries and schema fields are approved.
+3. Add enemy and boss entries from GDD and World Building without inventing unresolved reward or sequence-break behavior.
+4. Add the six companion definitions while keeping active-party capacity unresolved.
+5. Add E–S weapon definitions only after named definitions and supported stats are supplied; WEAPON_LOOT_DESIGN.md v3.1 currently gives only approximate counts and fallback probabilities for E–S.
+6. Add the region catalog in v0.004, then validate Kingdom region references and other world cross-references.
 
-Keep unresolved decisions open, especially Sin Meter versus Sin Alignment/Dominance, ending-condition conflicts, active party slots, Devourer dual source, Draven no-hit, early reward handling, and world scale.
+Keep unresolved decisions open, especially Sin Meter versus Sin Alignment/Dominance, ending-condition conflicts, active party slots, Devourer dual source, Draven no-hit, early reward handling, world scale, and item-system questions.
 
 ## New-conversation handoff
 1. Inspect latest main commit and repository tree.
@@ -92,4 +105,4 @@ Keep unresolved decisions open, especially Sin Meter versus Sin Alignment/Domina
 7. Update source/docs, changelog, task board, and context when status changes.
 8. Commit and verify resulting files and commit.
 
-**Last documented milestone:** v0.003 — Data Catalog (in progress; Sin, Kingdom, and defined SS/SSS/L weapon batches verified).
+**Last documented milestone:** v0.003 — Data Catalog in progress; Sin, Kingdom, and defined SS/SSS/L weapon batches verified; non-weapon item design draft documented but not catalogued.

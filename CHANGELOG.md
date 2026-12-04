@@ -2,6 +2,26 @@
 
 Meaningful project milestones are listed here. Git commits record file-level changes.
 
+## [v0.003] — Non-Weapon Item System Design Draft — 2026-12-04
+
+### Added
+- ITEM_SYSTEM_DESIGN.md v1.1, a revised design draft based on the player-provided Item System Overview v1.0.
+- Full non-weapon item groupings and source-listed values for consumables, food, armor, scrolls, accessories, temporary buffs, materials, key items, lore, currency, merchant, crafting, enchant, and drop pools.
+- Explicit separation between inventory item definitions, equipment definitions, and temporary effects.
+- An open-question register for unresolved inventory, hunger, stacking, spoilage, durability, crafting, merchant, and item-reference behavior.
+
+### Preserved
+- Existing GDD, World Building, Weapon & Loot Design, approved decisions, and P1–P5 rules were not changed.
+- The approved open-world rule remains authoritative; proposed region/kingdom key gates are held and not implemented.
+- C-05 Seven Keys, C-06 lore-page distribution, C-07 Sin semantics, Moral Compass, active-party uncertainty, and uncertain boss/item references remain unresolved.
+- Source wording that mentions Hobbit, Godslayer, and other unmatched references was retained only as a pending source reference; no new game content was created.
+
+### Not implemented
+- No item/equipment JSON catalog records.
+- No catalog-manifest item/equipment counts.
+- No item gameplay runtime, hunger timer, inventory logic, merchant, crafting, enchant, or drop-table runtime.
+- L-tier equipment enchantment remains excluded under the approved L-tier no-upgrade/no-enchant rule.
+
 ## [v0.003] — Weapon Catalog Batch — Verified — 2026-12-04
 
 ### Added
@@ -19,7 +39,7 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 
 ### Verification
 - [x] GitHub Actions run #52 completed successfully: 24 tests passed, 0 failed using Node.js 22. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258483205).
-- [x] Documentation sync at latest main commit re-ran the same 24-test suite successfully in [GitHub Actions run #58](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258604079).
+- [x] Documentation sync at latest weapon checkpoint re-ran the same 24-test suite successfully in [GitHub Actions run #63](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258703636).
 
 ## [v0.003] — Data Catalog — In Progress — 2026-12-04
 
@@ -38,8 +58,6 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 ### Verification
 - [x] GitHub Actions run #36 completed successfully: 20 tests passed, 0 failed using Node.js 22. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47248447690).
 - v0.002 remains verified: all 17 schema tests passed in [run #21](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
-
-
 
 ## [v0.002] — Entity Schema & Validation — Verified — 2026-12-04
 
@@ -62,7 +80,6 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 ### Verification status
 - [x] GitHub Actions run #21 completed successfully.
 - [x] All 17 automated test cases passed using Node.js 22.
-- [x] Schema, validator, and test workflow are verified at this checkpoint.
 - [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
 
 ## [v0.001] — Project Foundation — 2026-12-03
