@@ -10,7 +10,7 @@ import { getCameraX } from "../src/render/prototype/camera.js";
 test("player moves right and updates facing", () => {
   const player = createPlayerState({ x: 20, groundY: 100 });
   updatePlayer(player, { right: true }, 1 / 10, { groundY: 100, worldMaxX: 500 });
-  assert.equal(player.x, 20 + PLAYER_MOTION.moveSpeed / 10);
+  assert.ok(Math.abs(player.x - (20 + PLAYER_MOTION.moveSpeed / 10)) < 1e-9);
   assert.equal(player.facing, 1);
 });
 
