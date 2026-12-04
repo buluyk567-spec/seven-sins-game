@@ -2,6 +2,24 @@
 
 Meaningful project milestones are listed here. Git commits record file-level changes.
 
+## [v0.003] — Weapon Catalog Batch — Verified — 2026-12-04
+
+### Added
+- 15 SS, 10 SSS, and 5 L weapon definitions in separate JSON files.
+- Detailed combat descriptions, base damage, passive abilities, active skills, transforms, curses, unique properties, and acquisition requirements.
+- A proposed visual concept for every weapon, explicitly separated from source-derived mechanics.
+- Declarative effect descriptors for future runtime interpretation.
+- Weapon catalog guide explaining fields, canon versus visual interpretation, and unresolved source gaps.
+
+### Preserved
+- Approved P1–P5 rules, including Warden of Eden as the first-L exception and The Paradox as the guaranteed fifth L weapon.
+- P5 protections for boss instant-kill, defense bypass, protected terrain, allowed object creation, and combat-only time rewind.
+- Unresolved C-07 Sin Meter semantics, C-17 The Devourer dual source, and C-18 Draven no-hit interpretation.
+- Unspecified attack-rate/range values and ambiguous effect metrics were not guessed.
+
+### Verification
+- [x] GitHub Actions run #52 completed successfully: 24 tests passed, 0 failed using Node.js 22. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258483205).
+
 ## [v0.003] — Data Catalog — In Progress — 2026-12-04
 
 ### Added
