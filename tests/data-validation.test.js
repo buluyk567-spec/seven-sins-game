@@ -1,0 +1,300 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import {
+  ENTITY_SCHEMAS,
+  SCHEMA_VERSION,
+  SIN_IDS,
+  WEAPON_CATEGORIES,
+  WEAPON_RANKS
+} from "../src/data/schema.js";
+
+import {
+  validateDataset,
+  validateEntity
+} from "../src/data/validate.js";
+
+const makeSin = (id) => ({
+  id,
+  name: id[0].toUpperCase() + id.slice(1),
+  auraColor: "unassigned",
+  skillName: "Unassigned",
+  gameplayIdentity: "To be balanced during the combat prototype."
+});
+
+const makeRegion = (overrides = {}) => ({
+  id: "whispering-woods",
+  name: "Whispering Woods",
+  classification: "wilderness",
+  kingdomId: null,
+  recommendedLevelRange: { min: 1, max: 8 },
+  dangerRating: 1,
+  subAreaIds: ["whispering-glade"],
+  connections: [],
+  ...overrides
+});
+
+const makeSubArea = (overrides = {}) => ({
+  id: "whispering-glade",
+  name: "Whispering Glade",
+  regionId: "whispering-woods",
+  chunkIds: [],
+  ...overrides
+});
+
+const makePlayerState = (overrides = {}) => ({
+  playerId: "player-main",
+  level: 1,
+  experience: 0,
+  vitals: {
+    hp: { current: 100, max: 100 },
+    mp: { current: 40, max: 40 }
+  },
+  hunger: 100,
+  currencies: {
+    gold: 0,
+    soulShard: 0,
+    voidCrystal: 0,
+    runeFragment: 0,
+    memoryEcho: 0
+  },
+  sinAlignment: {
+    pride: 0,
+    greed: 0,
+    lust: 0,
+    sloth: 0,
+    wrath: 0,
+    envy: 0,
+    gluttony: 0
+  },
+  activeSinId: "pride",
+  moralCompass: 0,
+  location: {
+    regionId: "whispering-woods",
+    subAreaId: "whispering-glade",
+    x: 7500,
+    y: 3200,
+    facing: "right"
+  },
+  inventory: {
+    itemStacks: [],
+    weaponInstances: [],
+    equipmentInstances: [],
+    equipmentAssignments: []
+  },
+  ...overrides
+});
+
+test("schema version and canonical constants are exposed", () => {
+  assert.equal(SCHEMA_VERSION, 1);
+  assert.deepEqual(SIN_IDS, ["pride", "greed", "lust", "sloth", "wrath", "envy", "gluttony"]);
+  assert.deepEqual(WEAPON_RANKS, ["E", "D", "C", "B", "A", "S", "SS", "SSS", "L"]);
+  assert.deepEqual(WEAPON_CATEGORIES, ["blade", "blunt", "polearm", "ranged", "magic", "exotic"]);
+});
+
+test("contracts are registered for the main game entity groups", () => {
+  [
+    "PlayerState",
+    "SinDefinition",
+    "WeaponDefinition",
+    "ItemDefinition",
+    "EquipmentDefinition",
+    "EnemyDefinition",
+    "BossDefinition",
+    "CompanionDefinition",
+    "RegionDefinition",
+    "SubAreaDefinition",
+    "ChunkDefinition",
+    "WaypointDefinition",
+    "ChestDefinition",
+    "NPCDefinition",
+    "DialogDefinition",
+    "QuestDefinition",
+    "EndingDefinition",
+    "WorldState",
+    "SaveDocument"
+  ].forEach(entityType => {
+    assert.ok(ENTITY_SCHEMAS[entityType], "Missing schema for " + entityType);
+  });
+});
+
+test("a valid weapon definition passes", () => {
+  const result = validateEntity("WeaponDefinition", {
+    id: "weapon-test-blade",
+    name: "Test Blade",
+    category: "blade",
+    weaponType: "longsword",
+    rank: "A",
+    baseDamage: 42,
+    passives: [],
+    activeSkills: [],
+    transforms: [],
+    curses: [],
+    uniqueProperties: [],
+    lootTableIds: []
+  });
+
+  assert.equal(result.valid, true, JSON.stringify(result.errors));
+});
+
+test("weapon contracts reject an unknown rank", () => {
+  const result = validateEntity("WeaponDefinition", {
+    id: "weapon-invalid-rank",
+    name: "Invalid Blade",
+    category: "blade",
+    weaponType: "longsword",
+    rank: "X",
+    baseDamage: 42
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "INVALID_ENUM"));
+});
+
+test("player state validates without assuming an active party capacity", () => {
+  const result = validateEntity("PlayerState", makePlayerState());
+
+  assert.equal(result.valid, true, JSON.stringify(result.errors));
+});
+
+test("player current HP cannot exceed maximum HP", () => {
+  const result = validateEntity("PlayerState", makePlayerState({
+    vitals: {
+      hp: { current: 120, max: 100 },
+      mp: { current: 40, max: 40 }
+    }
+  }));
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "CURRENT_EXCEEDS_MAX"));
+});
+
+test("player inventory equipment assignments must point to an owned instance", () => {
+  const result = validateEntity("PlayerState", makePlayerState({
+    inventory: {
+      itemStacks: [],
+      weaponInstances: [],
+      equipmentInstances: [],
+      equipmentAssignments: [
+        { slotId: "weapon", instanceType: "weapon", instanceId: "missing-instance" }
+      ]
+    }
+  }));
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "INSTANCE_NOT_OWNED"));
+});
+
+test("dialog nodes and choice destinations must exist in the same dialog", () => {
+  const result = validateEntity("DialogDefinition", {
+    id: "dialog-test",
+    name: "Test Dialogue",
+    startNodeId: "node-start",
+    nodes: [
+      {
+        id: "node-start",
+        speakerType: "narrator",
+        text: "A test line.",
+        choices: [
+          {
+            id: "choice-one",
+            text: "Continue",
+            nextNodeId: "node-missing"
+          }
+        ]
+      }
+    ]
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "DIALOG_NODE_NOT_FOUND"));
+});
+
+test("dataset validation checks cross-references between region, sub-area, sin, and player", () => {
+  const dataset = {
+    sins: [makeSin("pride")],
+    regions: [makeRegion()],
+    subAreas: [makeSubArea()],
+    items: [],
+    weapons: [],
+    equipment: [],
+    playerStates: [makePlayerState()]
+  };
+
+  const result = validateDataset(dataset);
+  assert.equal(result.valid, true, JSON.stringify(result.errors));
+});
+
+test("dataset validation reports a broken region connection", () => {
+  const dataset = {
+    regions: [
+      makeRegion({
+        connections: [
+          { destinationRegionId: "region-does-not-exist", direction: "east" }
+        ]
+      })
+    ],
+    subAreas: [makeSubArea()]
+  };
+
+  const result = validateDataset(dataset);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "REFERENCE_NOT_FOUND"));
+});
+
+test("dataset validation reports duplicate entity IDs", () => {
+  const dataset = {
+    regions: [
+      makeRegion(),
+      makeRegion({ name: "Duplicate Region Name" })
+    ]
+  };
+
+  const result = validateDataset(dataset);
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "DUPLICATE_ID"));
+});
+
+test("world state validates its structured companion and NPC state arrays", () => {
+  const result = validateEntity("WorldState", {
+    regionProgress: [
+      {
+        regionId: "whispering-woods",
+        visited: true,
+        visitedSubAreaIds: [],
+        openedChestIds: [],
+        defeatedBossIds: [],
+        activatedWaypointIds: [],
+        deathCount: 0
+      }
+    ],
+    terrainChanges: [],
+    npcStates: [
+      { npcId: "aria", disposition: "friendly", flags: {} }
+    ],
+    companionStates: [
+      { companionId: "lyra", recruited: true, active: false, disposition: "friendly" }
+    ],
+    questStates: [
+      { questId: "missing-hunter", status: "active", objectiveProgress: [] }
+    ],
+    storyFlags: {},
+    pendingGoldRecovery: null,
+    deathCountByRegion: [],
+    bossLearningAssists: [],
+    unlockedLoreItemIds: []
+  });
+
+  assert.equal(result.valid, true, JSON.stringify(result.errors));
+});
+
+test("boss learning assist stacks cannot exceed the five-stack source rule", () => {
+  const result = validateEntity("WorldState", {
+    regionProgress: [],
+    bossLearningAssists: [{ bossId: "boss-test", stacks: 6 }],
+    storyFlags: {}
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "NUMBER_TOO_LARGE"));
+});
