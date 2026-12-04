@@ -58,7 +58,7 @@
 - [x] Establish stable lowercase ASCII kebab-case IDs.
 - [x] Add catalog manifest with schema version, file paths, source documents, and expected record counts.
 - [x] Add automated tests for manifest consistency, schema validation, canonical IDs, and source-order preservation.
-- [ ] Confirm the new catalog validation tests pass in GitHub Actions.
+- [x] Confirm the new catalog validation tests pass in GitHub Actions — run #36, 20/20.
 
 ### Remaining catalog batches
 - [ ] Add initial weapon definitions from WEAPON_LOOT_DESIGN.md in manageable P1–P5 / L-tier batches.
@@ -72,7 +72,7 @@
 - [x] Canonical Sin and Kingdom records match their authoritative design documents.
 - [x] Catalog data is JSON-serializable and separate from playthrough state and executable systems.
 - [x] Stable IDs and manifest are documented.
-- [ ] GitHub Actions confirms catalog validation tests pass.
+- [x] GitHub Actions confirms catalog validation tests pass — run #36, 20/20.
 - [ ] Planned initial weapon, item/equipment, enemy/boss, and companion batches are completed and validated.
 
 ## Tentative future milestones
