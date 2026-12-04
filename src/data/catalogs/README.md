@@ -14,6 +14,8 @@ Use [catalog-manifest.json](catalog-manifest.json) as the index of populated cat
 - `weapons/weapons-sss.json` — 10 SSS weapons.
 - `weapons/weapons-l.json` — 5 L weapons.
 
+The full high-tier weapon roster (SS/SSS/L) contains 30 records. See the [weapon catalog guide](weapons/README.md) for field meanings and the distinction between source-derived mechanics and added visual interpretation.
+
 See [weapons/README.md](weapons/README.md) for how each weapon record is structured and which details are source-derived versus visual interpretation.
 
 ## ID convention
