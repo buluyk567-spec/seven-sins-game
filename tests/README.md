@@ -1,3 +1,13 @@
 # Tests
 
-Automated and manual verification belongs here. Add tests alongside the milestone that introduces the corresponding implementation. The initial foundation has no test framework dependency; choose one after runtime/build tooling is evaluated.
+Schema and data validation tests use the Node.js built-in test runner and require no third-party package.
+
+Run from the repository root:
+
+```bash
+npm test
+```
+
+The current suite covers entity contracts, invalid enums, player vitals, owned equipment references, companion state, dialog node links, dataset references, duplicate IDs, world state, and loot probability totals.
+
+Add tests alongside each milestone. Do not mark a test as passing until the runner output or CI result confirms it.
