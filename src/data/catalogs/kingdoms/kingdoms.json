@@ -1,0 +1,57 @@
+[
+  {
+    "id": "sylvaen-thal",
+    "name": "Sylvaen'thal",
+    "primaryRace": "Elf",
+    "regionIds": [
+      "sylvaen-thal"
+    ],
+    "description": "Hutan abadi, sihir, tradisi, Sacred Grove; Lyra, Yggdra's Echo, Corrupted Treant Prime, Warden of Eden."
+  },
+  {
+    "id": "drakemoor",
+    "name": "Drakemoor",
+    "primaryRace": "Half-Dragon",
+    "regionIds": [
+      "drakemoor",
+      "dragon-peaks"
+    ],
+    "description": "Pegunungan vulkanik, kehormatan, klan naga, Dragon Peaks; Seraphina, Thalgrim, Ancient Ash Drake."
+  },
+  {
+    "id": "khazad-dum",
+    "name": "Khazad-Dûm",
+    "primaryRace": "Dwarf",
+    "regionIds": [
+      "khazad-dum"
+    ],
+    "description": "Kerajaan bawah tanah, industri, pertambangan, rune engineering; Grimbor, Anvil Prime, The Titan, The Unmoved."
+  },
+  {
+    "id": "nosferatum",
+    "name": "Nosferatum",
+    "primaryRace": "Vampire",
+    "regionIds": [
+      "nosferatum"
+    ],
+    "description": "Kastil, aristokrasi, makam, politik, perjanjian darah; Vespera, Vampire Lord Prime, Fallen Paladin, The Devourer."
+  },
+  {
+    "id": "grob-thak",
+    "name": "Grob'thak",
+    "primaryRace": "Goblin",
+    "regionIds": [
+      "grob-thak"
+    ],
+    "description": "Rawa, gua, perdagangan, mesiu, rekayasa; Zukk."
+  },
+  {
+    "id": "umbra-vale",
+    "name": "Umbra-Vale",
+    "primaryRace": "Dark Elf",
+    "regionIds": [
+      "umbra-vale"
+    ],
+    "description": "Kerajaan tersembunyi, spionase, bayangan; Nocturne, The Silent One, Dark Elf Rebels."
+  }
+]
