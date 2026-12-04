@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 
 import {
   ENTITY_SCHEMAS,
@@ -363,4 +364,64 @@ test("boss learning assist stacks cannot exceed the five-stack source rule", () 
 
   assert.equal(result.valid, false);
   assert.ok(result.errors.some(error => error.code === "NUMBER_TOO_LARGE"));
+});
+
+
+const CATALOG_ROOT = new URL("../src/data/catalogs/", import.meta.url);
+
+const loadCatalogJson = async (relativePath) =>
+  JSON.parse(await readFile(new URL(relativePath, CATALOG_ROOT), "utf8"));
+
+test("v0.003 populated catalogs match the manifest and validate against schema", async () => {
+  const manifest = await loadCatalogJson("catalog-manifest.json");
+  assert.equal(manifest.projectVersion, "v0.003");
+  assert.equal(manifest.entitySchemaVersion, SCHEMA_VERSION);
+
+  const dataset = {};
+  for (const [collectionName, entry] of Object.entries(manifest.catalogs)) {
+    const records = await loadCatalogJson(entry.file);
+    assert.equal(records.length, entry.recordCount, collectionName + " record count");
+    dataset[collectionName] = records;
+  }
+
+  const result = validateDataset(dataset);
+  assert.equal(result.valid, true, JSON.stringify(result.errors));
+  assert.equal(dataset.sins.length, 7);
+  assert.equal(dataset.kingdoms.length, 6);
+});
+
+test("Sin catalog preserves the canonical GDD order and skill identities", async () => {
+  const sins = await loadCatalogJson("sins/sins.json");
+  assert.deepEqual(sins.map(sin => sin.id), SIN_IDS);
+  assert.deepEqual(sins.map(sin => sin.skillName), [
+    "Sovereign Roar",
+    "Midas Touch",
+    "Enthrall",
+    "Eternal Rest",
+    "Berserker's Wrath",
+    "Mirror Copy",
+    "Devour"
+  ]);
+  sins.forEach(sin => assert.match(sin.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/));
+});
+
+test("Kingdom catalog preserves canonical names, races, and Drakemoor territory", async () => {
+  const kingdoms = await loadCatalogJson("kingdoms/kingdoms.json");
+  assert.deepEqual(kingdoms.map(kingdom => kingdom.name), [
+    "Sylvaen'thal",
+    "Drakemoor",
+    "Khazad-Dûm",
+    "Nosferatum",
+    "Grob'thak",
+    "Umbra-Vale"
+  ]);
+  assert.deepEqual(kingdoms.map(kingdom => kingdom.primaryRace), [
+    "Elf", "Half-Dragon", "Dwarf", "Vampire", "Goblin", "Dark Elf"
+  ]);
+
+  const drakemoor = kingdoms.find(kingdom => kingdom.id === "drakemoor");
+  assert.deepEqual(drakemoor.regionIds, ["drakemoor", "dragon-peaks"]);
+  kingdoms.forEach(kingdom => {
+    assert.match(kingdom.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+  });
 });
