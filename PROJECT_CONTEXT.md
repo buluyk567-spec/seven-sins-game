@@ -18,7 +18,7 @@ Single-player 2D pixel-art side-scrolling dark fantasy; hybrid sandbox and Actio
 Inspect the latest main branch commit and file tree before editing. Report conflicts between authoritative sources rather than silently changing an established rule.
 
 ## Current milestone: v0.003 — Data Catalog
-**Status:** In progress. Batch 1 is committed and verified; [GitHub Actions run #36](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47248447690) passed all 20 tests.
+**Status:** In progress. Seven Sins, six Kingdoms, and all 30 defined SS/SSS/L weapons are committed; [GitHub Actions run #58](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258604079) passed all 24 tests.
 
 ### Completed in Batch 1
 - Seven Sin definitions from GDD v0.6, preserving names, aura labels, skill names, and gameplay identities.
@@ -92,4 +92,4 @@ Keep unresolved decisions open, especially Sin Meter versus Sin Alignment/Domina
 7. Update source/docs, changelog, task board, and context when status changes.
 8. Commit and verify resulting files and commit.
 
-**Last documented milestone:** v0.002 — Entity Schema & Validation (verified; 17 tests passed).
+**Last documented milestone:** v0.003 — Data Catalog (in progress; Sin, Kingdom, and defined SS/SSS/L weapon batches verified).
