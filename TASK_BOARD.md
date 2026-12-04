@@ -1,8 +1,8 @@
 # PROJECT TASK BOARD
 
-**Current project version:** v0.002  
-**Current milestone:** Entity Schema & Validation  
-**Milestone status:** Complete and verified — GitHub Actions run #21 passed all 17 tests.
+**Current project version:** v0.003  
+**Current milestone:** Data Catalog — canonical foundation batch  
+**Milestone status:** In progress — Batch 1 verified; [GitHub Actions run #36](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47248447690) passed 20/20 tests.
 
 ## Completed — v0.001 Project Foundation
 - [x] Create modular source and asset directory structure.
