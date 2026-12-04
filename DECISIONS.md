@@ -69,3 +69,11 @@ Preserve P1–P5 and L-tier progression in WEAPON_LOOT_DESIGN.md. Boss access an
 ### D-017 — v0.001 is foundation only
 **Status:** Approved  
 This milestone creates structure, continuity documents, and a minimal bootstrap screen. It does not implement gameplay, schema, rendering, save/load, or region streaming. Entity contracts belong to v0.002.
+
+### D-018 — Versioned entity schema contract
+**Status:** Approved  
+Entity structure is defined in src/data/schema.js and versioned separately from the game project and save format. Schema version 1 is the initial entity contract for v0.002.
+
+### D-019 — Dependency-free validation layer
+**Status:** Approved  
+src/data/validate.js validates entity shape and supplied catalog cross-references without a third-party runtime dependency. Data remains serializable; executable conditions/effects are implemented later by gameplay systems.
