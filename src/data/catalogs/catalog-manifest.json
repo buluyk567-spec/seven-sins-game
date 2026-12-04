@@ -1,0 +1,20 @@
+{
+  "manifestVersion": 1,
+  "projectVersion": "v0.003",
+  "entitySchemaVersion": 1,
+  "idConvention": "Stable IDs use lowercase ASCII kebab-case. Display names remain canonical and are never generated from IDs.",
+  "catalogs": {
+    "sins": {
+      "file": "sins/sins.json",
+      "entityType": "SinDefinition",
+      "recordCount": 7,
+      "source": "GDD.md, section 5, Personality set"
+    },
+    "kingdoms": {
+      "file": "kingdoms/kingdoms.json",
+      "entityType": "KingdomDefinition",
+      "recordCount": 6,
+      "source": "WORLD_BUILDING.md, sections 2 and 3"
+    }
+  }
+}
