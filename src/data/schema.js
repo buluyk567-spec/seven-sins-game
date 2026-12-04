@@ -177,12 +177,13 @@ const regionProgressState = object({
 
 const terrainChange = object({
   id: string({ minLength: 1 }),
+  regionId: string({ minLength: 1 }),
   subAreaId: nullableString(),
   x: number(),
   y: number(),
   changeType: enumeration(["placed", "broken", "replaced"]),
   tileDefinitionId: nullableString()
-}, ["id", "x", "y", "changeType"]);
+}, ["id", "regionId", "x", "y", "changeType"]);
 
 const bossLearningAssist = object({
   bossId: string({ minLength: 1 }),
@@ -620,6 +621,7 @@ export const REFERENCE_RULES = Object.freeze([
   { entityType: "NPCDefinition", path: "regionId", collections: ["regions"] },
   { entityType: "NPCDefinition", path: "subAreaId", collections: ["subAreas"], nullable: true },
   { entityType: "NPCDefinition", path: "dialogIds[]", collections: ["dialogs"] },
+  { entityType: "DialogDefinition", path: "nodes[].choices[].requiredActiveSinId", collections: ["sins"], nullable: true },
   { entityType: "NPCDefinition", path: "questIds[]", collections: ["quests"] },
   { entityType: "CompanionDefinition", path: "homeRegionId", collections: ["regions"] },
   { entityType: "CompanionDefinition", path: "homeSubAreaId", collections: ["subAreas"], nullable: true },
@@ -650,6 +652,7 @@ export const REFERENCE_RULES = Object.freeze([
   { entityType: "WorldState", path: "regionProgress[].defeatedBossIds[]", collections: ["bosses"] },
   { entityType: "WorldState", path: "regionProgress[].activatedWaypointIds[]", collections: ["waypoints"] },
   { entityType: "WorldState", path: "regionProgress[].visitedSubAreaIds[]", collections: ["subAreas"] },
+  { entityType: "WorldState", path: "terrainChanges[].regionId", collections: ["regions"] },
   { entityType: "WorldState", path: "terrainChanges[].subAreaId", collections: ["subAreas"], nullable: true },
   { entityType: "WorldState", path: "terrainChanges[].tileDefinitionId", collections: ["terrainTiles"], nullable: true },
   { entityType: "WorldState", path: "pendingGoldRecovery.regionId", collections: ["regions"] },
