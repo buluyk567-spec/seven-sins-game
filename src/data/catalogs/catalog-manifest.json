@@ -15,6 +15,30 @@
       "entityType": "KingdomDefinition",
       "recordCount": 6,
       "source": "WORLD_BUILDING.md, sections 2 and 3"
+    },
+    "weaponsSS": {
+      "file": "weapons/weapons-ss.json",
+      "collection": "weapons",
+      "entityType": "WeaponDefinition",
+      "rank": "SS",
+      "recordCount": 15,
+      "source": "WEAPON_LOOT_DESIGN.md v3.1, Bagian 1 — SS Weapons"
+    },
+    "weaponsSSS": {
+      "file": "weapons/weapons-sss.json",
+      "collection": "weapons",
+      "entityType": "WeaponDefinition",
+      "rank": "SSS",
+      "recordCount": 10,
+      "source": "WEAPON_LOOT_DESIGN.md v3.1, Bagian 2 — SSS Weapons"
+    },
+    "weaponsL": {
+      "file": "weapons/weapons-l.json",
+      "collection": "weapons",
+      "entityType": "WeaponDefinition",
+      "rank": "L",
+      "recordCount": 5,
+      "source": "WEAPON_LOOT_DESIGN.md v3.1, Bagian 3 — L Weapons"
     }
   }
 }
