@@ -34,7 +34,7 @@ test("M1 browser modules can be imported as native ES modules", async () => {
   assert.equal(typeof scene.createOpeningScene, "function");
   assert.equal(typeof overlay.createPrototypeOverlay, "function");
   assert.equal(typeof world.drawWorld, "function");
-  assert.equal(typeof playerSprite.drawPlayerPlaceholder, "function");
+  assert.equal(typeof playerSprite.drawPlayerClassic, "function");
 });
 
 test("keyboard input maps movement and consumes one-shot actions", () => {

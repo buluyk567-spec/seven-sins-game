@@ -2,7 +2,7 @@ import { createGameLoop } from "../../core/game-loop.js";
 import { createInputManager } from "../../core/input.js";
 import { createPlayerState, updatePlayer, PLAYER_MOTION } from "../../systems/prototype/player-movement.js";
 import { getCameraX } from "./camera.js";
-import { drawPlayerPlaceholder } from "./draw-player.js";
+import { drawPlayerClassic } from "./draw-player.js";
 import { drawWorld, GROUND_Y, VIEW_HEIGHT, VIEW_WIDTH, WORLD_WIDTH } from "./draw-world.js";
 
 export function createOpeningScene(canvas, debugElement) {
@@ -47,7 +47,7 @@ export function createOpeningScene(canvas, debugElement) {
       }
 
       drawWorld(context, cameraX, now);
-      drawPlayerPlaceholder(context, player, cameraX, now);
+      drawPlayerClassic(context, player, cameraX, now);
 
       if (debugElement && now - lastDebugUpdate > 100) {
         debugElement.textContent =

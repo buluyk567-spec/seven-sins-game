@@ -15,8 +15,8 @@ export const PLAYER_MOTION = Object.freeze({
 export function createPlayerState({
   x = 72,
   groundY = PLAYER_MOTION.groundY,
-  width = 12,
-  height = 28
+  width = 16,
+  height = 36
 } = {}) {
   return {
     x,

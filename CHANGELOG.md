@@ -103,3 +103,19 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 - Source remains modular; a future single-file HTML may be generated through a build step; generated output is not editable source.
 - Renderer, framework, bundler, and build tooling remain undecided.
 - Project, schema, and save-format versions are independent.
+
+## [v0.003] — Code-Drawn Classic Protagonist Sprite Experiment — 2026-12-04
+
+### Added
+- Replaced the anonymous M1 silhouette with a provisional Style A — Classic protagonist sprite drawn from pixel-sized Canvas 2D blocks.
+- Added silver hair, dark armor, a long black/crimson cape, subtle idle breathing, cape sway, walk-step variation, airborne pose variation, and left/right mirroring.
+- Added automated sprite rendering tests for palette presence and facing direction.
+
+### Preserved
+- Style A — Classic is the approved visual direction, not a fully finalized production sprite.
+- Concept-sheet imagery remains a reference only. The implementation uses code-drawn pixel blocks and adds no generated or external image assets.
+- Canvas 2D and the M1 movement system remain experiments; D-006 and dash-as-a-gameplay-ability remain undecided.
+
+### Not implemented
+- No final frame-based spritesheet, combat animations, weapon visuals, character customization, or equipment layering runtime.
+- Browser visual review is still required.

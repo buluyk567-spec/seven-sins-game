@@ -68,3 +68,17 @@
 - Sin Meter versus Sin Alignment/Dominance.
 - Seven Keys, Diary page distribution, Moral Compass, and unresolved ending/boss conditions.
 - Item-system questions listed in ITEM_SYSTEM_DESIGN.md.
+
+## M1 — Classic protagonist sprite experiment — 2026-12-04
+
+### Implemented
+- [x] Replace the anonymous silhouette with a provisional Style A — Classic protagonist sprite drawn directly from pixel-sized Canvas 2D blocks.
+- [x] Add silver hair, dark armor, and a long black/crimson cape based on the user-approved visual direction.
+- [x] Add subtle idle breathing, cape sway, walk-step variation, airborne pose variation, and left/right mirroring.
+- [x] Add automated tests for sprite drawing, selected palette colors, and facing direction.
+
+### Still required
+- [ ] Review the sprite at actual browser size and compare the silhouette/cape with the approved character concept.
+- [ ] Tune proportions and colors from user feedback.
+- [ ] Create dedicated frame-based Idle and Walk animations only after the base sprite is accepted.
+- [ ] Test browser movement and rendering at desktop resolutions.

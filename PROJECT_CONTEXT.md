@@ -90,3 +90,7 @@ Keep unresolved decisions open: renderer/framework, final character art, dash, p
 8. Update source/docs, changelog, task board, and context with meaningful changes.
 
 **Current checkpoint:** M1 first Canvas 2D visual/movement experiment committed; browser validation remains.
+
+## Update — Classic protagonist sprite experiment (2026-12-04)
+
+The user approved Style A — Classic as the direction for the main character: silver hair, dark armor, and a long black/crimson cape. The current M1 Canvas 2D placeholder has been replaced with a provisional sprite drawn directly from pixel-sized rectangles in JavaScript. It includes subtle idle/cape movement, walking leg variation, an airborne pose variation, and horizontal facing mirroring. No generated image or external sprite asset is used. This is a gameplay-scale experiment, not final production art or a finished spritesheet. Browser visual review and tuning remain required before acceptance.

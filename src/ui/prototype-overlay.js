@@ -6,8 +6,7 @@ function makeElement(tag, className, text) {
 }
 
 function makeKey(label) {
-  const key = makeElement("kbd", "control-key", label);
-  return key;
+  return makeElement("kbd", "control-key", label);
 }
 
 export function createPrototypeOverlay(stage) {
@@ -18,7 +17,7 @@ export function createPrototypeOverlay(stage) {
     makeElement("p", "hud-subtitle", "MIRROR LAKE · WHISPERING WOODS")
   );
 
-  const topRight = makeElement("div", "hud-build", "M1 · CORE PROTOTYPE");
+  const topRight = makeElement("div", "hud-build", "M1 · SPRITE TEST A");
   const bottom = makeElement("section", "hud-controls");
   bottom.setAttribute("aria-label", "Prototype controls");
 
@@ -41,7 +40,7 @@ export function createPrototypeOverlay(stage) {
   const characterNote = makeElement(
     "p",
     "hud-character-note",
-    "PLAYER SILHOUETTE · TEMPORARY PLACEHOLDER"
+    "MAIN CHARACTER · CLASSIC SPRITE EXPERIMENT"
   );
   const debug = makeElement("div", "hud-debug");
   debug.hidden = true;

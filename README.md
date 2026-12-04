@@ -92,3 +92,7 @@ Run `npm test` from the repository root using Node.js 22 or a compatible version
 5. Jangan mengubah aturan yang disetujui tanpa mencatat keputusan.
 6. Jangan menebak hal yang masih terbuka di Design Review.
 7. Source modular adalah sumber edit utama; single-file HTML, bila diperlukan, merupakan hasil build.
+
+## Classic protagonist sprite experiment
+
+The M1 player placeholder has been replaced by a provisional code-drawn Style A sprite: silver hair, dark armor, and a long black/crimson cape. It uses Canvas 2D pixel blocks and simple procedural pose variation, with no generated image or external sprite file. This is not yet a production spritesheet; browser review and further art tuning remain.
