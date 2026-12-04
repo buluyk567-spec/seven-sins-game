@@ -35,7 +35,7 @@
 
 ### Verification still required
 - [ ] Run `npm test` on Node.js 22 or compatible Node.js.
-- [ ] Confirm the GitHub Actions workflow result or record local test output.
+- [ ] Run the Schema validation tests workflow from the GitHub Actions tab (workflow_dispatch) or record local test output.
 - [ ] Resolve any failing tests before marking v0.002 complete.
 - [ ] Review schema examples against future catalog data before starting large-scale content entry.
 
