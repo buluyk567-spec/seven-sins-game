@@ -45,4 +45,4 @@ The source's missing values remain missing: unspecified attack rates, numeric ra
 
 ## Automated verification
 
-The catalog is covered by the Node.js test suite. [GitHub Actions run #52](../../../../actions/runs/47258483205) passed 24 tests with zero failures, including roster counts, rank assignment, base damage fidelity, L-weapon passive/curse count, and the selected P5 guardrail descriptors.
+The catalog is covered by the Node.js test suite. [GitHub Actions run #58](../../../../actions/runs/47258604079) passed 24 tests with zero failures, including roster counts, rank assignment, base damage fidelity, L-weapon passive/curse count, and the selected P5 guardrail descriptors.
