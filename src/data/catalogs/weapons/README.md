@@ -41,3 +41,8 @@ The source's missing values remain missing: unspecified attack rates, numeric ra
 - The World Serpent's Ocean/Serpent Zone and The First Spell's Hidden Library still lack a mapped parent region.
 - P5 guardrails are reflected in relevant descriptors: generic instant-kill does not one-shot bosses, armor piercing respects encounter immunity/phase rules, terrain destruction affects breakable terrain only, object creation uses allowed catalog entries, and Paradox rewind excludes world/quest/reward progression.
 - L weapon progression keeps Warden of Eden as the sole first-L exception; The Paradox remains the guaranteed fifth reward after the other four L weapons.
+
+
+## Automated verification
+
+The catalog is covered by the Node.js test suite. [GitHub Actions run #52](../../../../actions/runs/47258483205) passed 24 tests with zero failures, including roster counts, rank assignment, base damage fidelity, L-weapon passive/curse count, and the selected P5 guardrail descriptors.
