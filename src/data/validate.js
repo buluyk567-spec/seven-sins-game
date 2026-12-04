@@ -175,18 +175,20 @@ function checkUniqueIds(values, path, entityType, errors) {
   const seen = new Map();
 
   values.forEach((value, index) => {
-    if (!value || typeof value.id !== "string" || value.id.length === 0) return;
-    if (seen.has(value.id)) {
+    if (!value) return;
+    const identity = value.id || value.playerId || value.npcId || value.companionId || value.questId;
+    if (typeof identity !== "string" || identity.length === 0) return;
+    if (seen.has(identity)) {
       addError(
         errors,
-        path + "[" + index + "].id",
+        path + "[" + index + "]." + (value.id ? "id" : "identity"),
         "DUPLICATE_ID",
-        "ID " + value.id + " is already used at index " + seen.get(value.id) + ".",
+        "ID " + identity + " is already used at index " + seen.get(identity) + ".",
         entityType,
-        value.id
+        identity
       );
     } else {
-      seen.set(value.id, index);
+      seen.set(identity, index);
     }
   });
 }
