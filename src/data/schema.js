@@ -296,6 +296,7 @@ export const ENTITY_SCHEMAS = Object.freeze({
       rank: enumeration(["E", "D", "C", "B", "A", "S", "SS", "SSS", "L"]),
       chance: number({ min: 0, max: 1 })
     }, ["rank", "chance"])),
+    noDropChance: number({ min: 0, max: 1 }),
     signatureRewards: array(rewardEntry),
     bonusRewards: array(rewardEntry),
     usesFallbackRankPool: boolean()
@@ -627,6 +628,10 @@ export const REFERENCE_RULES = Object.freeze([
   { entityType: "QuestDefinition", path: "prerequisiteQuestIds[]", collections: ["quests"] },
   { entityType: "CraftingRecipeDefinition", path: "ingredients[].itemDefinitionId", collections: ["items"] },
   { entityType: "CraftingRecipeDefinition", path: "outputs[].outputId", collections: ["items", "equipment", "weapons"] },
+  { entityType: "LootTableDefinition", path: "signatureRewards[].rewardId", collections: ["items", "equipment", "weapons"] },
+  { entityType: "LootTableDefinition", path: "bonusRewards[].rewardId", collections: ["items", "equipment", "weapons"] },
+  { entityType: "QuestDefinition", path: "rewards[].rewardId", collections: ["items", "equipment", "weapons"] },
+  { entityType: "TerrainTileDefinition", path: "drops[].rewardId", collections: ["items", "equipment", "weapons"] },
   { entityType: "PlayerState", path: "activeSinId", collections: ["sins"] },
   { entityType: "PlayerState", path: "location.regionId", collections: ["regions"] },
   { entityType: "PlayerState", path: "location.subAreaId", collections: ["subAreas"], nullable: true },
