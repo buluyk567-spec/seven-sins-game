@@ -33,7 +33,7 @@ Inspect the latest main branch commit and file tree before editing. Report confl
 - Initial six companion definitions, without inventing unresolved recruitment or party rules.
 - Further catalog batches and full cross-reference validation as dependent catalogs become available.
 
-**Verification note:** v0.002 schema validation passed in GitHub Actions run #21. The new v0.003 catalog tests have been committed and await the latest Actions result.
+**Verification note:** v0.002 schema validation passed in GitHub Actions run #21. The new v0.003 catalog tests passed in [GitHub Actions run #36](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47248447690) — 20 tests passed, 0 failed (Node.js 22).
 
 **Not implemented:** Gameplay systems, combat, renderer, save/load, region streaming, and final assets remain outside the current catalog batch.
 
