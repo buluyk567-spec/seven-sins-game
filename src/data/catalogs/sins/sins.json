@@ -1,0 +1,51 @@
+[
+  {
+    "id": "pride",
+    "name": "Pride",
+    "auraColor": "Emas",
+    "skillName": "Sovereign Roar",
+    "gameplayIdentity": "Buff serangan, intimidasi, tuntutan, dominasi."
+  },
+  {
+    "id": "greed",
+    "name": "Greed",
+    "auraColor": "Hijau zamrud",
+    "skillName": "Midas Touch",
+    "gameplayIdentity": "Loot, manipulasi objek, perdagangan gelap."
+  },
+  {
+    "id": "lust",
+    "name": "Lust",
+    "auraColor": "Merah muda",
+    "skillName": "Enthrall",
+    "gameplayIdentity": "Charm, persuasi, diplomasi, romansa."
+  },
+  {
+    "id": "sloth",
+    "name": "Sloth",
+    "auraColor": "Abu-abu",
+    "skillName": "Eternal Rest",
+    "gameplayIdentity": "Slow, regenerasi pasif, menghindari konflik."
+  },
+  {
+    "id": "wrath",
+    "name": "Wrath",
+    "auraColor": "Merah darah",
+    "skillName": "Berserker's Wrath",
+    "gameplayIdentity": "Damage tinggi, AoE, gaya agresif."
+  },
+  {
+    "id": "envy",
+    "name": "Envy",
+    "auraColor": "Ungu gelap",
+    "skillName": "Mirror Copy",
+    "gameplayIdentity": "Meniru skill tertentu, sabotase, adaptasi."
+  },
+  {
+    "id": "gluttony",
+    "name": "Gluttony",
+    "auraColor": "Cokelat/oranye",
+    "skillName": "Devour",
+    "gameplayIdentity": "Menyerap essence, heal, dan buff."
+  }
+]
