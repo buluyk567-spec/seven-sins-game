@@ -37,7 +37,7 @@
 - [x] Run `npm test` on Node.js 22 through GitHub Actions.
 - [x] Confirm successful Schema validation tests workflow run #21.
 - [x] No failing tests in the verified run.
-- [ ] Review schema examples against future catalog data before starting large-scale content entry.
+- [x] Review schema examples against the first populated catalog data.
 
 ### Acceptance criteria
 - [x] Schema does not impose an active companion party maximum.
@@ -48,15 +48,32 @@
 - [x] Valid and invalid sample tests execute successfully.
 - [x] Duplicate ID and broken cross-reference tests execute successfully.
 
-## Next milestone — v0.003 Data Catalog
+## v0.003 — Data Catalog (In Progress)
 
-After v0.002 is verified:
-- [ ] Populate the seven Sin definitions from GDD.
-- [ ] Populate six Kingdom definitions and canonical IDs.
-- [ ] Establish stable ID naming conventions and a catalog manifest.
-- [ ] Add initial weapon/item/enemy/boss/companion definitions in manageable batches.
-- [ ] Validate catalog data against schema after every batch.
-- [ ] Preserve Weapon & Loot Design P1–P5 and all open items from Design Review.
+### Completed — Batch 1: canonical foundations
+- [x] Populate the seven Sin definitions from GDD v0.6.
+- [x] Populate six Kingdom definitions from World Building v1.0.
+- [x] Preserve canonical display names and primary races.
+- [x] Include Dragon Peaks in Drakemoor territory, not as a new Kingdom.
+- [x] Establish stable lowercase ASCII kebab-case IDs.
+- [x] Add catalog manifest with schema version, file paths, source documents, and expected record counts.
+- [x] Add automated tests for manifest consistency, schema validation, canonical IDs, and source-order preservation.
+- [ ] Confirm the new catalog validation tests pass in GitHub Actions.
+
+### Remaining catalog batches
+- [ ] Add initial weapon definitions from WEAPON_LOOT_DESIGN.md in manageable P1–P5 / L-tier batches.
+- [ ] Add initial item and equipment definitions.
+- [ ] Add initial enemy and boss definitions from GDD / World Building.
+- [ ] Add all six companion definitions without guessing unresolved recruitment, betrayal, or active-party rules.
+- [ ] Continue catalog validation after every batch.
+- [ ] Complete reference validation when dependent catalogs (regions, quests, dialogs, loot tables, and sub-areas) are available.
+
+### v0.003 acceptance criteria
+- [x] Canonical Sin and Kingdom records match their authoritative design documents.
+- [x] Catalog data is JSON-serializable and separate from playthrough state and executable systems.
+- [x] Stable IDs and manifest are documented.
+- [ ] GitHub Actions confirms catalog validation tests pass.
+- [ ] Planned initial weapon, item/equipment, enemy/boss, and companion batches are completed and validated.
 
 ## Tentative future milestones
 
@@ -80,4 +97,3 @@ These are planning targets, not fixed schedules.
 - Rendering engine/framework and build tooling.
 - Weapon tuning, region danger mapping, world scale, and other items in Design Review.
 
-Do not mark v0.002 complete until the test suite has actually passed.
