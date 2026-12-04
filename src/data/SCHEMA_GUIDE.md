@@ -29,9 +29,9 @@ Definitions and owned instances are separate. For example, `WeaponDefinition` is
 - `ItemDefinition` — consumable, currency, lore, key item, and material categories.
 - `EquipmentDefinition` — armor/accessory category, slot ID, optional rank/stat modifiers/effects.
 - `ItemStackInstance` and `EquipmentInstance` — owned inventory records.
-- `LootTableDefinition` and reward entries — source type, weapon rank pool, guaranteed/signature rewards, and bonus rewards.
+- `LootTableDefinition` and reward entries — source type, weapon rank pool, guaranteed/signature rewards, bonus rewards, and optional no-drop chance.
 
-Weapon rank and chest rarity are separate fields. The schema does not combine them into a second random roll.
+Weapon rank and chest rarity are separate fields. The schema does not combine them into a second random roll. When a loot table declares `noDropChance`, the validator checks that the rank-pool chances plus the no-drop chance total 1. This represents the approved 0.5% fallback no-drop remainder without forcing a no-drop probability on every source.
 
 ### Enemies and world
 - `EnemyDefinition` — fixed enemy level, base stats, AI state labels, spawn sub-areas, and loot reference.
@@ -40,6 +40,8 @@ Weapon rank and chest rarity are separate fields. The schema does not combine th
 - `WaypointDefinition`, `ChestDefinition`, and `TerrainTileDefinition` — definitions only; activation/opened/broken/placed state is stored separately.
 - `WorldState` — region progress, terrain changes, NPC/companion/quest states, story flags, dropped-gold recovery, death counts, boss learning assists, and unlocked lore.
 - `CraftingRecipeDefinition` — ingredients, workstation reference, outputs, and conditions.
+
+A region's `dangerRating` is optional until all region danger assignments are mapped. Region access requirements are intentionally not represented in the schema.
 
 ### Narrative
 - `ConditionDescriptor` and `EffectDescriptor` — serializable `type` plus optional JSON `params`; they contain no executable functions.
@@ -75,7 +77,9 @@ The validator currently checks:
 - Duplicate dialog node IDs and missing node destinations.
 - Duplicate quest objective IDs and region-progress IDs.
 - Inventory equipment assignments against owned instances.
+- Active companions must be recruited.
 - Duplicate weapon ranks inside one loot rank pool.
+- Declared weapon rank-pool plus no-drop probabilities total one.
 - Boss learning-assist stacks (0–5).
 
 ## 4. Deliberately unresolved / not hard-coded
@@ -104,7 +108,7 @@ Requires a Node.js version that supports the built-in test runner.
 npm test
 ```
 
-No third-party package is required for the current schema validator tests.
+No third-party package is required for the current schema validator tests. The suite has been added, but the test result still needs to be confirmed before v0.002 is marked complete.
 
 ## 6. Design sources
 
