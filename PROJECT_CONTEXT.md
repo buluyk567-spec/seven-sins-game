@@ -1,6 +1,6 @@
 # PROJECT CONTEXT — SEVEN SINS: THE FRACTURED SOUL
 
-**Project version:** v0.002 — Entity Schema & Validation (verification pending)  
+**Project version:** v0.002 — Entity Schema & Validation (verified)  
 **Repository:** https://github.com/buluyk567-spec/seven-sins-game
 
 Read this first when continuing the project in a new conversation. It summarizes status and navigation; it does not override detailed design documents or implemented source.
@@ -18,7 +18,7 @@ Single-player 2D pixel-art side-scrolling dark fantasy; hybrid sandbox and Actio
 Inspect the latest main branch commit and file tree before editing. Report conflicts between authoritative sources rather than silently changing an established rule.
 
 ## Current milestone: v0.002 — Entity Schema & Validation
-**Status:** Schema and validator implementation committed; test execution/result verification remains pending.
+**Status:** Schema and validator implemented; 17 automated tests passed in GitHub Actions run #21.
 
 Included:
 - Modular repository/source layout and project continuity documents.
@@ -34,7 +34,7 @@ Not implemented:
 - Gameplay systems, renderer, movement, combat, dialogue runtime, quest runtime, save/load, or region streaming.
 - Asset production and build/bundle pipeline.
 
-**Verification note:** The tests and workflow are committed, but a GitHub Actions result has not been surfaced in the current project check. Do not claim that the suite passed until npm test or a CI run confirms it.
+**Verification note:** The Node.js test suite completed successfully in GitHub Actions run #21. [View run](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
 
 ## Architecture principles
 - **Data:** static definitions of content (weapons, enemies, regions, dialog, quests).
@@ -90,4 +90,4 @@ Keep unresolved questions unresolved, especially active party slot count, Sin Me
 7. Update source/docs, changelog, task board, and context when status changes.
 8. Commit and verify resulting files and commit.
 
-**Last documented milestone:** v0.002 — Entity Schema & Validation (test verification pending).
+**Last documented milestone:** v0.002 — Entity Schema & Validation (verified; 17 tests passed).
