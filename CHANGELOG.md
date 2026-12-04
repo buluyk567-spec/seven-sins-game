@@ -17,7 +17,7 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 - Weapon, item/equipment, enemy/boss, and companion definitions are separate catalog batches; unresolved design details remain open.
 
 ### Verification
-- [ ] New v0.003 catalog tests pass in GitHub Actions.
+- [x] GitHub Actions run #36 completed successfully: 20 tests passed, 0 failed using Node.js 22. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47248447690).
 - v0.002 remains verified: all 17 schema tests passed in [run #21](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
 
 
