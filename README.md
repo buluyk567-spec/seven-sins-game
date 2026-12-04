@@ -2,7 +2,7 @@
 
 Proyek game **2D pixel-art dark fantasy** dengan gameplay **hybrid Sandbox + Action RPG**, cerita bercabang, dan tujuh kepribadian berdasarkan Seven Deadly Sins.
 
-**Project version: v0.002 — Entity Schema & Validation (verified)**
+**Project version: v0.003 — Data Catalog (in progress)**
 
 ## Mulai dari sini
 Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) terlebih dahulu untuk mengetahui posisi proyek dan melanjutkan pekerjaan di percakapan baru.
@@ -41,7 +41,14 @@ Baca [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) terlebih dahulu untuk mengetahui p
 - **tools/** — development and validation utilities.
 
 ## Status implementasi
-**v0.002:** Entity schema version 1, validator, schema guide, and test cases are committed. All 17 automated tests passed in GitHub Actions run #21. See [test run](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861). Gameplay, data catalogs, renderer, save system, region streaming, and final assets have not been implemented.
+
+**v0.001:** Project foundation and modular source layout.
+
+**v0.002:** Entity schema version 1, validator, schema guide, and automated tests are committed. All 17 schema tests passed in [GitHub Actions run #21](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
+
+**v0.003 — In progress:** The seven canonical Sin definitions and six Kingdom definitions are populated in JSON catalogs. A catalog manifest, stable ID convention, and additional validation tests are committed. Initial weapon, item/equipment, enemy/boss, and companion catalog batches remain in progress. The latest Actions run is pending.
+
+Gameplay systems, renderer, save system, region streaming, and final assets have not been implemented.
 
 Run tests with `npm test` from the repository root using a compatible Node.js version.
 
