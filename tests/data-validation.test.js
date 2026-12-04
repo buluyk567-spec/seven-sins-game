@@ -381,7 +381,9 @@ test("v0.003 populated catalogs match the manifest and validate against schema",
   for (const [collectionName, entry] of Object.entries(manifest.catalogs)) {
     const records = await loadCatalogJson(entry.file);
     assert.equal(records.length, entry.recordCount, collectionName + " record count");
-    dataset[collectionName] = records;
+    const targetCollection = entry.collection ?? collectionName;
+    dataset[targetCollection] ??= [];
+    dataset[targetCollection].push(...records);
   }
 
   const result = validateDataset(dataset);
@@ -424,4 +426,79 @@ test("Kingdom catalog preserves canonical names, races, and Drakemoor territory"
   kingdoms.forEach(kingdom => {
     assert.match(kingdom.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
   });
+});
+
+
+test("Weapon catalog contains the complete SS, SSS, and L rosters with visual and acquisition notes", async () => {
+  const ss = await loadCatalogJson("weapons/weapons-ss.json");
+  const sss = await loadCatalogJson("weapons/weapons-sss.json");
+  const l = await loadCatalogJson("weapons/weapons-l.json");
+
+  assert.equal(ss.length, 15);
+  assert.equal(sss.length, 10);
+  assert.equal(l.length, 5);
+
+  assert.deepEqual(ss.map(weapon => weapon.name), [
+    "THE FIRST BLADE", "BAHAMUT'S LAST BREATH", "EDEN'S SCAR",
+    "WORLDBREAKER", "HAMMER OF JUDGEMENT", "LONGINUS",
+    "SOUL REAPER PRIME", "STARFALL BOW", "HEAVEN'S PIERCER",
+    "DEATHWHISPER", "TEAR OF YGGDRA", "CODEX OF THE VOID",
+    "THE PALE KING'S CROWN", "MIRROR OF SINS", "GODSLAYER'S GAUNTLET"
+  ]);
+  assert.deepEqual(sss.map(weapon => weapon.name), [
+    "THE UNMAKER", "GENESIS EDGE", "TITAN'S FIST", "THE WORLD SERPENT",
+    "EVENT HORIZON", "JUDGEMENT DAY", "THE FIRST SPELL",
+    "HEART OF CREATION", "FRACTURE-WALKER", "THE FIRST SIN"
+  ]);
+  assert.deepEqual(l.map(weapon => weapon.name), [
+    "EDEN'S END", "TITAN'S LAST WORD", "SPEAR OF DESTINY",
+    "CODEX OF GENESIS", "THE PARADOX"
+  ]);
+
+  const all = [...ss, ...sss, ...l];
+  assert.equal(new Set(all.map(weapon => weapon.id)).size, 30);
+  all.forEach(weapon => {
+    assert.match(weapon.id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+    assert.ok(weapon.description.includes("Visual concept (art-direction interpretation):"));
+    assert.ok(weapon.description.includes("Acquisition:"));
+    assert.ok(Array.isArray(weapon.passives));
+    assert.ok(Array.isArray(weapon.activeSkills));
+    assert.ok(Array.isArray(weapon.transforms));
+    assert.ok(Array.isArray(weapon.curses));
+  });
+});
+
+test("L weapons preserve six individual passives and explicit weapon-specific curses", async () => {
+  const l = await loadCatalogJson("weapons/weapons-l.json");
+  l.forEach(weapon => {
+    assert.equal(weapon.passives.length, 6, weapon.name + " must have six passives");
+    assert.ok(weapon.curses.length >= 1, weapon.name + " must define its specific curse");
+    assert.ok(weapon.uniqueProperties.some(note => note.includes("Universal L rule")));
+  });
+});
+
+test("P5 extreme-effect guardrails are represented in the relevant weapon descriptors", async () => {
+  const [ss, sss, l] = await Promise.all([
+    loadCatalogJson("weapons/weapons-ss.json"),
+    loadCatalogJson("weapons/weapons-sss.json"),
+    loadCatalogJson("weapons/weapons-l.json")
+  ]);
+  const lookup = [...ss, ...sss, ...l].map(weapon => [weapon.id, weapon]).reduce((map, [id, weapon]) => {
+    map[id] = weapon;
+    return map;
+  }, {});
+
+  const harvest = lookup["soul-reaper-prime"].activeSkills[0].effects[0];
+  assert.equal(harvest.type, "execute_low_health_target");
+  assert.equal(harvest.params.bossBehavior, "respect_encounter_rules");
+
+  const worldSplit = lookup["titans-fist"].activeSkills[0].effects[0];
+  assert.equal(worldSplit.params.affectsBreakableTilesOnly, true);
+
+  const create = lookup["heart-of-creation"].activeSkills[0].effects[0];
+  assert.ok(create.params.excludes.includes("locked_reward"));
+
+  const rewind = lookup["the-paradox"].activeSkills[0].effects[0];
+  assert.equal(rewind.params.seconds, 5);
+  assert.ok(rewind.params.excludes.includes("world_progress"));
 });
