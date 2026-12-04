@@ -289,6 +289,17 @@ function validateSpecialRules(entityType, value, errors) {
     }
   }
 
+  if (entityType === "CompanionState" && value.active === true && value.recruited !== true) {
+    addError(
+      errors,
+      "active",
+      "ACTIVE_COMPANION_NOT_RECRUITED",
+      "A companion cannot be active in the party before being recruited.",
+      entityType,
+      entityId
+    );
+  }
+
   if (entityType === "RegionDefinition" && value.recommendedLevelRange) {
     const range = value.recommendedLevelRange;
     if (typeof range.min === "number" && typeof range.max === "number" && range.min > range.max) {
