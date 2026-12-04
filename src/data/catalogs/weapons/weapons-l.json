@@ -24,10 +24,10 @@
       {
         "id": "edens-end-critical-edge",
         "name": "Critical Edge",
-        "description": "+50% critical chance.",
+        "description": "Bonus critical sebesar +50%. Sumber tidak memperjelas apakah angka ini mengubah critical chance atau critical damage.",
         "effects": [
           {
-            "type": "critical_chance_bonus",
+            "type": "critical_bonus_unspecified",
             "params": {
               "bonusPercent": 50
             }
