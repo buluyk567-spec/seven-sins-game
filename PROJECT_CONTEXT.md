@@ -27,13 +27,13 @@ Inspect the latest main branch commit and file tree before editing. Report confl
 - Catalog validation tests covering manifest counts, schema contracts, canonical order/names, and Drakemoor's Dragon Peaks territory.
 
 ### Still pending in v0.003
-- Initial weapon definitions based on the approved Weapon & Loot Design progression.
+- High-tier weapon catalog completed: 15 SS, 10 SSS, and 5 L records with effects, acquisition notes, and art-direction visual concepts.
 - Initial item and equipment definitions.
 - Initial enemy and boss definitions.
 - Initial six companion definitions, without inventing unresolved recruitment or party rules.
 - Further catalog batches and full cross-reference validation as dependent catalogs become available.
 
-**Verification note:** v0.002 schema validation passed in GitHub Actions run #21. The new v0.003 catalog tests passed in [GitHub Actions run #36](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47248447690) — 20 tests passed, 0 failed (Node.js 22).
+**Verification note:** v0.002 schema validation passed in GitHub Actions run #21. The foundation catalog tests passed in [GitHub Actions run #36](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47248447690) — 20 tests passed. The weapon catalog and fidelity tests passed in [GitHub Actions run #52](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258483205) — 24 tests passed, 0 failed (Node.js 22).
 
 **Not implemented:** Gameplay systems, combat, renderer, save/load, region streaming, and final assets remain outside the current catalog batch.
 
@@ -74,12 +74,11 @@ Keep project version, schema version, and save-format version separate. Current 
 - src/data/SCHEMA_GUIDE.md
 
 ## Next work
-1. Verify the latest v0.003 catalog test run in GitHub Actions.
-2. Add weapon catalog entries in controlled batches, following WEAPON_LOOT_DESIGN.md and preserving P1–P5 / L-tier rules.
-3. Add item and equipment entries only where source material supports the definitions.
-4. Add enemy and boss entries from GDD and World Building without inventing unresolved reward or sequence-break behavior.
-5. Add the six companion definitions while keeping active-party capacity unresolved.
-6. Add the region catalog in v0.004, then validate Kingdom region references and other world cross-references.
+1. Add item and equipment entries only where source material supports the definitions.
+2. Add enemy and boss entries from GDD and World Building without inventing unresolved reward or sequence-break behavior.
+3. Add the six companion definitions while keeping active-party capacity unresolved.
+4. Add E–S weapon definitions only after named definitions and supported stats are supplied; WEAPON_LOOT_DESIGN.md v3.1 currently gives only approximate counts and fallback probabilities for E–S.
+5. Add the region catalog in v0.004, then validate Kingdom region references and other world cross-references.
 
 Keep unresolved decisions open, especially Sin Meter versus Sin Alignment/Dominance, ending-condition conflicts, active party slots, Devourer dual source, Draven no-hit, early reward handling, and world scale.
 
