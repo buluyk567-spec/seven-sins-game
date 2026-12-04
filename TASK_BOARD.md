@@ -2,7 +2,7 @@
 
 **Current project version:** v0.002  
 **Current milestone:** Entity Schema & Validation  
-**Milestone status:** Implementation committed; automated test verification pending.
+**Milestone status:** Complete and verified — GitHub Actions run #21 passed all 17 tests.
 
 ## Completed — v0.001 Project Foundation
 - [x] Create modular source and asset directory structure.
@@ -34,9 +34,9 @@
 - [x] Document entity behavior and deliberate unresolved values in src/data/SCHEMA_GUIDE.md.
 
 ### Verification still required
-- [ ] Run `npm test` on Node.js 22 or compatible Node.js.
-- [ ] Run the Schema validation tests workflow from the GitHub Actions tab (workflow_dispatch) or record local test output.
-- [ ] Resolve any failing tests before marking v0.002 complete.
+- [x] Run `npm test` on Node.js 22 through GitHub Actions.
+- [x] Confirm successful Schema validation tests workflow run #21.
+- [x] No failing tests in the verified run.
 - [ ] Review schema examples against future catalog data before starting large-scale content entry.
 
 ### Acceptance criteria
@@ -45,8 +45,8 @@
 - [x] Ending requirements can express all/any without inventing ending priority.
 - [x] Region access requirements are not part of RegionDefinition.
 - [x] Conditions and effects are serializable descriptors, not raw functions.
-- [ ] Valid and invalid sample tests execute successfully.
-- [ ] Duplicate ID and broken cross-reference tests execute successfully.
+- [x] Valid and invalid sample tests execute successfully.
+- [x] Duplicate ID and broken cross-reference tests execute successfully.
 
 ## Next milestone — v0.003 Data Catalog
 
