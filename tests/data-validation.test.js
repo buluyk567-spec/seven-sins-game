@@ -202,6 +202,39 @@ test("player current HP cannot exceed maximum HP", () => {
   assert.ok(result.errors.some(error => error.code === "CURRENT_EXCEEDS_MAX"));
 });
 
+test("an un-recruited companion cannot be marked active", () => {
+  const result = validateEntity("CompanionState", {
+    companionId: "lyra",
+    recruited: false,
+    active: true,
+    disposition: "neutral"
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "ACTIVE_COMPANION_NOT_RECRUITED"));
+});
+
+test("loot reward IDs must resolve to a known catalog definition", () => {
+  const result = validateDataset({
+    lootTables: [
+      {
+        id: "loot-test",
+        name: "Test Loot",
+        sourceType: "boss_drop",
+        signatureRewards: [
+          { rewardType: "weapon", rewardId: "weapon-missing", guaranteed: true }
+        ]
+      }
+    ],
+    items: [],
+    equipment: [],
+    weapons: []
+  });
+
+  assert.equal(result.valid, false);
+  assert.ok(result.errors.some(error => error.code === "REFERENCE_NOT_FOUND"));
+});
+
 test("player inventory equipment assignments must point to an owned instance", () => {
   const result = validateEntity("PlayerState", makePlayerState({
     inventory: {
