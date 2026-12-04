@@ -2,6 +2,28 @@
 
 Meaningful project milestones are listed here. Git commits record file-level changes.
 
+## [v0.002] — Entity Schema & Validation — In Progress
+
+### Added
+- Entity schema version 1 with contracts for Sin, Kingdom, Player, Weapon, Item, Equipment, Loot Table, Enemy, Boss, Region, Sub-area, Chunk, Waypoint, Chest, NPC, Companion, Dialog, Quest, Ending, Crafting Recipe, Terrain Tile, and relevant state/save records.
+- Distinct definition/instance/state models for owned weapons, items, equipment, companion state, NPC state, quest state, and world progress.
+- Dependency-free validator for entity structure, required fields, enums, numeric/string/array constraints, duplicate IDs, special invariants, and cross-catalog references.
+- Declarative condition/effect descriptors to keep catalog data serializable.
+- Loot no-drop probability field and validation of rank-pool probability totals when specified, preserving the approved P4 fallback remainder.
+- SCHEMA_GUIDE.md and tests/data-validation.test.js.
+- package.json test script and GitHub Actions workflow for schema tests.
+
+### Clarified
+- Project, schema, and save-format versions are independent.
+- Active companion party capacity is not constrained by schema.
+- Sin Alignment and Moral Compass do not receive guessed numeric ranges.
+- Region danger rating remains optional until every region is mapped.
+- Ending priority, hunger cap, and unresolved story/reward conditions remain open.
+
+### Verification status
+- Test cases and automated workflow are committed.
+- No successful CI/test result has been confirmed in the current checkpoint. Run `npm test` and record the result before declaring v0.002 complete.
+
 ## [v0.001] — Project Foundation — 2026-12-03
 
 ### Added
