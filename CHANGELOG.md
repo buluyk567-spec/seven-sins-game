@@ -2,6 +2,26 @@
 
 Meaningful project milestones are listed here. Git commits record file-level changes.
 
+## [v0.003] — Data Catalog — In Progress — 2026-12-04
+
+### Added
+- Canonical Seven Sins JSON catalog from GDD v0.6.
+- Canonical six Kingdom JSON catalog from World Building v1.0.
+- Catalog manifest containing source references, record counts, and entity schema version.
+- Stable lowercase ASCII kebab-case content ID convention.
+- Automated tests for catalog manifest consistency, schema validation, and canonical Sin / Kingdom identities.
+
+### Clarified
+- Dragon Peaks remains an exploration region within Drakemoor territory; it is not a seventh Kingdom.
+- Kingdom region references are staged for full cross-reference validation when the World Data region catalog is introduced.
+- Weapon, item/equipment, enemy/boss, and companion definitions are separate catalog batches; unresolved design details remain open.
+
+### Verification
+- [ ] New v0.003 catalog tests pass in GitHub Actions.
+- v0.002 remains verified: all 17 schema tests passed in [run #21](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
+
+
+
 ## [v0.002] — Entity Schema & Validation — Verified — 2026-12-04
 
 ### Added
