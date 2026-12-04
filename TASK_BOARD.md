@@ -2,7 +2,7 @@
 
 **Current project version:** v0.003  
 **Current milestone:** Data Catalog — SS / SSS / L weapon batch  
-**Milestone status:** In progress — Sin/Kingdom and high-tier weapon batches verified; [GitHub Actions run #52](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258483205) passed 24/24 tests.
+**Milestone status:** In progress — Sin/Kingdom and high-tier weapon batches verified; [GitHub Actions run #58](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258604079) passed 24/24 tests.
 
 ## Completed — v0.001 Project Foundation
 - [x] Create modular source and asset directory structure.
@@ -73,7 +73,6 @@
 
 ### Remaining catalog batches
 - [ ] Add initial item and equipment definitions from supported source material.
-- [ ] Add initial item and equipment definitions.
 - [ ] Add initial enemy and boss definitions from GDD / World Building.
 - [ ] Add all six companion definitions without guessing unresolved recruitment, betrayal, or active-party rules.
 - [ ] Add E–S weapon definitions only when the project provides named weapon records; v3.1 currently gives distributions/approximate counts, not a complete weapon roster.
