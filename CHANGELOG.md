@@ -2,7 +2,7 @@
 
 Meaningful project milestones are listed here. Git commits record file-level changes.
 
-## [v0.002] — Entity Schema & Validation — In Progress
+## [v0.002] — Entity Schema & Validation — Verified — 2026-12-04
 
 ### Added
 - Entity schema version 1 with contracts for Sin, Kingdom, Player, Weapon, Item, Equipment, Loot Table, Enemy, Boss, Region, Sub-area, Chunk, Waypoint, Chest, NPC, Companion, Dialog, Quest, Ending, Crafting Recipe, Terrain Tile, and relevant state/save records.
@@ -21,8 +21,10 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 - Ending priority, hunger cap, and unresolved story/reward conditions remain open.
 
 ### Verification status
-- Test cases and automated workflow are committed.
-- No successful CI/test result has been confirmed in the current checkpoint. Run `npm test` and record the result before declaring v0.002 complete.
+- [x] GitHub Actions run #21 completed successfully.
+- [x] All 17 automated test cases passed using Node.js 22.
+- [x] Schema, validator, and test workflow are verified at this checkpoint.
+- [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
 
 ## [v0.001] — Project Foundation — 2026-12-03
 
