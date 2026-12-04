@@ -1,45 +1,55 @@
-import { PROJECT_NAME, PROJECT_STAGE, PROJECT_VERSION } from "./config.js";
+import { PROJECT_NAME, PROJECT_VERSION } from "./config.js";
+import { createOpeningScene } from "../render/prototype/opening-scene.js";
+import { createPrototypeOverlay } from "../ui/prototype-overlay.js";
 
 /**
- * Mounts the temporary project-foundation screen.
- * This is a bootstrap check, not a gameplay renderer or playable game scene.
+ * Mounts the M1 opening-area movement prototype.
+ * Canvas 2D is an evaluation experiment, not a final engine decision.
  */
 export function createGameShell(root) {
   if (!(root instanceof HTMLElement)) {
     throw new TypeError('Expected the application root element "#app".');
   }
 
-  const main = document.createElement("main");
-  main.className = "foundation-card";
-  main.setAttribute("aria-labelledby", "game-title");
+  const shell = document.createElement("main");
+  shell.className = "game-shell";
+  shell.setAttribute("aria-label", PROJECT_NAME);
 
-  const eyebrow = document.createElement("p");
-  eyebrow.className = "eyebrow";
-  eyebrow.textContent = PROJECT_STAGE.toUpperCase();
+  const stage = document.createElement("section");
+  stage.className = "game-stage";
+  stage.setAttribute("aria-label", "Whispering Glade prototype scene");
 
-  const title = document.createElement("h1");
-  title.id = "game-title";
-  title.textContent = "Seven Sins";
+  const canvas = document.createElement("canvas");
+  canvas.className = "game-canvas";
+  canvas.setAttribute(
+    "aria-label",
+    "Pixel-art prototype scene at Mirror Lake. Use A and D or arrow keys to move, Space to jump, and Shift to test dash."
+  );
+  canvas.setAttribute("role", "img");
 
-  const subtitle = document.createElement("p");
-  subtitle.className = "subtitle";
-  subtitle.textContent = "The Fractured Soul";
+  stage.append(canvas);
+  shell.append(stage);
+  root.replaceChildren(shell);
 
-  const description = document.createElement("p");
-  description.className = "status";
-  description.textContent = "Modular runtime bootstrap is ready. Gameplay systems have not been implemented yet.";
+  let overlay;
+  let scene;
 
-  const version = document.createElement("p");
-  version.className = "version";
-  version.textContent = PROJECT_VERSION + " · " + PROJECT_NAME;
-
-  main.append(eyebrow, title, subtitle, description, version);
-  root.replaceChildren(main);
+  try {
+    overlay = createPrototypeOverlay(stage);
+    scene = createOpeningScene(canvas, overlay.debugElement);
+  } catch (error) {
+    overlay?.destroy();
+    root.replaceChildren();
+    throw error;
+  }
 
   return {
     version: PROJECT_VERSION,
-    stage: PROJECT_STAGE,
+    stage: "M1 Core Prototype",
+    rendererExperiment: "Canvas 2D",
     destroy() {
+      scene.destroy();
+      overlay.destroy();
       root.replaceChildren();
     }
   };

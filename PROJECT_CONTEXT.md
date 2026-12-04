@@ -1,6 +1,6 @@
 # PROJECT CONTEXT — SEVEN SINS: THE FRACTURED SOUL
 
-**Project version:** v0.003 — Data Catalog (in progress)  
+**Project version:** v0.003  
 **Repository:** https://github.com/buluyk567-spec/seven-sins-game
 
 Read this first when continuing the project in a new conversation. It summarizes status and navigation; it does not override detailed design documents or implemented source.
@@ -11,67 +11,51 @@ Single-player 2D pixel-art side-scrolling dark fantasy; hybrid sandbox and Actio
 ## Source-of-truth order
 1. Current implemented source and data.
 2. DECISIONS.md for approved project/technical decisions.
-3. GDD.md, WORLD_BUILDING.md, WEAPON_LOOT_DESIGN.md, and ITEM_SYSTEM_DESIGN.md for their respective design areas. ITEM_SYSTEM_DESIGN.md is currently a revised draft; it does not override established canon.
-4. DESIGN_REVIEW.md for unresolved conflicts and questions; do not silently treat these as approved.
-5. PROJECT_CONTEXT.md, TASK_BOARD.md, and CHANGELOG.md for status/navigation only.
+3. GDD.md, WORLD_BUILDING.md, WEAPON_LOOT_DESIGN.md, and ITEM_SYSTEM_DESIGN.md for their respective design areas. ITEM_SYSTEM_DESIGN.md is a revised item design draft and does not override established canon.
+4. DEVELOPMENT_ROADMAP.md for milestone sequencing and acceptance criteria.
+5. DESIGN_REVIEW.md for unresolved conflicts and questions; do not silently treat these as approved.
+6. PROJECT_CONTEXT.md, TASK_BOARD.md, and CHANGELOG.md for status/navigation only.
 
 Inspect the latest main branch commit and file tree before editing. Report conflicts between authoritative sources rather than silently changing an established rule.
 
-## Current milestone: v0.003 — Data Catalog
-**Status:** In progress. Seven Sins, six Kingdoms, and all 30 defined SS/SSS/L weapons are committed. Item System Design v1.1 has been added as a documentation-only revised draft; no item or equipment JSON records have been populated.
+## Current status
 
-### Completed in Batch 1
-- Seven Sin definitions from GDD v0.6, preserving names, aura labels, skill names, and gameplay identities.
-- Six Kingdom definitions from World Building v1.0, preserving canonical names, primary races, and territorial descriptions.
-- Stable lowercase ASCII kebab-case ID convention and catalog manifest.
-- Catalog validation tests covering manifest counts, schema contracts, canonical order/names, and Dragon Peaks territory.
+### v0.001–v0.003 foundation and data
+- Modular browser shell, native ES-module structure, entity schema version 1, validator, and automated Node tests exist.
+- Seven Sin definitions, six Kingdom definitions, and the 30 defined SS/SSS/L weapons are catalogued.
+- ITEM_SYSTEM_DESIGN.md v1.1 records the revised non-weapon item design. It is a design draft only; no item/equipment JSON has been populated.
+- Last verified weapon catalog run: [GitHub Actions run #63](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258703636), 24 tests passed.
 
-### Completed in Batch 2
-- 15 SS, 10 SSS, and 5 L weapon definitions, with supported source details and separate visual-concept interpretation.
-- Weapon catalog validation, including rank/damage fidelity, L passives/curses, and extreme-effect guardrails.
-- Latest documented weapon test checkpoint: [GitHub Actions run #63](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47258703636), 24 tests passed.
-
-### Completed — Item System Design draft review
-- Player-provided Item System Overview v1.0 reviewed against the existing design canon and schema version 1.
-- Revised non-weapon item design recorded in [ITEM_SYSTEM_DESIGN.md](ITEM_SYSTEM_DESIGN.md), version 1.1.
-- Existing item names and source values are retained; unclear mechanics and conflicting references are marked pending.
-- The open-world rules remain unchanged: item keys do not create kingdom/region access gates.
-- Sin/Moral effects, C-05/C-06/C-07, active-party assumptions, and uncertain boss/item references remain unresolved.
-- This is a design document only. The manifest and item catalog directory remain unpopulated.
-
-### Still pending in v0.003
-- Populate item definitions after the player approves supported item entries and schema needs.
-- Populate equipment definitions after supported armor/accessory entries and slot/rank details are approved.
-- Resolve names that appear only in area drop pools before creating their definitions.
-- Initial enemy and boss definitions from GDD / World Building.
-- Initial six companion definitions, without inventing unresolved recruitment or party rules.
-- Further catalog batches and full cross-reference validation as dependent catalogs become available.
+### M1 — Core Prototype
+- The former foundation card has been replaced by a full-screen opening-area Canvas 2D experiment.
+- Scene: Whispering Glade at Mirror Lake in Whispering Woods, drawing on the existing World Building opening description and two-moon sky.
+- Includes an anonymous placeholder player silhouette, horizontal movement, jump, gravity, flat-ground collision, world bounds, a temporary ground dash test, camera follow, and F3 diagnostics.
+- Canvas 2D is an evaluation prototype only. D-006 remains pending; no final engine or framework is selected.
+- Browser playtest and pixel-scaling/performance evaluation are still required before M1 can be accepted.
+- The final MC sprite, final tileset, combat, HP/MP HUD, inventory, and Sin switching are not implemented.
 
 ## Architecture principles
 - **Data:** static definitions of content (weapons, items, equipment, enemies, regions, dialog, quests).
 - **State:** mutable playthrough facts (player stats, owned item instances, opened chests, defeated bosses, recruited companions, story flags).
 - **Systems:** executable rules that read data/state and update state.
-- **Core:** startup and shared runtime coordination.
+- **Core:** startup, timing, input, lifecycle coordination, and shared runtime infrastructure.
 - **Render:** drawing, camera, sprites, animation, visual effects.
 - **UI:** HUD, menus, dialogs, inventory, loading screens.
 - **Assets:** non-code media.
 
-Source remains modular under src/ and uses native ES modules. index.html is the browser entry point. A future build may generate a single distributable HTML file, but generated output is not editable source. No engine, framework, bundler, or third-party dependency is locked yet.
+Source remains modular under src/ and uses native ES modules. index.html is the browser entry point. A future build may generate a single distributable HTML file, but generated output is not editable source. No engine, framework, bundler, or third-party dependency is locked.
 
-Regions are independent content modules. Sub-areas and chunks are distinct concepts. Runtime region/chunk content may unload when no longer needed, but persistent world facts must survive and be restored on reload. Camera culling, chunk loading, asset lifecycle, and region unloading are separate responsibilities. Loading screens are acceptable between regions.
-
-Keep project version, schema version, and save-format version separate. Current entity schema version is 1. Save-format migration must be designed before breaking old saves.
+The M1 player movement module is a prototype-only system; it is not the canonical PlayerState or final physics rules. Renderer experiment code must remain separate from persistent world, quest, combat, and inventory rules.
 
 ## Canonical constraints to preserve
 - 2D pixel-art side-scrolling dark fantasy, hybrid sandbox + Action RPG, single-player.
 - All 20 main regions and six kingdoms are accessible from the beginning; recommended levels are guidance, not gates.
 - Story triggers affect story/world state, not geographic access.
-- Six companions may all be recruited in one playthrough.
-- Active companion party slot count is unresolved. Do not reintroduce the old maximum of three recruited companions.
-- Current World Building direction requires at least three recruited companions for the True Ending; preserve other unresolved ending details.
+- Six companions may all be recruited in one playthrough; active companion party slot count is unresolved.
 - Preserve approved weapon/loot progression P1–P5 and L-tier reward requirements. Boss access and reward prerequisites are separate.
 - Do not guess unresolved design details; consult GDD and DESIGN_REVIEW.md.
-- ITEM_SYSTEM_DESIGN.md is a revised draft and cannot overrule existing canon or pending decisions.
+- ITEM_SYSTEM_DESIGN.md is a revised draft and cannot overrule established canon.
+- M1 visual elements are placeholders except for the canonical location and opening-scene concept.
 
 ## Main references
 - GDD.md
@@ -86,23 +70,23 @@ Keep project version, schema version, and save-format version separate. Current 
 - src/data/SCHEMA_GUIDE.md
 
 ## Next work
-1. Review ITEM_SYSTEM_DESIGN.md open questions with the player.
-2. Add item/equipment JSON records only after supported entries and schema fields are approved.
-3. Add enemy and boss entries from GDD and World Building without inventing unresolved reward or sequence-break behavior.
-4. Add the six companion definitions while keeping active-party capacity unresolved.
-5. Add E–S weapon definitions only after named definitions and supported stats are supplied; WEAPON_LOOT_DESIGN.md v3.1 currently gives only approximate counts and fallback probabilities for E–S.
-6. Add the region catalog in v0.004, then validate Kingdom region references and other world cross-references.
+1. Browser-playtest the M1 visual/movement experiment and collect concrete feedback.
+2. Compare Canvas 2D with at least one 2D engine before settling D-006.
+3. Iterate visual language, scene composition, camera, movement tuning, and placeholder sprite after review.
+4. Implement tile/collision layers and world interaction only after M1 baseline is accepted.
+5. Continue item/equipment catalog population when the player is ready to approve supported entries and schema needs.
+6. Add enemy/boss and companion catalogs without inventing unresolved rules.
 
-Keep unresolved decisions open, especially Sin Meter versus Sin Alignment/Dominance, ending-condition conflicts, active party slots, Devourer dual source, Draven no-hit, early reward handling, world scale, and item-system questions.
+Keep unresolved decisions open: renderer/framework, final character art, dash, physics tuning, Sin semantics, ending conflicts, party slots, Devourer dual source, Draven no-hit, early boss reward handling, world scale, and item-system questions.
 
 ## New-conversation handoff
-1. Inspect latest main commit and repository tree.
-2. Read PROJECT_CONTEXT.md, CHANGELOG.md, DECISIONS.md, and TASK_BOARD.md.
-3. Read src/data/SCHEMA_GUIDE.md and the design documents relevant to the next task.
-4. Inspect current implementation before editing.
+1. Inspect latest main commit and file tree.
+2. Read PROJECT_CONTEXT.md, CHANGELOG.md, DECISIONS.md, TASK_BOARD.md, and DEVELOPMENT_ROADMAP.md.
+3. Read relevant design documents and schema guide.
+4. Inspect current source before editing.
 5. Continue from TASK_BOARD.md without repeating completed work.
-6. Preserve approved rules and keep undecided items unresolved.
-7. Update source/docs, changelog, task board, and context when status changes.
-8. Commit and verify resulting files and commit.
+6. Preserve canon and keep undecided items unresolved.
+7. Test through GitHub Actions and use a browser playtest before claiming visual runtime acceptance.
+8. Update source/docs, changelog, task board, and context with meaningful changes.
 
-**Last documented milestone:** v0.003 — Data Catalog in progress; Sin, Kingdom, and defined SS/SSS/L weapon batches verified; non-weapon item design draft documented but not catalogued.
+**Current checkpoint:** M1 first Canvas 2D visual/movement experiment committed; browser validation remains.

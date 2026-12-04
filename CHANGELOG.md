@@ -2,6 +2,24 @@
 
 Meaningful project milestones are listed here. Git commits record file-level changes.
 
+## [v0.003] — M1 Core Prototype: First Visual Experiment — 2026-12-04
+
+### Added
+- Replace the foundation card with a full-screen 16:9 opening-area Canvas 2D experiment.
+- Add the Whispering Glade / Mirror Lake scene with layered forest silhouettes, mountains, two moons, lake reflections, shoreline, and subtle ambient movement.
+- Add a temporary anonymous player silhouette, side movement, jump, gravity, flat-ground collision, world bounds, and a ground-dash test.
+- Add camera follow, fixed-step timing, keyboard input lifecycle, location/control overlay, and F3 diagnostics.
+- Add automated tests for movement, jump, gravity, dash, world bounds, and camera clamping.
+
+### Preserved
+- Canvas 2D is an experiment only; D-006 (renderer/framework selection) remains pending.
+- Player silhouette and dash are temporary placeholders, not approved MC artwork or final gameplay abilities.
+- The opening location and two-moon atmosphere follow existing World Building; no new region, character, item, enemy, or story event is introduced.
+- No HP/MP, inventory, combat, Sin switching, item rules, or persistent world state are claimed as implemented.
+
+### Verification
+- Automated Node tests are added for the pure movement/camera modules. Browser visual/input/performance playtest remains required before M1 is accepted.
+
 ## [v0.003] — Non-Weapon Item System Design Draft — 2026-12-04
 
 ### Added
@@ -23,7 +41,8 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 - L-tier equipment enchantment remains excluded under the approved L-tier no-upgrade/no-enchant rule.
 
 ### Verification
-- [x] GitHub Actions run #64 completed successfully after this documentation commit; the existing schema test job passed. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47279876404).
+- [x] GitHub Actions run #64 completed successfully after the documentation commit. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47279876404).
+- [x] GitHub Actions run #65 completed successfully after the naming clarification. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47280031056).
 
 ## [v0.003] — Weapon Catalog Batch — Verified — 2026-12-04
 
@@ -53,11 +72,6 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 - Stable lowercase ASCII kebab-case content ID convention.
 - Automated tests for catalog manifest consistency, schema validation, and canonical Sin / Kingdom identities.
 
-### Clarified
-- Dragon Peaks remains an exploration region within Drakemoor territory; it is not a seventh Kingdom.
-- Kingdom region references are staged for full cross-reference validation when the World Data region catalog is introduced.
-- Weapon, item/equipment, enemy/boss, and companion definitions are separate catalog batches; unresolved design details remain open.
-
 ### Verification
 - [x] GitHub Actions run #36 completed successfully: 20 tests passed, 0 failed using Node.js 22. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47248447690).
 - v0.002 remains verified: all 17 schema tests passed in [run #21](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
@@ -73,17 +87,8 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 - SCHEMA_GUIDE.md and tests/data-validation.test.js.
 - package.json test script and GitHub Actions workflow for schema tests.
 
-### Clarified
-- Project, schema, and save-format versions are independent.
-- Active companion party capacity is not constrained by schema.
-- Sin Alignment and Moral Compass do not receive guessed numeric ranges.
-- Region danger rating remains optional until every region is mapped.
-- Ending priority, hunger cap, and unresolved story/reward conditions remain open.
-
 ### Verification status
-- [x] GitHub Actions run #21 completed successfully.
-- [x] All 17 automated test cases passed using Node.js 22.
-- [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
+- [x] GitHub Actions run #21 completed successfully. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47245726861).
 
 ## [v0.001] — Project Foundation — 2026-12-03
 
@@ -91,16 +96,10 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 - Modular repository/source layout for data, state, systems, core, rendering, UI, assets, tests, and tools.
 - PROJECT_CONTEXT.md, CHANGELOG.md, DECISIONS.md, TASK_BOARD.md, and VERSION for project continuity.
 - index.html entry point and native ES-module foundation bootstrap.
-- Directory/module guidance for future implementation.
+- Directory/module guidance for future development.
 
 ### Clarified
 - Static content, mutable playthrough state, and executable systems are separate.
-- Source remains modular; a future single-file HTML is generated output, not editable source.
+- Source remains modular; a future single-file HTML may be generated through a build step; generated output is not editable source.
 - Renderer, framework, bundler, and build tooling remain undecided.
 - Project, schema, and save-format versions are independent.
-
-### Not implemented
-Gameplay, entity schema, validator, data catalogs, renderer, region streaming, save/load, or game assets.
-
-### Next
-v0.002 — Entity Schema & Validation.
