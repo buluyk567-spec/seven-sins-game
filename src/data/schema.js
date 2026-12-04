@@ -507,7 +507,7 @@ export const ENTITY_SCHEMAS = Object.freeze({
     moralCompass: number(),
     location: playerLocation,
     inventory: inventoryState
-  }, ["playerId", "level", "experience", "vitals", "sinAlignment", "activeSinId", "moralCompass", "location", "inventory"]),
+  }, ["playerId", "level", "experience", "vitals", "currencies", "sinAlignment", "activeSinId", "moralCompass", "location", "inventory"]),
 
   NPCState: object({
     npcId: string({ minLength: 1 }),
@@ -557,6 +557,13 @@ export const ENTITY_SCHEMAS = Object.freeze({
   }, ["saveFormatVersion", "schemaVersion", "slotId", "createdAt", "updatedAt", "player", "world"])
 });
 
+// Reuse the exact state contracts inside WorldState and SaveDocument.
+ENTITY_SCHEMAS.WorldState.properties.npcStates.items = ENTITY_SCHEMAS.NPCState;
+ENTITY_SCHEMAS.WorldState.properties.companionStates.items = ENTITY_SCHEMAS.CompanionState;
+ENTITY_SCHEMAS.WorldState.properties.questStates.items = ENTITY_SCHEMAS.QuestState;
+ENTITY_SCHEMAS.SaveDocument.properties.player = ENTITY_SCHEMAS.PlayerState;
+ENTITY_SCHEMAS.SaveDocument.properties.world = ENTITY_SCHEMAS.WorldState;
+
 export const DATASET_COLLECTIONS = Object.freeze({
   sins: "SinDefinition",
   kingdoms: "KingdomDefinition",
@@ -577,7 +584,12 @@ export const DATASET_COLLECTIONS = Object.freeze({
   quests: "QuestDefinition",
   endings: "EndingDefinition",
   recipes: "CraftingRecipeDefinition",
-  terrainTiles: "TerrainTileDefinition"
+  terrainTiles: "TerrainTileDefinition",
+  playerStates: "PlayerState",
+  worldStates: "WorldState",
+  npcStates: "NPCState",
+  companionStates: "CompanionState",
+  questStates: "QuestState"
 });
 
 export const REFERENCE_RULES = Object.freeze([
@@ -611,11 +623,31 @@ export const REFERENCE_RULES = Object.freeze([
   { entityType: "CompanionDefinition", path: "homeRegionId", collections: ["regions"] },
   { entityType: "CompanionDefinition", path: "homeSubAreaId", collections: ["subAreas"], nullable: true },
   { entityType: "CompanionDefinition", path: "recruitmentQuestId", collections: ["quests"] },
-  { entityType: "BossDefinition", path: "location.subAreaId", collections: ["subAreas"], nullable: true },
   { entityType: "QuestDefinition", path: "giverNpcId", collections: ["npcs"], nullable: true },
   { entityType: "QuestDefinition", path: "prerequisiteQuestIds[]", collections: ["quests"] },
   { entityType: "CraftingRecipeDefinition", path: "ingredients[].itemDefinitionId", collections: ["items"] },
-  { entityType: "CraftingRecipeDefinition", path: "outputs[].outputId", collections: ["items", "equipment", "weapons"] }
+  { entityType: "CraftingRecipeDefinition", path: "outputs[].outputId", collections: ["items", "equipment", "weapons"] },
+  { entityType: "PlayerState", path: "activeSinId", collections: ["sins"] },
+  { entityType: "PlayerState", path: "location.regionId", collections: ["regions"] },
+  { entityType: "PlayerState", path: "location.subAreaId", collections: ["subAreas"], nullable: true },
+  { entityType: "PlayerState", path: "inventory.itemStacks[].itemDefinitionId", collections: ["items"] },
+  { entityType: "PlayerState", path: "inventory.weaponInstances[].weaponDefinitionId", collections: ["weapons"] },
+  { entityType: "PlayerState", path: "inventory.equipmentInstances[].equipmentDefinitionId", collections: ["equipment"] },
+  { entityType: "NPCState", path: "npcId", collections: ["npcs"] },
+  { entityType: "CompanionState", path: "companionId", collections: ["companions"] },
+  { entityType: "QuestState", path: "questId", collections: ["quests"] },
+  { entityType: "WorldState", path: "regionProgress[].regionId", collections: ["regions"] },
+  { entityType: "WorldState", path: "regionProgress[].openedChestIds[]", collections: ["chests"] },
+  { entityType: "WorldState", path: "regionProgress[].defeatedBossIds[]", collections: ["bosses"] },
+  { entityType: "WorldState", path: "regionProgress[].activatedWaypointIds[]", collections: ["waypoints"] },
+  { entityType: "WorldState", path: "regionProgress[].visitedSubAreaIds[]", collections: ["subAreas"] },
+  { entityType: "WorldState", path: "terrainChanges[].subAreaId", collections: ["subAreas"], nullable: true },
+  { entityType: "WorldState", path: "terrainChanges[].tileDefinitionId", collections: ["terrainTiles"], nullable: true },
+  { entityType: "WorldState", path: "pendingGoldRecovery.regionId", collections: ["regions"] },
+  { entityType: "WorldState", path: "pendingGoldRecovery.subAreaId", collections: ["subAreas"], nullable: true },
+  { entityType: "WorldState", path: "deathCountByRegion[].regionId", collections: ["regions"] },
+  { entityType: "WorldState", path: "bossLearningAssists[].bossId", collections: ["bosses"] },
+  { entityType: "WorldState", path: "unlockedLoreItemIds[]", collections: ["items"] }
 ]);
 
 export const SIN_IDS = Object.freeze([
