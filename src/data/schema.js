@@ -358,7 +358,7 @@ export const ENTITY_SCHEMAS = Object.freeze({
     connections: array(connection),
     musicId: nullableString(),
     ambienceId: nullableString()
-  }, ["id", "name", "classification", "kingdomId", "recommendedLevelRange", "dangerRating"]),
+  }, ["id", "name", "classification", "kingdomId", "recommendedLevelRange"]),
 
   SubAreaDefinition: object({
     id: string({ minLength: 1 }),
