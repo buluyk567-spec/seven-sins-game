@@ -22,6 +22,9 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 - No item gameplay runtime, hunger timer, inventory logic, merchant, crafting, enchant, or drop-table runtime.
 - L-tier equipment enchantment remains excluded under the approved L-tier no-upgrade/no-enchant rule.
 
+### Verification
+- [x] GitHub Actions run #64 completed successfully after this documentation commit; the existing schema test job passed. [Run details](https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47279876404).
+
 ## [v0.003] — Weapon Catalog Batch — Verified — 2026-12-04
 
 ### Added

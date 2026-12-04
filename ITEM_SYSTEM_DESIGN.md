@@ -856,6 +856,8 @@ The following names and pools are transcribed from the source draft. They are no
 
 #### Forest of Whispers
 
+This is the source label for the opening/vertical-slice drop-pool grouping. In World Building, the canonical world-map region remains **Whispering Woods**; Forest of Whispers is not introduced as a separate region.
+
 | Chest | Source item pool |
 |---|---|
 | Common | Minor Healing Potion, Apple, Healing Herb, Oak Wood, Copper Ore, Farmer's Cloth |
