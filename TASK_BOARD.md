@@ -88,6 +88,6 @@
 - [x] Add a Node.js request runner using the documented REST API (quota check, one generation, polling, PNG download, metadata).
 - [x] Restrict the initial test to one 128×128 transparent sprite and one image credit.
 - [x] Confirm the repository PIXLER_API_KEY secret is visible to the workflow (masked in logs).
-- [ ] Confirm one sprite generation completes after the output-directory validation fix.
-- [ ] Review the generated protagonist test sprite before approving artwork.
+- [x] Confirm one 128×128 transparent protagonist concept sprite generated and committed successfully after the output-directory validation fix.
+- [ ] Review assets/characters/protagonist/tests/protagonist-style-a-test.png before approving artwork.
 - [ ] Do not automatically use generated artwork in runtime until the project owner approves it.

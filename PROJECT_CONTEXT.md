@@ -102,3 +102,13 @@ The user approved Style A — Classic as the direction for the main character: s
 - Completed output is stored under assets/characters/protagonist/tests/ with job and licensing metadata.
 - Generated output is marked pending user review and is not automatically wired into the playable game. Style A remains the approved direction; the generated test image itself is not approved artwork until reviewed.
 - Pixler API details: https://pixler.dev/api-docs. Terms: https://www.pixler.dev/terms.
+
+## Update — First Pixler generation successful (2026-12-05)
+
+- GitHub Actions now successfully reads the repository PIXLER_API_KEY secret (the value remains masked and is never stored in source).
+- Fixed a path-validation issue in the Pixler request runner.
+- Generated exactly one 128×128 transparent protagonist concept PNG with a 32-colour maximum. The generation job cost one image credit; no animation was requested.
+- Stored the PNG and its metadata under assets/characters/protagonist/tests/.
+- GitHub Actions Pixler Asset Test run #3 succeeded: https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47479105047
+- The generated image is pending user review and is not production-approved or connected to the runtime.
+- The first two Pixler workflow failures occurred before the generation API was called; they did not consume image credits.

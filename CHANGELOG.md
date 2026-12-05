@@ -140,3 +140,19 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 
 ### Verification
 - Earlier Pixler runs stopped before calling the generation API: first because the secret was unavailable to Actions, then because the output path validator rejected the configured directory. Neither failure submitted a generation job. A one-image retry is triggered with this fix.
+
+## [v0.003] — First Pixler Protagonist Sprite Generated — 2026-12-05
+
+### Added
+- Successfully generated one 128×128 transparent Style A protagonist concept through the Pixler REST API.
+- Committed assets/characters/protagonist/tests/protagonist-style-a-test.png and matching .meta.json metadata.
+- Recorded generator, job ID, prompt, requested/actual dimensions, transparency request, colour limit, timestamp, and license reference.
+
+### Preserved
+- Generated artwork remains pending user review and is not yet approved for production or wired into the playable game.
+- Exactly one image generation was submitted. No animation job was requested.
+- The earlier missing-secret and output-path validation attempts failed before submitting a generation job.
+
+### Verification
+- [x] Pixler Asset Test workflow succeeded: https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47479105047
+- [x] Schema validation workflow succeeded on the triggering commit: https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47479105053
