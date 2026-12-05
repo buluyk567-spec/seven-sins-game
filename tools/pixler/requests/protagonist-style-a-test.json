@@ -1,0 +1,11 @@
+{
+  "id": "protagonist-style-a-test",
+  "type": "Sprite",
+  "prompt": "Side-view human dark-fantasy RPG hero, facing right; silver hair, crimson eyes, fitted charcoal armor, silver trim, long flowing black cape with deep crimson lining and natural cloth folds; elegant athletic silhouette, crisp pixel art, transparent background, no text or weapon.",
+  "width": 128,
+  "height": 128,
+  "count": 1,
+  "maxColors": 32,
+  "outputDir": "assets/characters/protagonist/tests",
+  "outputFile": "assets/characters/protagonist/tests/protagonist-style-a-test.png"
+}
