@@ -7,5 +7,7 @@
   "count": 1,
   "maxColors": 32,
   "outputDir": "assets/characters/protagonist/tests",
-  "outputFile": "assets/characters/protagonist/tests/protagonist-style-a-test.png"
+  "outputFile": "assets/characters/protagonist/tests/protagonist-style-a-test.png",
+  "requestRevision": 2,
+  "note": "Retry after PIXLER_API_KEY secret was added; same single-image test and same one-credit cap."
 }
