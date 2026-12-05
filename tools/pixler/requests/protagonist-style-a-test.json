@@ -8,6 +8,6 @@
   "maxColors": 32,
   "outputDir": "assets/characters/protagonist/tests",
   "outputFile": "assets/characters/protagonist/tests/protagonist-style-a-test.png",
-  "requestRevision": 3,
-  "note": "Retry after repository Actions secret location was corrected; one image only, same one-credit cap."
+  "requestRevision": 4,
+  "note": "Retry after fixing the output-directory validation. One image only, same prompt and one-credit cap."
 }

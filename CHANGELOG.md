@@ -131,3 +131,12 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 - First request is capped at one transparent Sprite image (one image credit); no animation is generated.
 - Token stays in GitHub Actions secrets and is never written to the repository.
 - Generated artwork remains pending user approval and is not automatically integrated into gameplay.
+
+## [v0.003] — Pixler Integration Test Fix — 2026-12-05
+
+### Fixed
+- Correct the test output-directory validation to accept the configured `assets/characters/protagonist/tests` directory itself.
+- Confirm GitHub Actions now receives the PIXLER_API_KEY secret (masked in workflow logs).
+
+### Verification
+- Earlier Pixler runs stopped before calling the generation API: first because the secret was unavailable to Actions, then because the output path validator rejected the configured directory. Neither failure submitted a generation job. A one-image retry is triggered with this fix.

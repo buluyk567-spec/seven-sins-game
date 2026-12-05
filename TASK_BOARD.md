@@ -87,6 +87,7 @@
 - [x] Add a secret-based GitHub Actions workflow for Pixler.
 - [x] Add a Node.js request runner using the documented REST API (quota check, one generation, polling, PNG download, metadata).
 - [x] Restrict the initial test to one 128×128 transparent sprite and one image credit.
-- [ ] Confirm authentication using repository secret PIXLER_API_KEY.
+- [x] Confirm the repository PIXLER_API_KEY secret is visible to the workflow (masked in logs).
+- [ ] Confirm one sprite generation completes after the output-directory validation fix.
 - [ ] Review the generated protagonist test sprite before approving artwork.
 - [ ] Do not automatically use generated artwork in runtime until the project owner approves it.

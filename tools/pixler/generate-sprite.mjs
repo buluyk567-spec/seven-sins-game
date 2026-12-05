@@ -89,7 +89,7 @@ async function main() {
   }
 
   const outputDir = safeRelativePath(request.outputDir, "Output directory");
-  if (!outputDir.startsWith("assets/characters/protagonist/tests/")) {
+  if (outputDir !== "assets/characters/protagonist/tests" && !outputDir.startsWith("assets/characters/protagonist/tests/")) {
     throw new Error("Test output must stay under assets/characters/protagonist/tests/.");
   }
   const outputFile = safeRelativePath(request.outputFile, "Output file");
