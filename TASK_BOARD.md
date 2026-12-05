@@ -91,3 +91,12 @@
 - [x] Confirm one 128×128 transparent protagonist concept sprite generated and committed successfully after the output-directory validation fix.
 - [ ] Review assets/characters/protagonist/tests/protagonist-style-a-test.png before approving artwork.
 - [ ] Do not automatically use generated artwork in runtime until the project owner approves it.
+
+
+## Agent Skills Library — 2026-12-05
+
+- [x] Audit the user-provided 79-skill game-dev agent collection and its Apache-2.0 license/notice.
+- [x] Add the router and 18 relevant engine-neutral discipline, RPG/platformer, and workflow skills under `.agents/skills/`.
+- [x] Record upstream source snapshot and retain LICENSE/NOTICE.
+- [x] Keep engine-specific skill bundles out until D-006 is decided.
+- [ ] Consult the router and only the relevant skills on future game-development tasks; read deeper references on demand.

@@ -112,3 +112,12 @@ The user approved Style A — Classic as the direction for the main character: s
 - GitHub Actions Pixler Asset Test run #3 succeeded: https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47479105047
 - The generated image is pending user review and is not production-approved or connected to the runtime.
 - The first two Pixler workflow failures occurred before the generation API was called; they did not consume image credits.
+
+
+## Update — Curated Game Development Agent Skills (2026-12-05)
+
+- Added a project-local Agent Skills library under `.agents/skills/`: the master router plus 18 curated cross-engine discipline, RPG/platformer genre, and workflow skills.
+- The library includes an asset-production workflow with art-direction briefs, a provenance/asset-manifest template, and raster QA/contact-sheet scripts; the scripts have not been executed as part of import.
+- Engine-specific bundles remain excluded while D-006 (engine/framework selection) is pending.
+- The imported skills are technical guidance only. They do not add runtime dependencies, modify game canon, approve character/Sin designs, or replace project source-of-truth documents.
+- Read `.agents/skills/README.md` and `.agents/skills/SOURCE.md` before using the library. Preserve upstream Apache-2.0 LICENSE and NOTICE.

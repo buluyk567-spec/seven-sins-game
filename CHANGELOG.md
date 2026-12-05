@@ -156,3 +156,16 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 ### Verification
 - [x] Pixler Asset Test workflow succeeded: https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47479105047
 - [x] Schema validation workflow succeeded on the triggering commit: https://github.com/buluyk567-spec/seven-sins-game/actions/runs/47479105053
+
+
+## [v0.003] — Curated Game Development Agent Skills — 2026-12-05
+
+### Added
+- Project-local `.agents/skills/` library with the upstream game-development router and 18 selected cross-engine discipline, RPG/platformer genre, and workflow skills.
+- Asset-production guidance, art-direction brief, asset manifest template, provenance references, and raster QA/contact-sheet helper scripts.
+- Source record, original Apache-2.0 LICENSE, and NOTICE attribution.
+
+### Scope and guardrails
+- Engine-specific skill groups remain excluded while D-006 is unresolved.
+- Imported skills are reference guidance only and do not change game canon, runtime dependencies, renderer selection, or asset approval status.
+- Bundled helper scripts were inspected but not executed during import.
