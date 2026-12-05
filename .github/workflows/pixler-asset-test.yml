@@ -1,0 +1,87 @@
+name: Pixler Asset Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/pixler/requests/*.json"
+  workflow_dispatch:
+    inputs:
+      request_file:
+        description: "One JSON request under tools/pixler/requests/"
+        required: true
+        default: "tools/pixler/requests/protagonist-style-a-test.json"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pixler-asset-test-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  generate-sprite:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Resolve one asset request
+        id: request
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          MANUAL_REQUEST: ${{ inputs.request_file }}
+          COMMIT_SHA: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            request="$MANUAL_REQUEST"
+          else
+            mapfile -t requests < <(
+              git diff-tree --no-commit-id --name-only -r "$COMMIT_SHA" \
+                | grep -E '^tools/pixler/requests/[^/]+\.json$' || true
+            )
+            if [ "${#requests[@]}" -ne 1 ]; then
+              echo "Expected exactly one Pixler request JSON in this commit; found ${#requests[@]}."
+              exit 1
+            fi
+            request="${requests[0]}"
+          fi
+          case "$request" in
+            tools/pixler/requests/*.json) ;;
+            *) echo "Request must be inside tools/pixler/requests/."; exit 1 ;;
+          esac
+          if [ ! -f "$request" ]; then
+            echo "Request file not found: $request"
+            exit 1
+          fi
+          echo "path=$request" >> "$GITHUB_OUTPUT"
+          echo "Using request: $request"
+
+      - name: Generate and download one Pixler sprite
+        env:
+          PIXLER_API_KEY: ${{ secrets.PIXLER_API_KEY }}
+        run: node tools/pixler/generate-sprite.mjs "${{ steps.request.outputs.path }}"
+
+      - name: Commit generated test asset
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/characters/protagonist/tests/
+          if git diff --cached --quiet; then
+            echo "No new generated files to commit."
+            exit 0
+          fi
+          git commit -m "assets: add Pixler protagonist sprite test"
+          git push origin HEAD:main

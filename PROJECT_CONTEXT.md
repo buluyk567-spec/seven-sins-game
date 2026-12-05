@@ -94,3 +94,11 @@ Keep unresolved decisions open: renderer/framework, final character art, dash, p
 ## Update — Classic protagonist sprite experiment (2026-12-04)
 
 The user approved Style A — Classic as the direction for the main character: silver hair, dark armor, and a long black/crimson cape. The current M1 Canvas 2D placeholder has been replaced with a provisional sprite drawn directly from pixel-sized rectangles in JavaScript. It includes subtle idle/cape movement, walking leg variation, an airborne pose variation, and horizontal facing mirroring. No generated image or external sprite asset is used. This is a gameplay-scale experiment, not final production art or a finished spritesheet. Browser visual review and tuning remain required before acceptance.
+
+## Update — Pixler API test pipeline (2026-12-05)
+- A controlled GitHub Actions workflow is being added to test one original protagonist sprite through the official Pixler REST API.
+- The workflow expects the repository Actions secret PIXLER_API_KEY with Pixler Generate and Read permissions.
+- The first test request is one 128×128 transparent PNG, capped at one image credit. It does not request animation.
+- Completed output is stored under assets/characters/protagonist/tests/ with job and licensing metadata.
+- Generated output is marked pending user review and is not automatically wired into the playable game. Style A remains the approved direction; the generated test image itself is not approved artwork until reviewed.
+- Pixler API details: https://pixler.dev/api-docs. Terms: https://www.pixler.dev/terms.

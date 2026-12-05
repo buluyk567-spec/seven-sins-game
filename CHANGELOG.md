@@ -119,3 +119,15 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 ### Not implemented
 - No final frame-based spritesheet, combat animations, weapon visuals, character customization, or equipment layering runtime.
 - Browser visual review is still required.
+
+## [v0.003] — Pixler REST API Asset Test Pipeline — 2026-12-05
+
+### Added
+- A controlled GitHub Actions workflow that accepts one Pixler JSON request, checks quota, generates one sprite, polls the job, downloads the PNG, and commits the test output.
+- A Node.js runner using the documented Pixler REST API and the repository secret PIXLER_API_KEY.
+- A test-only request and output convention with JSON metadata recording prompt, dimensions, job id, and license reference.
+
+### Guardrails
+- First request is capped at one transparent Sprite image (one image credit); no animation is generated.
+- Token stays in GitHub Actions secrets and is never written to the repository.
+- Generated artwork remains pending user approval and is not automatically integrated into gameplay.

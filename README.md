@@ -96,3 +96,7 @@ Run `npm test` from the repository root using Node.js 22 or a compatible version
 ## Classic protagonist sprite experiment
 
 The M1 player placeholder has been replaced by a provisional code-drawn Style A sprite: silver hair, dark armor, and a long black/crimson cape. It uses Canvas 2D pixel blocks and simple procedural pose variation, with no generated image or external sprite file. This is not yet a production spritesheet; browser review and further art tuning remain.
+
+## Pixler sprite generation test
+
+A controlled workflow is available under **Actions → Pixler Asset Test**. Add the PIXLER_API_KEY repository Actions secret with **Generate** and **Read** permissions. A single JSON request under tools/pixler/requests/ can trigger one sprite generation; generated PNGs and metadata are placed under assets/characters/protagonist/tests/. The initial test is limited to one image credit and does not request animation. Generated artwork remains pending approval. See tools/pixler/README.md.
