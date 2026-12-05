@@ -169,3 +169,21 @@ Meaningful project milestones are listed here. Git commits record file-level cha
 - Engine-specific skill groups remain excluded while D-006 is unresolved.
 - Imported skills are reference guidance only and do not change game canon, runtime dependencies, renderer selection, or asset approval status.
 - Bundled helper scripts were inspected but not executed during import.
+
+
+## [v0.003] — Free Animated Hero Placeholder — 2026-12-05
+
+### Added
+- Vendored the CC0 1.0 `Hero Swordsman by tbbk` side-view sprite sheets.
+- Added source/license/metadata records and an asset-manifest entry.
+- Added Canvas sprite-sheet loading and frame rendering for idle, run, jump/fall, and attack.
+- Added temporary J-key attack animation input for prototype evaluation.
+
+### Preserved
+- The swordsman is a temporary gameplay placeholder, not the final protagonist or a change to approved Style A visual direction.
+- Existing movement physics, world scene, Sin canon, and renderer decision D-006 remain unchanged.
+- Additional slide, jump-attack, and hurt/death sheets are vendored but not yet wired to gameplay states.
+
+### Verification
+- Automated tests cover sprite state selection, 64×64 frame coordinates, attack frame progression, mirroring, and one-shot input.
+- Browser visual acceptance remains pending.

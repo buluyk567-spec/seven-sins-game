@@ -1,0 +1,52 @@
+{
+  "manifestVersion": 1,
+  "updatedAt": "2026-12-05",
+  "assets": [
+    {
+      "id": "tbbk-hero-swordsman",
+      "category": "player-character",
+      "role": "temporary playable prototype placeholder",
+      "status": "integrated-prototype",
+      "canonicalCharacter": false,
+      "source": {
+        "author": "tbbk",
+        "title": "Hero Swordsman",
+        "url": "https://opengameart.org/content/hero-swordsman",
+        "mirror": "https://github.com/Loggableim/Craftera",
+        "mirrorCommit": "79c1af697a9b391ed82f67ce6ee24bf46dcea665"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false,
+        "commercialUse": true,
+        "modificationAllowed": true
+      },
+      "files": [
+        "sprites/player/placeholder-tbbk/hero_swordsman_idle.png",
+        "sprites/player/placeholder-tbbk/hero_swordsman_run.png",
+        "sprites/player/placeholder-tbbk/hero_swordsman_attack.png",
+        "sprites/player/placeholder-tbbk/hero_swordsman_jump_and_fall.png",
+        "sprites/player/placeholder-tbbk/hero_swordsman_jump_attack.png",
+        "sprites/player/placeholder-tbbk/hero_swordsman_hurt_and_die.png",
+        "sprites/player/placeholder-tbbk/hero_swordsman_slide.png"
+      ],
+      "activeRuntimeAnimations": [
+        "idle",
+        "run",
+        "attack",
+        "jump"
+      ],
+      "includedForFuture": [
+        "jump-attack",
+        "hurt-death",
+        "slide"
+      ],
+      "frameSize": {
+        "width": 64,
+        "height": 64
+      },
+      "notes": "Temporary placeholder only. Do not use this appearance as final protagonist canon."
+    }
+  ]
+}

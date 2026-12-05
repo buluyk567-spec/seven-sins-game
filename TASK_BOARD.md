@@ -100,3 +100,17 @@
 - [x] Record upstream source snapshot and retain LICENSE/NOTICE.
 - [x] Keep engine-specific skill bundles out until D-006 is decided.
 - [ ] Consult the router and only the relevant skills on future game-development tasks; read deeper references on demand.
+
+
+## M1 — Free animated hero placeholder — 2026-12-05
+
+### Implemented
+- [x] Vendor tbbk Hero Swordsman 64×64 sprite sheets under `assets/sprites/player/placeholder-tbbk/`.
+- [x] Retain CC0 license, source URL, creator credit, pinned source mirror commit, and animation metadata.
+- [x] Render idle, run, jump/fall, and attack frames in the existing Canvas 2D prototype.
+- [x] Add temporary J-key attack animation test; keep the existing A/D, arrows, Space, Shift, and F3 controls.
+- [x] Keep the imported swordsman explicitly marked as a temporary placeholder, not canonical protagonist art.
+- [x] Add animation-frame and source-rectangle tests.
+- [ ] Browser-test sprite scale, foot anchoring, facing, and animation timing in the actual running prototype.
+- [ ] Source a visually coherent forest/tileset pack and replace the procedural environment after asset compatibility review.
+- [ ] Add enemy animation sheets from a compatible free pack before implementing combat hitboxes.

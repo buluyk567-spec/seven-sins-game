@@ -121,3 +121,14 @@ The user approved Style A — Classic as the direction for the main character: s
 - Engine-specific bundles remain excluded while D-006 (engine/framework selection) is pending.
 - The imported skills are technical guidance only. They do not add runtime dependencies, modify game canon, approve character/Sin designs, or replace project source-of-truth documents.
 - Read `.agents/skills/README.md` and `.agents/skills/SOURCE.md` before using the library. Preserve upstream Apache-2.0 LICENSE and NOTICE.
+
+
+## Update — Free animated hero placeholder integrated (2026-12-05)
+
+- Vendored the side-view `Hero Swordsman by tbbk` sprite family from OpenGameArt. The pack is CC0 1.0; original source and license are retained beside the PNG sheets.
+- The prototype now loads actual 64×64 sprite-sheet frames for idle, run, attack, and jump/fall. Shift dash uses the existing movement test; J triggers a temporary attack animation test.
+- Additional source sheets (jump attack, hurt/death, slide) are included for later combat/animation work.
+- This character is explicitly a temporary gameplay placeholder, not the approved/canonical Seven Sins protagonist.
+- The former code-drawn Style A sprite remains available as a loading/fallback renderer only.
+- No gameplay canon, Sin design, final character art, engine decision D-006, or save schema was changed.
+- Browser visual inspection is still required; automated tests only verify frame selection, source rectangles, input, and module integration.

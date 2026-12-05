@@ -22,12 +22,13 @@ function createFakeEventTarget() {
 }
 
 test("M1 browser modules can be imported as native ES modules", async () => {
-  const [game, scene, overlay, world, playerSprite] = await Promise.all([
+  const [game, scene, overlay, world, playerSprite, spriteAnimations] = await Promise.all([
     import("../src/core/game.js"),
     import("../src/render/prototype/opening-scene.js"),
     import("../src/ui/prototype-overlay.js"),
     import("../src/render/prototype/draw-world.js"),
-    import("../src/render/prototype/draw-player.js")
+    import("../src/render/prototype/draw-player.js"),
+    import("../src/render/prototype/draw-player-sprite.js")
   ]);
 
   assert.equal(typeof game.createGameShell, "function");
@@ -35,6 +36,7 @@ test("M1 browser modules can be imported as native ES modules", async () => {
   assert.equal(typeof overlay.createPrototypeOverlay, "function");
   assert.equal(typeof world.drawWorld, "function");
   assert.equal(typeof playerSprite.drawPlayerClassic, "function");
+  assert.equal(typeof spriteAnimations.drawPlayerSprite, "function");
 });
 
 test("keyboard input maps movement and consumes one-shot actions", () => {
@@ -44,12 +46,14 @@ test("keyboard input maps movement and consumes one-shot actions", () => {
   target.dispatch("keydown", { code: "KeyD" });
   target.dispatch("keydown", { code: "Space" });
   target.dispatch("keydown", { code: "ShiftLeft" });
+  target.dispatch("keydown", { code: "KeyJ" });
 
   assert.deepEqual(input.read(), {
     left: false,
     right: true,
     jumpPressed: true,
-    dashPressed: true
+    dashPressed: true,
+    attackPressed: true
   });
 
   input.consumePressed();
@@ -57,7 +61,8 @@ test("keyboard input maps movement and consumes one-shot actions", () => {
     left: false,
     right: true,
     jumpPressed: false,
-    dashPressed: false
+    dashPressed: false,
+    attackPressed: false
   });
 
   target.dispatch("blur");

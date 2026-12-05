@@ -17,7 +17,7 @@ export function createPrototypeOverlay(stage) {
     makeElement("p", "hud-subtitle", "MIRROR LAKE · WHISPERING WOODS")
   );
 
-  const topRight = makeElement("div", "hud-build", "M1 · SPRITE TEST A");
+  const topRight = makeElement("div", "hud-build", "M1 · ASSET ANIMATION TEST");
   const bottom = makeElement("section", "hud-controls");
   bottom.setAttribute("aria-label", "Prototype controls");
 
@@ -26,6 +26,7 @@ export function createPrototypeOverlay(stage) {
     ["← / →", "MOVE"],
     ["SPACE", "JUMP"],
     ["SHIFT", "DASH TEST"],
+    ["J", "ATTACK TEST"],
     ["F3", "DEBUG"]
   ];
 
@@ -40,7 +41,7 @@ export function createPrototypeOverlay(stage) {
   const characterNote = makeElement(
     "p",
     "hud-character-note",
-    "MAIN CHARACTER · CLASSIC SPRITE EXPERIMENT"
+    "TEMPORARY HERO · TBBK / CC0 · NOT FINAL PROTAGONIST ART"
   );
   const debug = makeElement("div", "hud-debug");
   debug.hidden = true;

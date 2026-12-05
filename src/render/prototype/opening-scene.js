@@ -2,7 +2,7 @@ import { createGameLoop } from "../../core/game-loop.js";
 import { createInputManager } from "../../core/input.js";
 import { createPlayerState, updatePlayer, PLAYER_MOTION } from "../../systems/prototype/player-movement.js";
 import { getCameraX } from "./camera.js";
-import { drawPlayerClassic } from "./draw-player.js";
+import { drawPlayerSprite, createPlayerSpriteAssets } from "./draw-player-sprite.js";
 import { drawWorld, GROUND_Y, VIEW_HEIGHT, VIEW_WIDTH, WORLD_WIDTH } from "./draw-world.js";
 
 export function createOpeningScene(canvas, debugElement) {
@@ -17,6 +17,9 @@ export function createOpeningScene(canvas, debugElement) {
 
   const input = createInputManager(window);
   const player = createPlayerState({ x: 72, groundY: GROUND_Y });
+  const spriteAssets = createPlayerSpriteAssets();
+  let attackTimer = 0;
+  const attackDuration = 0.5;
   let cameraX = 0;
   let fps = 0;
   let lastDebugUpdate = 0;
@@ -24,10 +27,17 @@ export function createOpeningScene(canvas, debugElement) {
 
   const loop = createGameLoop({
     update(deltaSeconds) {
-      updatePlayer(player, input.read(), deltaSeconds, {
+      const controls = input.read();
+      updatePlayer(player, controls, deltaSeconds, {
         groundY: GROUND_Y,
         worldMaxX: WORLD_WIDTH
       });
+
+      if (controls.attackPressed) {
+        attackTimer = attackDuration;
+      } else {
+        attackTimer = Math.max(0, attackTimer - deltaSeconds);
+      }
     },
     afterStep() {
       input.consumePressed();
@@ -47,7 +57,10 @@ export function createOpeningScene(canvas, debugElement) {
       }
 
       drawWorld(context, cameraX, now);
-      drawPlayerClassic(context, player, cameraX, now);
+      drawPlayerSprite(context, player, cameraX, now, spriteAssets, {
+        attackTimer,
+        attackElapsedMs: Math.max(0, (attackDuration - attackTimer) * 1000)
+      });
 
       if (debugElement && now - lastDebugUpdate > 100) {
         debugElement.textContent =

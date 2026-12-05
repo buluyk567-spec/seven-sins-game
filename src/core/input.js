@@ -31,7 +31,8 @@ export function createInputManager(target = window) {
         left: held.has("ArrowLeft") || held.has("KeyA"),
         right: held.has("ArrowRight") || held.has("KeyD"),
         jumpPressed: pressed.has("Space") || pressed.has("ArrowUp") || pressed.has("KeyW"),
-        dashPressed: pressed.has("ShiftLeft") || pressed.has("ShiftRight")
+        dashPressed: pressed.has("ShiftLeft") || pressed.has("ShiftRight"),
+        attackPressed: pressed.has("KeyJ")
       };
     },
     consumePressed() {

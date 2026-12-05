@@ -1,0 +1,28 @@
+{
+  "id": "tbbk-hero-swordsman",
+  "status": "temporary-gameplay-placeholder",
+  "canonicalCharacter": false,
+  "author": "tbbk",
+  "license": "CC0-1.0",
+  "sourceUrl": "https://opengameart.org/content/hero-swordsman",
+  "sourceMirror": "https://github.com/Loggableim/Craftera",
+  "sourceCommit": "79c1af697a9b391ed82f67ce6ee24bf46dcea665",
+  "view": "side",
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "animations": {
+    "idle": {"sheet":"hero_swordsman_idle.png","frames":2,"columns":1,"rows":2,"fps":6,"loop":true},
+    "run": {"sheet":"hero_swordsman_run.png","frames":9,"columns":3,"rows":3,"fps":12,"loop":true},
+    "walk": {"sheet":"hero_swordsman_run.png","frames":9,"columns":3,"rows":3,"fps":10,"loop":true},
+    "attack": {"sheet":"hero_swordsman_attack.png","frames":6,"columns":6,"rows":1,"fps":12,"loop":false},
+    "jump": {"sheet":"hero_swordsman_jump_and_fall.png","frames":4,"columns":2,"rows":2,"fps":10,"loop":false},
+    "hurt-death": {"sheet":"hero_swordsman_hurt_and_die.png","frames":12,"columns":3,"rows":4,"fps":10,"loop":false},
+    "jump-attack": {"sheet":"hero_swordsman_jump_attack.png","frames":4,"columns":4,"rows":1,"fps":12,"loop":false},
+    "slide": {"sheet":"hero_swordsman_slide.png","frames":3,"columns":1,"rows":3,"fps":10,"loop":false}
+  },
+  "notes": [
+    "Imported as a temporary playable hero while final protagonist art is unavailable.",
+    "Do not treat the swordsman's appearance as approved Seven Sins protagonist canon.",
+    "The source pack provides a compact side-view animation set. Animation layout metadata was transcribed from its source catalogue and inspected PNG sheets."
+  ]
+}
