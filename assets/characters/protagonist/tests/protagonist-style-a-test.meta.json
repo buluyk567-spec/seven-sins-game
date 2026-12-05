@@ -1,0 +1,27 @@
+{
+  "assetId": "protagonist-style-a-test",
+  "reviewStatus": "pending-user-review",
+  "productionApproved": false,
+  "generator": "Pixler REST API",
+  "apiJobId": "gen_36273a03-d9f6-4372-b8ad-5d2b55b07e5d",
+  "sourceRequest": "tools/pixler/requests/protagonist-style-a-test.json",
+  "prompt": "Side-view human dark-fantasy RPG hero, facing right; silver hair, crimson eyes, fitted charcoal armor, silver trim, long flowing black cape with deep crimson lining and natural cloth folds; elegant athletic silhouette, crisp pixel art, transparent background, no text or weapon.",
+  "requestedSize": {
+    "width": 128,
+    "height": 128
+  },
+  "actualSize": {
+    "width": 128,
+    "height": 128
+  },
+  "transparentBackgroundRequested": true,
+  "maxColors": 32,
+  "createdAt": "2026-12-05T04:31:32.669946Z",
+  "completedAt": "2026-12-05T04:32:05.188188Z",
+  "license": {
+    "summary": "Pixler Terms state users own generated images and may use them commercially without attribution.",
+    "termsUrl": "https://www.pixler.dev/terms",
+    "checkedAt": "2026-12-05T04:32:06.172Z"
+  },
+  "note": "Technical test asset only. Do not treat as approved protagonist artwork until reviewed by the project owner."
+}
