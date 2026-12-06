@@ -238,7 +238,7 @@ Nama tempat/objek persis untuk Seven Keys dan lokasi mikro halaman Diary belum d
 6. Active companion party slots.
 7. Pemilik wilayah Forest of Whispers/Whispering Woods.
 8. Jumlah dan bobot quest/encounter Act 1 serta ukuran area produksi.
-9. Rekomendasi: hapus Moral Compass dan gunakan Honor untuk tindakan moral, sementara Sin Alignment tetap terpisah.
+9. Moral Compass telah digantikan oleh Honor 0–100 sebagai tracker tindakan moral dan penentu ending; schema/validator perlu diselaraskan. Konfirmasi Honor 41–60 sebagai pengganti syarat lama Moral Compass ±10 untuk reward Warden.
 
 ### Opsi asal-usul MC untuk dipilih pemain
 
