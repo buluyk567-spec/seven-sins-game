@@ -24,7 +24,7 @@ Aethermoor adalah dunia fantasi yang mengalami kerusakan akibat **The Great Frac
 ### Akses dunia vs progres cerita
 - Semua region, kingdom, dungeon, landmark, dan lokasi boss dapat ditemukan sejak awal; recommended level bukan syarat masuk.
 - Story flags mengubah dialog, event, kondisi lingkungan, hubungan, dan ending availability, bukan membuka peta.
-- Syarat quest/reward boleh ada, tetapi tidak boleh menjadi gerbang geografis untuk jalur utama.
+- Syarat quest/reward tetap terpisah dari akses region. Ruang boss tertentu boleh memiliki gerbang lokal berupa penjaga dan kunci fisik; gerbang ini tidak menutup region atau jalur utama.
 - Game harus menerima sequence break tanpa soft-lock.
 
 ---
@@ -214,7 +214,7 @@ Pemain dapat mengunjungi keenam kerajaan, menantang boss, menemukan companion, m
 
 ## 9. Boss Encounter Tiers
 
-Semua boss dapat ditemukan dan ditantang sejak awal jika pemain mampu mencapai lokasinya. Recommended level memberi konteks risiko, bukan syarat masuk arena.
+Semua region dapat dijelajahi sejak awal. Boss dengan ruang tersembunyi baru ditemukan setelah pemain mengalahkan penjaga lokal yang memegang kunci ruang tersebut. Ini adalah gerbang encounter lokal, bukan level/act gate atau gerbang region; setelah kunci didapat, boss dapat ditantang tanpa urutan cerita wajib.
 
 | Tier | Jenis | Contoh | Reward/konsekuensi umum |
 |---|---|---|---|
@@ -225,7 +225,7 @@ Semua boss dapat ditemukan dan ditantang sejak awal jika pemain mampu mencapai l
 
 Boss tidak otomatis ditampilkan di minimap; pemain menemukan petunjuk melalui eksplorasi. NPC dapat memberi hint. Pertemuan pertama memicu intro. Kekalahan mengembalikan pemain ke waypoint dan boss dapat dicoba kembali. Kemenangan memberikan reward dan memperbarui progression.
 
-**Pemisahan akses dan reward:** lokasi/arena boss tidak dikunci oleh urutan Act. Persyaratan counter weapon, quest, atau kondisi khusus pada Weapon & Loot Design mengatur reward dan tantangan khusus, bukan akses geografis. Penanganan reward ketika boss dikalahkan sebelum syaratnya terpenuhi masih perlu diuji.
+**Pemisahan akses dan reward:** region terbuka sejak awal; ruang boss dapat memiliki guardian/key gate lokal. Persyaratan counter weapon atau kondisi khusus mengatur reward/varian tantangan dan tidak mengunci region. Jika boss dikalahkan sebelum syarat reward lengkap, reward tidak boleh hilang permanen; mekanisme klaim ulang/rematch masih perlu ditetapkan.
 
 ---
 
@@ -344,3 +344,10 @@ Pemain yang menjelajah sebelum menerima quest tetap dapat menemukan petunjuk yan
 9. Konten baru harus mengikuti nama dan geografi kanonis dalam dokumen ini.
 
 **Dokumen ini menjadi sumber utama world map, region access, danger zones, death/waypoint rules, story triggers, dan world NPC placement untuk Seven Sins: The Fractured Soul.**
+
+
+## Update kanonis — 2026-12-06
+
+Honor 0–100 menentukan Bad (0–40), Neutral (41–60), atau Good (61–100) Ending. Ending tidak mensyaratkan companion. Lihat GDD.md dan DESIGN_REVIEW.md. Pemain memperoleh Honor dari aksi dan hasil misi; bobot spesifik ditentukan saat konten Act 1 dirancang.
+
+Model akses boss: guardian lokal menjaga ruang encounter dan membawa kunci/akses token. Pemain boleh menemukan serta mengalahkan guardian kapan saja setelah menjelajahi rutenya. Tidak ada level/act gate. Untuk setiap boss yang sebelumnya memiliki konflik akses/reward, tetapkan guardian dan kunci spesifik. Penjaga Ambang Eden adalah nama kerja untuk penjaga ruang Warden of Eden; nama serta identitas final menunggu pengembangan cerita.
