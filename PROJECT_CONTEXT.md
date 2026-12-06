@@ -132,3 +132,15 @@ The user approved Style A — Classic as the direction for the main character: s
 - The former code-drawn Style A sprite remains available as a loading/fallback renderer only.
 - No gameplay canon, Sin design, final character art, engine decision D-006, or save schema was changed.
 - Browser visual inspection is still required; automated tests only verify frame selection, source rectangles, input, and module integration.
+
+
+## Player direction update — 2026-12-06
+
+- Honor 0–100 menggantikan Moral Compass sebagai penentu ending: 0–40 Bad, 41–60 Neutral, 61–100 Good. Tidak ada syarat companion untuk ending.
+- Ending berfokus pada keadaan dunia: The Consumed World, The Scarred World, dan The Healed World. Istilah “tujuh penjaga baru” dihapus.
+- Ruang boss tersembunyi ditemukan setelah mengalahkan guardian lokal dan mengambil key; region tetap terbuka.
+- Seven Keys, Song of the Seven, dan Diary of the First Fracture memiliki fungsi berbeda, dirinci di DESIGN_REVIEW.md/ITEM_SYSTEM_DESIGN.md.
+- The Devourer adalah satu karakter dengan encounter awal di Nosferatum dan rematch di The Scar; Event Horizon (SS) mendahului The Paradox (L).
+- Target build pertama dipersempit ke Act 1 playable. Roadmap A0–A8 menjadi urutan kerja.
+- Asal-usul MC belum dipilih; DESIGN_REVIEW.md memuat tiga opsi dan merekomendasikan A (fragmen lintas dunia).
+- Schema/validator masih memuat Moral Compass lama; selaraskan setelah narrative lock, sebelum implementasi ending.
