@@ -119,11 +119,12 @@ Prompt awal meminta minimum 30 dialog node, 15 choice, dan 6 combat encounter un
 
 ---
 
-### C-11 — First L weapon dan urutan THE FIVE (diselesaikan melalui P1–P2)
+### C-11 — First L weapon dan urutan THE FIVE (jalur reward diselesaikan; akses diperbarui 2026-12-06)
 
 - Warden of Eden adalah first-L exception.
-- Akses Warden mempertahankan prasyarat sumber Eden's End: Draven no-hit, Honor 41–60, companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan all Elf treasure.
-- Warden memberikan Eden's End secara guaranteed.
+- Ruang Warden ditemukan setelah guardian lokal dikalahkan dan kunci diperoleh. Tidak ada level/Act gate.
+- Reward Eden's End tetap guaranteed setelah syarat reward terpenuhi: Draven no-hit, Honor 41–60, companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan all Elf treasure.
+- Jika boss dikalahkan sebelum syarat reward lengkap, reward tidak boleh hilang permanen; klaim/rematch masih harus dirancang.
 - Setelah Eden's End didapat, pemain dapat menghadapi Titan, Unmoved, dan Nameless dengan counter weapon masing-masing.
 - The Devourer menjadi gate terakhir The Paradox setelah pemain memiliki empat L weapon lainnya.
 
