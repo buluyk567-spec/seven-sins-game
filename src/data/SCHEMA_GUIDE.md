@@ -119,3 +119,8 @@ Contracts were derived from:
 - `DESIGN_REVIEW.md` v0.4
 
 When a field or behavior is not supported by these sources, it remains optional, generic, or explicitly unresolved rather than being guessed.
+
+
+## 7. Pending Honor schema alignment — 2026-12-06
+
+Arahan desain mengganti Moral Compass sebagai penentu ending dengan Honor integer 0–100. Schema dan validator saat ini masih memakai field Moral Compass; belum diubah. Setelah narrative lock dan sebelum ending runtime dibuat, perbarui PlayerState, EndingDefinition requirements, validator, tests, save migration/versioning, dan referensi konten. Sin Alignment tetap tracker per-Sin yang berbeda. Jumlah companion tidak boleh menjadi syarat ending.
