@@ -192,7 +192,7 @@ Pekerjaan:
 - Skill interface dan cooldown.
 - Implementasi penuh satu skill representative.
 - Sin alignment tracker.
-- Moral Compass tracker terpisah.
+- Honor tracker 0–100 untuk ending; Sin Alignment tetap terpisah.
 - Event hooks untuk pilihan dan combat.
 
 Acceptance criteria:
@@ -200,7 +200,7 @@ Acceptance criteria:
 - UI selalu menampilkan sin yang aktif.
 - Setiap sin memiliki data dan slot skill, walaupun sebagian skill masih placeholder.
 - Satu skill sin dapat digunakan, memberi efek, dan memiliki feedback visual.
-- Sin Alignment dan Moral Compass tidak tercampur dalam satu nilai.
+- Honor dan Sin Alignment tidak tercampur dalam satu nilai.
 - Penambahan sin baru tidak mengharuskan perubahan besar pada seluruh combat system.
 
 **Output:** kerangka Seven Sins yang dapat diperluas.
@@ -247,11 +247,11 @@ Acceptance criteria:
 Pekerjaan:
 - Dialogue node dan choice data model.
 - Conditional choices berdasarkan sin, item, quest, dan relationship.
-- Moral Compass dan Sin Dominance rules.
+- Honor scoring rules dan Sin Dominance rules; nilai quest ditentukan saat konten dibuat.
 - NPC disposition.
 - Quest state machine.
 - Journal.
-- Companion recruitment (maksimal tiga).
+- Recruitment hingga keenam companion; active party slot masih belum diputuskan.
 - Companion combat contribution.
 - Personal quest dan loyalty/betrayal flags.
 
