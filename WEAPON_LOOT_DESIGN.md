@@ -191,7 +191,7 @@ DISTRIBUSI RANK (updated):
    DMG: 88 | Arrow creates mini black hole (pull enemies)
    Active: Singularity — massive pull + 200 AoE (60s CD)
    Unique: Arrow can't be blocked or reflected
-   Source: The Devourer (optional boss, Void dimension)
+   Source: The Devourer (first encounter, Nosferatum Underworld; one character with a later rematch in The Scar)
 
 6. JUDGEMENT DAY (Cannon)
    DMG: 95 | Massive AoE, 1 shot per 8s
@@ -244,7 +244,7 @@ L ≠ auto-god-mode.
    Active: Godslayer — one-shot non-boss / 1000 dmg boss (60s CD)
    Transform: Godslayer Mode — atk spd x3 (30s, once per run)
    CURSE: HP max -20%, companions can't heal you
-   Unlock path: Defeat Draven without being hit + Honor 41–60 (neutral band) + required companion survival condition + "Song of the Seven" 7/7 + "Troll Riddle Key" + all Elf treasure.
+   Room access: Defeat the local Eden Threshold Guardian and take its key. Reward eligibility: Defeat Draven without being hit + Honor 41–60 + required companion survival condition + "Song of the Seven" 7/7 + "Troll Riddle Key" + all Elf treasure. These conditions do not hide the Warden's room.
    First-L reward: Defeat THE WARDEN OF EDEN; reward guaranteed.
 
 ─── BLUNT (1) ───
