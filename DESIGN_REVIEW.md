@@ -34,7 +34,7 @@ Instruksi lama yang meminta semua kode berada dalam satu file HTML dianggap suda
 | P4 | Loot dipisah menjadi source selection, weapon-rank pool, dan signature/guaranteed reward. Tabel chest meng-override fallback umum. Sisa 0,5% pada fallback E–S berarti tidak ada weapon drop. Chest rarity lama digunakan untuk loot non-weapon/bonus, bukan roll rank kedua. |
 | P5 | Efek ekstrem tetap kuat tetapi tidak boleh merusak boss phase, quest, reward ownership, protected terrain, atau world progression. Instant kill berlaku pada non-boss; time rewind hanya combat state; skill lock bersifat sementara. |
 | W-01 | Semua 20 region dan enam kerajaan dapat dijelajahi sejak awal; urutan kunjungan kingdom fleksibel. Recommended level bukan required level. |
-| W-02 | Story triggers mengubah keadaan cerita/dunia, bukan membuka akses geografis. Semua boss/landmark dapat ditemukan dan dicoba sejak awal; sequence breaking diterima. |
+| W-02 | Story triggers mengubah keadaan cerita/dunia, bukan membuka akses region. Ruang boss tersembunyi dapat ditemukan setelah guardian lokal dikalahkan dan key diperoleh; sequence breaking diterima. |
 | W-03 | Whispering Glade adalah spawn di Mirror Lake, dalam Whispering Woods. Forest of Whispers menjadi istilah payung opening/vertical slice. |
 | W-04 | Semua enam companion dapat direkrut dalam satu playthrough; True Ending membutuhkan minimal tiga companion. Active party slots masih belum ditentukan. |
 
@@ -59,19 +59,13 @@ Whispering Glade berada di tepi Mirror Lake dalam region Whispering Woods. Fores
 
 ## D. Konflik dan aturan yang perlu diselaraskan
 
-### C-01 — Prioritas tiga ending
-- Good: Moral Compass ≥ +60, minimal dua companion Loyal, dan memilih Restore the Fracture.
-- Evil: Moral Compass ≤ -60 **atau** Pride/Wrath dominan **atau** bersekutu dengan Draven.
-- True: Moral Compass -20 sampai +20, tujuh sin seimbang, memilih Seal the Fracture, minimal satu companion, dan Item of Balance.
+### C-01 — Ending berdasarkan Honor (diselesaikan 2026-12-06)
+Honor 0–100 menentukan ending akhir: 0–40 Bad, 41–60 Neutral, 61–100 Good. Tidak ada prasyarat jumlah companion, Sin Dominance, Moral Compass, atau Item of Balance untuk memilih kelas ending. Nilai tiap aksi/misi dan skor awal ditentukan saat konten dibuat.
 
-**Masalah:** kondisi Evil yang menggunakan OR dapat bertabrakan dengan Good atau True. Contoh: pemain memenuhi syarat Good tetapi Pride tetap menjadi sin dominan.
 
-**Perlu keputusan:** tentukan prioritas ending atau aturan eksklusif agar satu playthrough hanya memenuhi satu ending final.
+### C-02 — “Tujuh penjaga baru” (diselesaikan 2026-12-06)
+Istilah “tujuh penjaga baru” serta gelar MC sebagai penjaga dihapus. Ending menggambarkan kondisi Aethermoor dan komunitasnya. Jumlah companion tidak menentukan ending.
 
-### C-02 — Tujuh penjaga baru vs roster enam companion
-World Building v1.0 memperbarui aturan recruitment: seluruh enam companion dapat direkrut dalam satu playthrough dan True Ending membutuhkan minimal tiga. Batas maksimal tiga companion yang direkrut telah dihapus; active party slots masih belum diputuskan.
-
-True Ending masih menyebut "tujuh penjaga baru". Interpretasi yang mungkin adalah MC ditambah enam companion, tetapi makna ini belum dikunci sebagai canon dan tetap perlu keputusan pemain.
 
 ### C-03 — Batas dan koleksi senjata rank SS (diselesaikan)
 
@@ -86,15 +80,13 @@ Seluruh enam companion kini dapat direkrut dalam satu playthrough, tetapi upgrad
 
 **Masih perlu keputusan:** apakah syarat ini memerlukan Grimbor berada di active party, cukup direkrut, atau hanya harus menyelesaikan personal quest First Anvil? Active party slots belum ditetapkan.
 
-### C-05 — Seven Keys dan enam kerajaan
-Seven Keys disebut satu kunci untuk masing-masing dari tujuh sin, sementara dunia memiliki enam kerajaan utama.
+### C-05 — Seven Keys dan enam kerajaan (diselesaikan 2026-12-06)
+Seven Keys adalah koleksi tujuh kunci bertema Sin. Enam ditempatkan di enam kerajaan dan satu di The Scar/Great Fracture. Kunci koleksi membuka ruang lore/treasure opsional, bukan region, ruang boss, atau ending. Tidak ada kerajaan ketujuh. Rincian tabel ada di ITEM_SYSTEM_DESIGN.md.
 
-**Perlu keputusan:** di mana dan bagaimana kunci ketujuh diperoleh? Jangan diasumsikan berasal dari Forest of Whispers atau Void Throne sebelum disetujui.
 
-### C-06 — Tujuh halaman Diary of the First Fracture
-Lore item terdiri dari tujuh halaman yang tersebar di tujuh area.
+### C-06 — Diary dan Song of the Seven (diselesaikan 2026-12-06)
+Diary of the First Fracture dan Song of the Seven merupakan koleksi terpisah. Diary: tujuh halaman, satu di Whispering Woods dan satu di tiap kerajaan; petunjuk asal-usul MC. Song: tujuh halaman bertema Sin; 7/7 membuka lore/dialogue dan tetap menjadi syarat reward Warden. Song tidak menentukan kelas ending. Lokasi mikro Diary masih ditentukan saat quest dibuat.
 
-**Perlu keputusan:** apakah tujuh area itu dimaksudkan sebagai Forest of Whispers ditambah enam kerajaan, atau ada susunan lain?
 
 ### C-07 — Sin Meter, Sin Alignment, dan Sin Dominance
 Prompt menyebut Sin Meter pasif yang naik berdasarkan pilihan, Sin Alignment untuk tiap pilihan, serta Sin Dominance untuk dosa paling dominan.
@@ -182,49 +174,17 @@ Dokumen v3.0 menargetkan 15 SS, 10 SSS, dan 5 L untuk perfect run. Progression m
 
 Nilai damage, cooldown, dan interaksi spesifik tiap weapon tetap harus diuji dalam combat balance.
 
-### C-17 — The Devourer memiliki dua reward-source entry
-
-The Devourer tercatat sebagai sumber Event Horizon (SS) di Void Dimension dan sebagai THE FIVE/L-Tier Boss pemberi The Paradox di Vampire Underworld.
-
-**Perlu keputusan:** apakah keduanya satu boss dengan dua encounter/fase, atau dua encounter yang berbeda? Jangan menggandakan atau menggabungkan boss ID sebelum diputuskan.
-
-### C-18 — Definisi "Draven no-hit" untuk membuka Warden
-
-Syarat Eden's End menyebut kemenangan tanpa terkena hit dari Draven, sementara progression juga menyebut Draven Final Form sebagai ultimate boss setelah THE FIVE.
-
-**Perlu keputusan:** apakah tantangan no-hit dilakukan pada konfrontasi Draven sebelumnya atau Draven Final Form? Dokumen belum mengunci interpretasi ini.
+### C-17 — The Devourer (diselesaikan sebagai satu karakter, 2026-12-06)
+Event Horizon (SS) dan The Paradox (L) berasal dari satu karakter/ID boss. Arah cerita: encounter pertama di Nosferatum memberi Event Horizon; The Devourer melarikan diri ke The Scar dan kembali sebagai rematch akhir yang memberi The Paradox setelah empat L weapon lain.
 
 
-
-## E. Canon yang dipulihkan dari prompt sumber
-
-Hal berikut sudah dimasukkan/ditandai di GDD karena tertulis jelas pada konsep awal:
-- Reveal: MC adalah kesadaran asli Aethermoor yang terpecah; menyelamatkan dunia berkaitan dengan menyatukan diri.
-- Aethermoor terdiri dari 20 region utama; semua region dan enam kerajaan dapat dijelajahi sejak awal.
-- Recommended level dan danger rating adalah peringatan, bukan level gate.
-- Death system menjatuhkan gold, bukan inventory atau quest progress.
-- Enam companion dapat direkrut; True Ending membutuhkan minimal tiga.
-- Pilihan dialog umumnya 2–4 opsi.
-- Timer 5 detik digunakan pada momen pilihan krusial.
-- Ending Good/Evil/True beserta syarat awalnya dicatat sebagai rancangan, bukan hasil balancing final.
-- World map dan open-world rules mengacu ke [WORLD_BUILDING.md](WORLD_BUILDING.md) versi 1.0.
-- Detail weapon/loot terbaru mengacu ke [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md) versi 3.1; `prompts/03-weapon-and-loot.md` tetap dipertahankan sebagai arsip versi sebelumnya.
-
----
-
-## F. Aturan persetujuan
-
-1. Jangan menambahkan karakter, kingdom, item, weapon, boss, questline, ending, atau fitur gameplay baru dari asumsi AI.
-2. Saran desain boleh diajukan, tetapi statusnya tetap proposal.
-3. Setelah pemain menyetujui keputusan, perbarui GDD, roadmap, dan dokumen terkait.
-4. Jika sebuah aturan belum diputuskan, pertahankan sebagai open decision dan jangan mengunci perilaku dalam kode.
+### C-18 — Draven no-hit untuk reward Warden (sebagian diselesaikan 2026-12-06)
+Draven no-hit tidak membuka ruang Warden; guardian lokal dan kunci membuka encounter. Draven no-hit masih tercatat sebagai prasyarat reward Eden's End dari sumber desain. Belum diputuskan apakah yang dimaksud konfrontasi awal atau Draven Final Form.
 
 
-### C-19 — Boss dapat ditantang sebelum reward prerequisites terpenuhi
+### C-19 — Akses boss melalui guardian/key lokal (diperbarui 2026-12-06)
+Region tetap terbuka. Ruang boss tersembunyi ditemukan setelah guardian/anak buah lokal dikalahkan dan key ruang diperoleh. Guardian bisa ditantang kapan saja tanpa level/Act gate. Syarat reward terpisah; reward tidak boleh hilang permanen jika pemain menang terlalu awal. Mekanisme rematch/claim tertunda masih perlu ditentukan per encounter.
 
-World Building v1.0 menetapkan semua boss dapat ditemukan dan ditantang sejak awal. Weapon v3.1 tetap memiliki syarat counter weapon/quest untuk reward L tertentu.
-
-**Perlu keputusan implementasi:** jika boss dikalahkan sebelum syarat reward khusus terpenuhi, apakah encounter dapat diulang, reward khusus tertunda, atau reward alternatif diberikan? Akses wilayah dan arena tetap tidak boleh dikunci.
 
 ### C-20 — Sequence-break Draven vs enam kingdom story flags
 
@@ -232,9 +192,9 @@ Jalur cerita normal menyelesaikan enam kingdom story flags. World Building v1.0 
 
 **Perlu keputusan implementasi:** tetapkan bentuk outcome/ending jika Draven dikalahkan sebelum keenam kingdom story flags selesai, tanpa membuat pemain soft-lock atau menganggap wilayah kerajaan tertutup.
 
-### C-21 — World scale dan active party slots
+### C-21 — World scale, Act 1 scope, dan active party slots
 
-- Target 15.000 km² adalah skala worldbuilding; unit teknis world dan chunk belum diuji.
+- Target 15.000 km² adalah visi worldbuilding; bukan scope build pertama. Produksi dimulai dari Act 1 playable sesuai roadmap A0–A8.
 - Enam companion dapat direkrut, tetapi active party slot belum ditetapkan.
 - Kedua hal tersebut harus diputuskan saat technical/party-system design.
 
