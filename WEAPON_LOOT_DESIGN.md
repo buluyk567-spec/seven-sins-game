@@ -244,7 +244,7 @@ L ≠ auto-god-mode.
    Active: Godslayer — one-shot non-boss / 1000 dmg boss (60s CD)
    Transform: Godslayer Mode — atk spd x3 (30s, once per run)
    CURSE: HP max -20%, companions can't heal you
-   Room access: Defeat the local Eden Threshold Guardian and take its key. Reward eligibility: Defeat Draven without being hit + Honor 41–60 + required companion survival condition + "Song of the Seven" 7/7 + "Troll Riddle Key" + all Elf treasure. These conditions do not hide the Warden's room.
+   Room access: Defeat the local Eden Threshold Guardian and take its key. Reward eligibility (draft): Defeat Draven without being hit + Honor 41–60 (proposed replacement for the former Moral Compass ±10; player confirmation pending) + required companion survival condition + "Song of the Seven" 7/7 + "Troll Riddle Key" + all Elf treasure. These conditions do not hide the Warden's room.
    First-L reward: Defeat THE WARDEN OF EDEN; reward guaranteed.
 
 ─── BLUNT (1) ───
