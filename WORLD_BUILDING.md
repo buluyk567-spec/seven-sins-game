@@ -205,10 +205,10 @@ Story trigger mengubah kondisi cerita, dialog, dan dunia. Trigger tidak menjadi 
 3. **MEETING KAIZO — Crossroads:** Kaizo berada di Crossroads sejak awal; pertemuan membuka side quest dan petunjuk halus mengenai potensi betrayal.
 4. **DRAVEN CONFRONTATION — setelah mengunjungi tiga kerajaan:** ketika pemain kembali ke Crossroads setelah mengunjungi kerajaan ketiga, Draven dapat muncul. Event membuka konfrontasi naratif dan reveal lanjutan terkait Kaizo.
 5. **THE SCAR REACTS — setelah Draven confrontation:** retakan membesar, Void Essence dan gangguan lingkungan meningkat. The Scar sudah dapat dimasuki sejak awal; event mengubah kondisi dunia dan konteks cerita.
-6. **DRAVEN FINAL — setelah tiga The Five dikalahkan pada jalur cerita utama:** event formal mengarah ke Void Throne. Void Throne dan The Scar tetap dapat dijelajahi lebih awal. Draven dapat ditemukan dan ditantang melalui sequence break. Kemenangan terlalu awal dapat melewati sebagian beat naratif dan menghasilkan penyelesaian lebih singkat/berbeda. Jalur campaign penuh menyelesaikan enam kingdom story flags sebelum resolusi penuh Act 3.
-7. **TRUE ENDING — Forgotten Isle:** Forgotten Isle dapat dikunjungi sejak awal. Persyaratan True Ending diperiksa saat penyelesaian cerita; syarat yang belum terpenuhi menutup opsi ending terkait, bukan pulau atau jalur geografis menuju pulau.
+6. **DRAVEN FINAL — setelah tiga The Five dikalahkan pada jalur cerita utama:** event formal mengarah ke Void Throne. The Scar tetap dapat dijelajahi lebih awal. Jika ruang Draven tersembunyi, guardian dan key lokal mengungkap ruang tersebut; sequence break tetap mungkin. Kemenangan terlalu awal dapat melewati sebagian beat naratif dan menghasilkan penyelesaian lebih singkat/berbeda. Jalur campaign penuh menyelesaikan enam kingdom story flags sebelum resolusi penuh Act 3.
+7. **FINAL RESOLUTION — Honor:** saat cerita mencapai resolusi, Honor 0–40 menghasilkan Bad Ending, 41–60 Neutral Ending, dan 61–100 Good Ending. Companion, koleksi lore, dan pilihan dialog dapat memengaruhi epilog, tetapi tidak mengganti kelas ending.
 
-Pemain dapat mengunjungi keenam kerajaan, menantang boss, menemukan companion, mengumpulkan treasure, membuka chest, crafting, dan menemukan lore kapan saja selama kondisi fisik/material terpenuhi.
+Pemain dapat mengunjungi keenam kerajaan, menemukan guardian lokal, memperoleh kunci ruang boss, merekrut companion, mengumpulkan treasure, membuka chest, crafting, dan menemukan lore kapan saja selama kondisi fisik/material terpenuhi.
 
 ---
 
@@ -277,7 +277,7 @@ Mount dapat dipanggil di luar dungeon. Mount membantu perjalanan, tetapi tidak b
 | Zukk | Goblin Engineer | Grob'thak | Menangkan scrap fight | Ya |
 | Nocturne | Dark Elf Assassin | Umbra-Vale | Selesaikan shadow trial | Ya |
 
-Semua companion opsional. Pemain dapat merekrut keenam kandidat dalam satu playthrough jika menyelesaikan syarat masing-masing. True Ending membutuhkan minimal tiga companion direkrut. Batas jumlah companion aktif mengikuti pemain pada satu waktu (active party slots) belum ditetapkan; recruitment roster dan active party slot adalah dua aturan berbeda.
+Semua companion opsional. Pemain dapat merekrut keenam kandidat dalam satu playthrough jika menyelesaikan syarat masing-masing. Tidak ada jumlah minimal companion untuk mendapatkan ending. Batas jumlah companion aktif (active party slots) belum ditetapkan; recruitment roster dan active party slot adalah dua aturan berbeda.
 
 ---
 
@@ -319,17 +319,19 @@ Pemain yang menjelajah sebelum menerima quest tetap dapat menemukan petunjuk yan
 
 ## 15. Open Decisions untuk Tahap Berikutnya
 
-1. Skala teknis sebenarnya untuk target 15.000 km², ukuran tile, dan batas chunk.
-2. Lokasi tepat Ocean/Serpent Zone dalam Broken Sea, Sunken Isles, atau Coral Abyss.
-3. Lokasi tepat Hidden Library.
-4. Apakah The Devourer sebagai sumber Event Horizon dan sebagai L-Tier Boss merupakan satu boss dengan dua encounter atau dua encounter terpisah.
-5. Definisi encounter Draven yang harus dimenangkan no-hit untuk membuka reward Warden.
-6. Cara menangani reward khusus ketika pemain mengalahkan boss sebelum syarat reward terpenuhi.
-7. Jumlah active party slot companion.
-8. Apakah semua enam kerajaan memiliki chapter dengan kedalaman setara atau tiga kingdom mendapat questline aliansi lebih dalam.
-9. Cara menghubungkan frasa “tujuh penjaga baru” pada True Ending dengan enam companion dan MC.
+1. Skala teknis playable Act 1, ukuran tile, batas chunk, dan streaming.
+2. Lokasi tepat Ocean/Serpent Zone dan Hidden Library untuk perluasan masa depan.
+3. Lokasi guardian/key pada setiap boss Act 1 dan encounter lain yang memerlukan akses ruang khusus.
+4. Penanganan reward/rematch bila Warden dikalahkan sebelum syarat Eden's End lengkap.
+5. Encounter Draven yang dimaksud oleh syarat no-hit untuk reward Warden.
+6. Apakah rematch akhir Devourer bisa dimulai lebih awal dengan reward tertahan atau dimulai setelah empat L weapon.
+7. Jumlah active party slot.
+8. Kedalaman konten enam kerajaan untuk tahap ekspansi; bukan bagian scope Act 1.
+9. Pilihan asal-usul MC dan beat cerita Act 1.
+10. Skor awal Honor serta nilai aksi/quest; rekomendasi skor awal 50.
 
----
+Kelas ending sudah mengikuti Honor (0–40 Bad, 41–60 Neutral, 61–100 Good); companion tidak menjadi syarat ending. Region tetap open-world.
+
 
 ## 16. Prinsip Final World Building
 
