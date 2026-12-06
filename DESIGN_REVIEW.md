@@ -36,7 +36,7 @@ Instruksi lama yang meminta semua kode berada dalam satu file HTML dianggap suda
 | W-01 | Semua 20 region dan enam kerajaan dapat dijelajahi sejak awal; urutan kunjungan kingdom fleksibel. Recommended level bukan required level. |
 | W-02 | Story triggers mengubah keadaan cerita/dunia, bukan membuka akses region. Ruang boss tersembunyi dapat ditemukan setelah guardian lokal dikalahkan dan key diperoleh; sequence breaking diterima. |
 | W-03 | Whispering Glade adalah spawn di Mirror Lake, dalam Whispering Woods. Forest of Whispers menjadi istilah payung opening/vertical slice. |
-| W-04 | Semua enam companion dapat direkrut dalam satu playthrough; True Ending membutuhkan minimal tiga companion. Active party slots masih belum ditentukan. |
+| W-04 | Semua enam companion dapat direkrut dalam satu playthrough; tidak ada syarat jumlah companion untuk ending. Active party slots masih belum ditentukan. |
 
 Pemetaan Ocean/Serpent Zone dan Hidden Library **belum diputuskan**.
 
@@ -122,7 +122,7 @@ Prompt awal meminta minimum 30 dialog node, 15 choice, dan 6 combat encounter un
 ### C-11 — First L weapon dan urutan THE FIVE (diselesaikan melalui P1–P2)
 
 - Warden of Eden adalah first-L exception.
-- Akses Warden mempertahankan prasyarat sumber Eden's End: Draven no-hit, Moral Compass ±10, companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan all Elf treasure.
+- Akses Warden mempertahankan prasyarat sumber Eden's End: Draven no-hit, Honor 41–60, companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan all Elf treasure.
 - Warden memberikan Eden's End secara guaranteed.
 - Setelah Eden's End didapat, pemain dapat menghadapi Titan, Unmoved, dan Nameless dengan counter weapon masing-masing.
 - The Devourer menjadi gate terakhir The Paradox setelah pemain memiliki empat L weapon lainnya.
