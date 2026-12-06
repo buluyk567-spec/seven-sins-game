@@ -1155,3 +1155,16 @@ Recommended catalog sequence:
 6. Add automated tests for canonical IDs, counts, effects, rank fidelity, and deliberate unresolved references.
 
 **Current result:** this document is a revised design draft only. The item catalog directory remains unpopulated; the manifest does not claim an item/equipment record count; no gameplay runtime or balance behavior is implemented.
+
+
+---
+
+## 21. Tabel kanonis lore dan kunci — arahan pemain 2026-12-06
+
+| Koleksi | Bentuk dan distribusi | Fungsi kanonis |
+|---|---|---|
+| Seven Keys | Tujuh kunci bertema tujuh Sin. Pride–Sylvaen'thal; Greed–Khazad-Dûm; Lust–Nosferatum; Sloth–Grob'thak; Wrath–Drakemoor; Envy–Umbra-Vale; Gluttony–The Scar/Great Fracture. | Membuka ruang lore/treasure opsional. Tidak membuka region, boss room, atau ending. |
+| Song of the Seven | Tujuh halaman. Pride–perpustakaan Elf; Greed–vault Dwarf; Lust–boudoir Vampire; Sloth–rawa Goblin; Wrath–volcano Dragon; Envy–altar Dark Elf; Gluttony–Void feast. | Lore/dialogue tentang tujuh sin. 7/7 tetap memenuhi salah satu syarat reward Warden, bukan syarat kelas ending. |
+| Diary of the First Fracture | Tujuh halaman: satu di Whispering Woods dan satu di tiap enam kerajaan. Titik lokasi mikro belum ditetapkan. | Petunjuk asal-usul MC dan Great Fracture; tidak digabung dengan Song dan tidak menentukan kelas ending. |
+
+Seven Keys adalah koleksi simbolik/lore. Kunci fisik yang dijatuhkan guardian untuk pintu boss adalah objek akses encounter yang berbeda. Tidak ada kerajaan ketujuh.
