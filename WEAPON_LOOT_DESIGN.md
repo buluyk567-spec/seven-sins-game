@@ -608,3 +608,16 @@ Aturan ini menjaga identitas senjata tetap kuat tanpa merusak quest state, world
 ✅ Optional bosses jadi relevan (semua SS weapon dari optional)
 ✅ Draven Final Form sebagai ultimate boss (> THE FIVE)
 
+
+
+---
+
+## 10. Update guardian access dan Devourer — 2026-12-06
+
+Region tetap terbuka dari awal. Ruang boss tersembunyi dapat ditemukan dengan mengalahkan guardian/anak buah yang menjaga ruang dan mengambil kuncinya. Ini gerbang encounter lokal, bukan level/Act gate. Setiap boss dengan konflik serupa harus mendapat guardian/key yang spesifik.
+
+Untuk Warden of Eden, **Penjaga Ambang Eden** adalah nama kerja bagi elite penjaga ruang yang menjatuhkan kunci. Ini role baru sementara; nama dan backstory final belum disetujui. Draven no-hit, Moral Compass lama, companion survival, Song 7/7, Troll Riddle Key, dan Elf treasure tidak membuka ruang Warden. Syarat-syarat yang masih dipertahankan berlaku untuk reward Eden's End saja. Jika Warden dikalahkan sebelum syarat reward lengkap, reward tidak boleh hilang permanen; klaim tertunda/rematch perlu diputuskan sebelum implementasi.
+
+### The Devourer — satu karakter, dua pertemuan
+
+The Devourer adalah satu karakter unik yang memakan Void Essence dan bersembunyi di bawah Nosferatum. Pertemuan pertama di ruang bawah tanah yang dijaga lieutenant membuka reward SS **Event Horizon**. Setelah terluka, ia melarikan diri ke The Scar. Pertemuan akhir adalah rematch karakter yang sama; setelah empat L weapon lain diperoleh, kemenangannya memberi **The Paradox** sebagai senjata L kelima. Gunakan satu identitas/ID karakter dan dua encounter state. Masih perlu diputuskan apakah rematch bisa dimulai lebih awal dengan reward L tertahan, atau baru bisa dimulai setelah syarat L terpenuhi; The Scar tetap terbuka sejak awal.
