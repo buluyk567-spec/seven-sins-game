@@ -143,4 +143,4 @@ The user approved Style A — Classic as the direction for the main character: s
 - The Devourer adalah satu karakter dengan encounter awal di Nosferatum dan rematch di The Scar; Event Horizon (SS) mendahului The Paradox (L).
 - Target build pertama dipersempit ke Act 1 playable. Roadmap A0–A8 menjadi urutan kerja.
 - Asal-usul MC belum dipilih; DESIGN_REVIEW.md memuat tiga opsi dan merekomendasikan A (fragmen lintas dunia).
-- Schema/validator masih memuat Moral Compass lama; selaraskan setelah narrative lock, sebelum implementasi ending.
+- Schema/validator masih memuat Moral Compass lama; ubah menjadi Honor 0–100 setelah narrative lock, sebelum implementasi ending.
