@@ -63,9 +63,9 @@ Seven Sins menggunakan dunia 2D side-scrolling yang saling terhubung, bukan rang
 - Semua 20 region dan keenam kerajaan dapat dicapai sejak awal permainan.
 - Tidak ada level gate, story gate, invisible wall, atau kunci wilayah untuk menutup rute utama.
 - Recommended level hanya memberi gambaran risiko; musuh memiliki tantangan dunia yang dirancang, bukan otomatis mengikuti level pemain.
-- Boss dapat ditemukan dan ditantang kapan saja. Pemain boleh sequence-break dengan konsekuensi.
+- Ruang boss tersembunyi ditemukan dengan mengalahkan guardian lokal dan mengambil kunci; pemain boleh melakukan ini sejak awal tanpa level atau Act gate.
 - Story trigger mengubah dialog, event, kondisi lingkungan, dan ending availability, bukan akses peta.
-- Syarat quest/reward tertentu dapat tetap ada, tetapi tidak boleh menutup jalur geografis utama.
+- Guardian/key hanya membuka ruang encounter lokal, bukan region. Reward dapat memiliki syarat terpisah, tetapi tidak boleh hilang permanen jika syarat belum terpenuhi.
 
 ### Fitur sandbox
 - Dunia berbasis tile/grid dengan perubahan terrain yang persisten.
@@ -646,32 +646,26 @@ Fitur tersebut dapat dipertimbangkan setelah fondasi dan vertical slice stabil.
 ## 15. Open Decisions / Hal yang Belum Dikunci
 
 ### Keputusan teknis dan produksi
-1. Native Canvas atau Phaser.
-2. Ukuran dunia, batas chunk, dan aturan world seed.
+1. Native Canvas atau Phaser; D-006 menunggu evaluasi prototype.
+2. Ukuran playable Act 1, batas chunk, dan aturan world seed.
 3. Seberapa banyak terrain yang bisa dihancurkan/ditempatkan.
-4. Apakah dunia berbentuk satu world besar atau beberapa region yang terhubung.
-5. Detail hunger/survival: prompt asli menyebut HP, MP, dan Hunger Bar; tingkat pengaruhnya terhadap survival loop masih perlu ditentukan.
-6. Detail struktur rumah dan syarat NPC tinggal.
-7. Jumlah sub-area, quest opsional, dan dungeon tambahan per kingdom.
+4. Detail hunger/survival dan syarat NPC tinggal.
+5. Jumlah sub-area, quest, dungeon, encounter, dan dialog yang realistis untuk Act 1.
+6. Active companion party slots.
+7. Skor awal Honor (usulan 50), bobot per misi/aksi, dan pencegahan farming.
 
-### Keputusan desain yang memerlukan persetujuan
-1. Apakah pemain memilih tiga kerajaan sebagai fokus aliansi mendalam, sementara tiga kerajaan lain tetap wajib dikunjungi dengan chapter lebih ringkas.
-2. Apakah urutan kunjungan keenam kerajaan bebas atau mengikuti urutan progression tertentu.
-3. Status geografis/politik Forest of Whispers.
-4. Prioritas ending jika syarat Good, Evil, atau True terpenuhi secara bersamaan.
-5. Bagaimana frasa "tujuh penjaga baru" pada True Ending dijelaskan dengan batas maksimal tiga companion yang dapat direkrut.
-6. Bagaimana batas satu senjata rank SS per run diterapkan ketika beberapa kerajaan memiliki rancangan legendary weapon rank SS.
-7. Apakah akses upgrade +3/+4 yang mensyaratkan Grimbor harus benar-benar terkunci tanpa merekrutnya, atau membutuhkan jalur alternatif.
-8. Di mana Seven Keys (satu per sin) diperoleh, mengingat jumlah kerajaan utama ada enam.
-9. Apakah tujuh halaman Diary of the First Fracture memang tersebar di Forest of Whispers ditambah enam kerajaan.
-10. Apakah "Sin Meter" pasif, Sin Alignment per dosa, dan Sin Dominance merupakan satu sistem yang sama atau tracker berbeda.
-11. Bagaimana prioritas tabel drop rank umum, drop khusus berdasarkan jenis chest, serta rarity roll chest dipisahkan.
-12. Status rank item "Sylvan Whisper" (C pada loot Sylvaen'thal, tetapi A pada contoh rank) dan pengecualian rank D untuk boss Void Beast dibanding tabel boss drop umum.
-13. Apakah target awal 30+ dialog node, 15+ choice, dan 6 combat encounter adalah batas minimum vertical slice atau target prototype terpisah.
+### Keputusan naratif yang memerlukan persetujuan
+1. Pilihan asal-usul MC pada DESIGN_REVIEW.md.
+2. Beat sheet dan urutan Act 1 serta identitas plot agent Fracture.
+3. Penanganan reward/rematch bila Warden dikalahkan sebelum syarat Eden's End lengkap.
+4. Daftar guardian/key bagi boss Act 1 dan boss lain yang membutuhkan ruang terkunci.
+5. Apakah rematch akhir Devourer dapat dimulai sebelum empat L weapon terkumpul.
+6. Titik lokasi mikro Seven Keys dan halaman Diary; fungsi kanonisnya sudah dipisahkan di ITEM_SYSTEM_DESIGN.md.
+7. Status geografis/politik Forest of Whispers.
+8. Nilai rank Sylvan Whisper dan Fang of Nothing, serta target konten Act 1 yang sudah dicatat di Design Review.
 
-Daftar ini bukan penambahan fitur. Ini adalah catatan konflik, ketidakjelasan, dan keputusan kreatif yang sudah tersirat pada konsep sumber. Tidak ada keputusan baru pada daftar ini yang akan dianggap final sebelum disetujui pemain.
+Ending kini ditentukan Honor: 0–40 Bad, 41–60 Neutral, 61–100 Good; tidak ada syarat companion, moral compass terpisah, atau dominasi Sin.
 
-Keputusan teknis/desain dapat ditutup bertahap pada milestone terkait.
 
 ## 16. Prinsip Pengembangan
 
