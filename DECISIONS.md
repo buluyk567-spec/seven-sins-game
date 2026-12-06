@@ -77,3 +77,16 @@ Entity structure is defined in src/data/schema.js and versioned separately from 
 ### D-019 — Dependency-free validation layer
 **Status:** Approved  
 src/data/validate.js validates entity shape and supplied catalog cross-references without a third-party runtime dependency. Data remains serializable; executable conditions/effects are implemented later by gameplay systems.
+
+
+### D-020 — Honor determines ending class
+**Status:** Approved by player (2026-12-06)  
+Honor 0–100 menentukan Bad (0–40), Neutral (41–60), atau Good (61–100). Companion count bukan syarat ending. Nilai per aksi/misi, skor awal, dan aturan encounter berulang ditetapkan bersama konten. Honor menggantikan Moral Compass untuk ending; Sin Alignment tetap berbeda.
+
+### D-021 — Local guardian keys reveal hidden boss rooms
+**Status:** Approved by player (2026-12-06)  
+Region terbuka dari awal. Ruang boss tersembunyi ditemukan dengan mengalahkan guardian/minion lokal dan mengambil kunci ruang. Ini bukan level/Act gate atau kunci region. Guardian/kunci harus ditulis untuk tiap encounter terkait.
+
+### D-022 — Act 1 is the first complete release target
+**Status:** Approved by player (2026-12-06)  
+Bangun dan validasi Act 1 yang lengkap sebelum memperluas ke 20 region dan target jangka panjang. Ikuti tahap A0–A8 di DEVELOPMENT_ROADMAP.md. Pilihan asal-usul MC tetap terbuka.
