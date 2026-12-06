@@ -17,7 +17,7 @@ This document consolidates the player's non-weapon item concepts and records con
 2. An unresolved item interaction is recorded as **pending**. It is not silently converted into a new game rule.
 3. This document does not create a new kingdom, region, race, character, NPC, boss, quest, ending, or gameplay feature.
 4. No item key may override the approved open-world rule: the 20 main regions, six kingdoms, and boss locations remain geographically discoverable from the beginning. Any proposed key-based access restriction is held.
-5. This document does not revise the seven-Sin framework, Sin Alignment, Sin Meter, Sin Dominance, or Moral Compass. Existing references to those systems remain pending where their meaning depends on unresolved decisions.
+5. This document preserves the seven-Sin framework and Sin Alignment. Player direction replaces Moral Compass with Honor (0–100) for moral-action tracking and ending class. Legacy Moral Compass item conditions must be translated or retired when their referenced systems are implemented.
 6. Existing approved weapon/loot progression P1–P5 and the five L-weapon rules remain authoritative.
 7. No item or equipment JSON catalog records are created by this design-document revision. Catalog population is a later step after the item data and schema requirements are approved.
 
@@ -1127,9 +1127,9 @@ The following are deliberately left unresolved:
 15. Merchant prices for unranked consumables/materials, stock selection, and discount conditions.
 16. Crafting station tier mapping, recipe-specific materials, failure costs, and success-rate stacking.
 17. Exact enchant recipes and compatibility for ranks E–SSS; L remains excluded.
-18. Key item function and Seven Keys relationship under C-05, without adding world-access gates.
-19. Song of the Seven versus Diary of the First Fracture under C-06.
-20. Sin and Moral effects under C-07 and existing Moral Compass decisions.
+18. Seven Keys role and broad distribution are defined in section 21; exact placements are finalized with regional quests.
+19. Diary and Song are separate collections as defined in section 21; Diary micro-locations remain open.
+20. Honor is the moral-action tracker and determines ending class; score values and repeatable-action rules are set when quests/encounters are authored.
 21. Unresolved source references to Hobbit, Godslayer, and item names not defined in the main lists.
 22. Whether any additional source-listed item needs a distinct identity or is only a drop-pool alias.
 
