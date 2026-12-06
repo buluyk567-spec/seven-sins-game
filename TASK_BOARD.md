@@ -114,3 +114,16 @@
 - [ ] Browser-test sprite scale, foot anchoring, facing, and animation timing in the actual running prototype.
 - [ ] Source a visually coherent forest/tileset pack and replace the procedural environment after asset compatibility review.
 - [ ] Add enemy animation sheets from a compatible free pack before implementing combat hitboxes.
+
+
+## Current player direction — 2026-12-06
+
+- [ ] Sinkronkan GDD/World Building dengan Honor endings dan guardian-key room discovery.
+- [ ] Pemain memilih asal-usul MC dari DESIGN_REVIEW.md sebelum dialog Act 1 ditulis.
+- [ ] Kunci beat sheet, batas area playable, daftar quest, bobot Honor, dan budget aset (A0).
+- [ ] Evaluasi engine/rendering sebelum scene produksi (D-006).
+- [ ] Implementasikan Act 1 sesuai tahap A1–A8 setelah A0 terkunci.
+- [ ] Selaraskan schema/validator yang masih memuat Moral Compass sebelum ending logic dibuat.
+- [ ] Tetapkan guardian dan kunci bagi boss Act 1; jangan membuat region gate.
+
+Target 20 region/endgame tetap visi masa depan. Visual runtime sekarang adalah eksperimen dan bukan patokan desain final.
