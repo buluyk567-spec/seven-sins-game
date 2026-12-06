@@ -192,21 +192,17 @@ Tujuh kepribadian harus memiliki:
 - Pergantian sin harus terasa cepat dan tidak mengganggu kontrol utama.
 - Biaya, cooldown, durasi skill, dan batas penggunaan setiap sin belum dikunci; akan ditentukan melalui combat prototype.
 
-### Dua tracker yang berbeda
+### Honor dan Sin Alignment
 
 **Sin Alignment / Sin Dominance**
-- Melacak kecenderungan pilihan pemain terhadap masing-masing dosa.
-- Digunakan untuk menentukan sin yang dominan dan membuka konsekuensi tertentu.
-- Nilai tiap sin disimpan terpisah; tidak hanya satu angka total.
+- Mencatat kecenderungan tindakan/pilihan pemain terhadap masing-masing sin dan menentukan sin dominan.
+- Nilai tiap sin disimpan terpisah; Sin Alignment tidak menentukan kelas ending.
 
-**Moral Compass**
-- Melacak kecenderungan moral tindakan pemain pada sumbu baik dan jahat.
-- Tidak boleh disamakan dengan Sin Dominance.
-- Pilihan yang dilakukan dengan Pride, misalnya, tidak otomatis selalu jahat; konteks tindakan tetap diperhitungkan.
+**Honor**
+- Satu skor moral tindakan pemain dengan rentang 0–100; digunakan untuk menentukan ending.
+- Honor dan Sin Alignment adalah sistem berbeda. Sistem Honor lama dihapus agar tidak ada dua tracker moral yang bertumpuk.
+- Bobot misi/aksi dan pencegahan farming ditetapkan saat quest serta encounter Act 1 dirancang. Skor awal 50 adalah usulan, belum disetujui.
 
-Rumus final, bobot keputusan, ambang batas, dan cara menghindari eksploitasi akan diuji saat sistem choice dibuat.
-
----
 
 ## 6. Cerita Utama dan Karakter Terpilih
 
@@ -256,29 +252,19 @@ MC tiba di Aethermoor bersama empat manusia lain. Kelimanya memperoleh anugerah 
 
 
 
-### Tiga ending
+### Tiga ending berdasarkan Honor
 
-Syarat berikut berasal dari prompt konsep asli. Nilai ambang dan prioritas kondisi masih perlu diuji serta diselaraskan.
+Pada resolusi akhir cerita, Honor menentukan satu ending. Tidak ada syarat minimum companion, Sin Dominance, atau pilihan dialog akhir yang dapat menimpa rentang Honor.
 
-1. **The Sage's Sacrifice — Good Ending**
-   - Syarat konsep: Moral Compass ≥ +60, minimal dua companion berstatus Loyal, dan memilih Restore the Fracture.
-   - MC menyatukan tujuh kepribadian menjadi satu dan mengorbankan diri.
-   - Aethermoor diselamatkan dan MC dikenang sebagai legenda.
-   - Epilog memperlihatkan companion mengenang MC dan dunia pulih perlahan.
+| Honor | Ending | Hasil dunia |
+|---:|---|---|
+| 0–40 | **The Consumed World — Bad Ending** | The Great Fracture meluas, wilayah Aethermoor jatuh pada korupsi, dan peradaban yang tersisa tercerai-berai. |
+| 41–60 | **The Scarred World — Neutral Ending** | Fracture berhasil ditahan, tetapi tidak pulih sepenuhnya; kerajaan bertahan dan memulai rekonstruksi di dunia yang masih terluka. |
+| 61–100 | **The Healed World — Good Ending** | Fracture dipulihkan, korupsi mereda, dan wilayah serta komunitas Aethermoor mendapat kesempatan untuk pulih. |
 
-2. **The Fractured Tyrant — Evil Ending**
-   - Syarat konsep: Moral Compass ≤ -60, atau Pride/Wrath dominan, atau MC bersekutu dengan Draven.
-   - MC menyerap kekuatan Fracture dan menjadi dewa/penguasa baru.
-   - Tujuh kepribadian memberontak; MC hancur dari dalam lalu bangkit sebagai entitas baru.
-   - Epilog awal menyebut companion dapat mati atau dijadikan budak.
+Ending menggambarkan keadaan dunia dan orang-orangnya; gelar “tujuh penjaga baru” dan posisi MC sebagai penyelamat/penjaga dihapus. Adegan epilog dapat berbeda berdasarkan pilihan, companion, dan quest, tetapi tidak mengubah kelas ending yang ditetapkan Honor.
 
-3. **The Eternal Balance — True/Neutral Ending**
-   - Syarat konsep: Moral Compass antara -20 hingga +20, tujuh sin seimbang, memilih Seal the Fracture, merekrut minimal tiga companion, dan memperoleh Item of Balance melalui side quest ras sampingan (mengikuti worldbuilding terbaru).
-   - MC tidak mengorbankan diri dan hidup abadi sebagai penjaga ambang antara tujuh dosa.
-   - Epilog awal menyebut companion menjadi "tujuh penjaga baru".
-
-**Catatan konsistensi:** syarat Evil Ending menggunakan kondisi OR yang berpotensi bertabrakan dengan syarat Good/True Ending. Frasa "tujuh penjaga baru" masih perlu diselaraskan dengan MC dan roster enam companion; interpretasi finalnya belum dikunci.
-
+Honor dibatasi pada 0–100. Aksi seperti menyelamatkan kota, merawat penduduk terluka, dan membantu desa memberi Honor sesuai skala dampak. Nilai per quest/aksi, encounter berulang, penalti, dan skor awal belum dikunci; usulan skor awal adalah 50 agar pemain memulai di rentang Neutral.
 
 
 ## 7. Companion System
@@ -371,7 +357,7 @@ Setiap keluarga musuh dapat memiliki pola berbeda. Boss membutuhkan telegraph se
 ### THE FIVE dan progression L weapon
 
 L weapon memiliki jalur progression yang tidak boleh circular:
-1. THE WARDEN OF EDEN adalah pengecualian first-L boss. Aksesnya mempertahankan prerequisite sumber: Draven no-hit, Moral Compass ±10, companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan all Elf treasure.
+1. THE WARDEN OF EDEN adalah pengecualian first-L boss. Aksesnya mempertahankan prerequisite sumber: Draven no-hit, Honor ±10, companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan all Elf treasure.
 2. Warden memberikan EDEN'S END secara guaranteed.
 3. Setelah EDEN'S END dimiliki, pemain dapat menantang THE TITAN, THE UNMOVED, dan THE NAMELESS dengan counter weapon yang disyaratkan masing-masing.
 4. THE DEVOURER menjadi encounter terakhir untuk memperoleh THE PARADOX dan membutuhkan empat L weapon lainnya.
@@ -706,3 +692,8 @@ Keputusan teknis/desain dapat ditutup bertahap pada milestone terkait.
 - **v0.4:** Mengintegrasikan WEAPON_LOOT_DESIGN.md versi 3.0 sebagai referensi konten terbaru: 15 SS, 10 SSS, 5 L, THE FIVE, curse, drop table, dan progression.
 - **v0.5:** Menetapkan jalur first-L melalui Warden, urutan The Paradox tanpa circular dependency, mapping boss-area yang disetujui, loot roll pipeline tiga lapis, dan guardrails efek senjata ekstrem.
 - **v0.6:** Mengintegrasikan Aethermoor Unbound: 20 region, enam kerajaan dapat dijelajahi sejak spawn, recommended danger levels, sequence breaking, death/Memory Echo, story triggers, boss discovery, fast travel, mount, dan enam companion opsional.
+
+
+## Update kanonis — 2026-12-06
+
+Bagian Honor dan ending di atas menggantikan ending lama berbasis Moral Compass, sin dominan, pilihan Restore/Seal, item khusus, dan persyaratan companion. Tabel koleksi Seven Keys, Song of the Seven, dan Diary of the First Fracture berada di ITEM_SYSTEM_DESIGN.md. Asal-usul MC masih menunggu pilihan pemain; opsi dan rekomendasi tercatat di DESIGN_REVIEW.md.
