@@ -81,7 +81,7 @@ src/data/validate.js validates entity shape and supplied catalog cross-reference
 
 ### D-020 — Honor determines ending class
 **Status:** Approved by player (2026-12-06)  
-Honor 0–100 menentukan Bad (0–40), Neutral (41–60), atau Good (61–100). Companion count bukan syarat ending. Nilai per aksi/misi, skor awal, dan aturan encounter berulang ditetapkan bersama konten. Honor menggantikan Moral Compass untuk ending; Sin Alignment tetap berbeda.
+Honor 0–100 menentukan Bad (0–40), Neutral (41–60), atau Good (61–100). Companion count bukan syarat ending. Nilai per aksi/misi, skor awal, dan aturan encounter berulang ditetapkan bersama konten. Honor menggantikan Moral Compass sebagai tracker moral tindakan dan penentu ending; Sin Alignment tetap berbeda.
 
 ### D-021 — Local guardian keys reveal hidden boss rooms
 **Status:** Approved by player (2026-12-06)  
