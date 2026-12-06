@@ -238,3 +238,57 @@ Jalur cerita normal menyelesaikan enam kingdom story flags. World Building v1.0 
 - Enam companion dapat direkrut, tetapi active party slot belum ditetapkan.
 - Kedua hal tersebut harus diputuskan saat technical/party-system design.
 
+
+
+---
+
+## G. Resolusi dan arahan pemain — 2026-12-06
+
+Arahan di bagian ini menggantikan status lama pada C-01, C-02, C-05, C-06, C-17, C-18, C-19, dan C-21 jika isinya berbeda. Keputusan ini menjadi acuan sinkronisasi GDD, World Building, Item System, Weapon & Loot Design, dan roadmap.
+
+### Diputuskan
+
+- **C-01 — Ending/Honor:** selesai. Honor 0–100 menentukan Bad (0–40), Neutral (41–60), atau Good (61–100). Tidak ada batas companion, Moral Compass, Sin Dominance, atau syarat item sebagai prasyarat kelas ending. Nilai misi/aksi dan cara mencegah farming ditetapkan saat detail quest/encounter dibuat.
+- **C-02 — Tujuh penjaga baru:** istilah dan peran pemain sebagai salah satu penjaga dihapus. Ending menjelaskan keadaan dunia, bukan gelar MC.
+- **C-05 — Seven Keys:** koleksi tujuh kunci bertema tujuh sin; enam kunci ditempatkan di enam kerajaan dan kunci ketujuh di wilayah Great Fracture. Kunci membuka ruang lore/treasure opsional, bukan region, arena boss, atau ending.
+- **C-06 — Diary dan Song:** dua koleksi terpisah. Diary memiliki tujuh halaman: satu di Whispering Woods dan satu di tiap kerajaan; isinya petunjuk asal-usul MC. Song of the Seven juga tujuh halaman, terkait tujuh sin; 7/7 membuka lore/dialogue dan tetap dapat dipakai sebagai syarat reward Warden. Song tidak menentukan kelas ending.
+- **C-17 — The Devourer:** satu karakter dengan satu identitas/ID boss. Draft cerita: encounter awal di Nosferatum memberi Event Horizon (SS); Devourer lolos ke The Scar, lalu encounter akhir setelah empat L weapon lain memberi The Paradox. Ini dua pertemuan dengan satu karakter, bukan dua boss bernama sama. Guardian/key untuk setiap ruang encounter ditentukan pada desain encounter.
+- **C-18 — Draven no-hit:** syarat tersebut tidak membuka ruangan Warden. Akses ruang Warden memakai guardian key lokal. Draven no-hit dan syarat lain yang masih sesuai tetap menjadi syarat reward Eden's End pada draft sumber; encounter Draven yang dimaksud dan penanganan Warden yang dikalahkan sebelum syarat lengkap masih harus diputuskan.
+- **C-19 — Boss dan reward:** region selalu terbuka. Ruang boss tertentu dapat ditemukan setelah guardian lokal dikalahkan dan kuncinya diperoleh; guardian dapat ditantang kapan pun. Reward yang belum memenuhi syarat tidak boleh hilang permanen.
+- **C-21 — Skala dan party:** scope produksi dipersempit ke Act 1 playable terlebih dahulu. Target 15.000 km² dan durasi puluhan/ratusan jam bukan scope build awal. Enam companion tetap dapat direkrut; active party slot masih terbuka.
+
+### Tabel kanonis koleksi
+
+| Koleksi | Jumlah dan hubungan | Lokasi/penempatan | Fungsi |
+|---|---|---|---|
+| Seven Keys | 7, satu per Sin | Pride–Sylvaen'thal; Greed–Khazad-Dûm; Lust–Nosferatum; Sloth–Grob'thak; Wrath–Drakemoor; Envy–Umbra-Vale; Gluttony–The Scar | Membuka ruang lore/treasure opsional. Tidak membuka region, boss room, atau ending. |
+| Song of the Seven | 7 halaman, satu per Sin | Pride–perpustakaan Elf; Greed–vault Dwarf; Lust–boudoir Vampire; Sloth–rawa Goblin; Wrath–volcano Dragon; Envy–altar Dark Elf; Gluttony–Void feast/The Scar | Mengungkap lore/dialogue sin; 7/7 tetap menjadi syarat reward Warden, bukan syarat ending. |
+| Diary of the First Fracture | 7 halaman | Satu di Whispering Woods dan satu di tiap enam kerajaan; titik spesifik ditentukan saat desain Act 1–kerajaan | Petunjuk asal-usul MC. Tidak digabung dengan Song dan tidak mengunci kelas ending. |
+
+Nama tempat/objek persis untuk Seven Keys dan lokasi mikro halaman Diary belum dikunci. Kunci koleksi (Seven Keys) berbeda dari kunci fisik yang dijatuhkan guardian untuk membuka ruang boss.
+
+### Konflik dan keputusan yang masih terbuka
+
+1. Pilihan asal-usul MC dari tiga proposal di bawah; belum ada yang menjadi canon.
+2. Skor Honor awal (rekomendasi 50), nilai per aksi/quest, penalti, dan pengamanan pengulangan encounter.
+3. Aturan reward/rematch bila Warden kalah sebelum syarat Eden's End lengkap.
+4. Apakah pertarungan akhir Devourer di The Scar memerlukan keempat L weapon untuk dimulai atau hanya untuk memperoleh The Paradox; jangan membuat soft-lock.
+5. Daftar guardian/kunci lokal untuk boss mana saja di luar Warden dan Devourer yang memiliki konflik akses serupa.
+6. Active companion party slots.
+7. Pemilik wilayah Forest of Whispers/Whispering Woods.
+8. Jumlah dan bobot quest/encounter Act 1 serta ukuran area produksi.
+9. Rekomendasi: hapus Moral Compass dan gunakan Honor untuk tindakan moral, sementara Sin Alignment tetap terpisah.
+
+### Opsi asal-usul MC untuk dipilih pemain
+
+| Opsi | Asal-usul | Kelebihan | Risiko/konsekuensi cerita |
+|---|---|---|---|
+| A — Fragmen lintas dunia (**rekomendasi**) | MC benar-benar lahir dan hidup di Bumi. Saat Great Fracture, kesadaran Aethermoor mengirim satu pecahan ke dunia lain dan pecahan itu melekat pada jiwa MC; tujuh Sin adalah bentuk/fragmen yang ikut terbawa. | Mempertahankan MC sebagai manusia Bumi dan membuat reveal Aethermoor tetap masuk akal tanpa membatalkan masa lalu MC. | Perlu menjelaskan mengapa pecahan memilih/menemukan MC dan apa yang terjadi pada kesadaran asal. |
+| B — Anak Aethermoor yang terdampar | MC berasal dari Aethermoor, dikirim ke Bumi saat kecil oleh peristiwa Fracture, lalu kembali tanpa ingatan. | Hubungan asal-usul dengan dunia sangat langsung; reveal mudah ditanam lewat memori. | Mengubah konsep “manusia biasa dari Bumi”; perlu menjelaskan keluarga, hidup, dan ingatan Bumi MC. |
+| C — Gema yang menjadi manusia | Aethermoor menciptakan gema/jiwa manusia di Bumi sebagai mekanisme pertahanan; MC adalah individu nyata dengan hidup dan memori sendiri, tetapi asal ontologisnya terkait dunia. | Paling kosmik dan memberi tema kuat soal identitas serta kehendak bebas. | Berisiko membuat MC terasa sebagai alat takdir, bukan orang yang memilih; aturan penciptaan gema perlu dibangun. |
+
+Rekomendasi saya **A**: ia paling sedikit mengubah fondasi yang sudah tertulis, tetapi tetap memberi ruang bagi MC untuk memilih siapa dirinya. Pilihan ini belum dikunci sampai pemain memilih.
+
+### Scope produksi Act 1
+
+Act 1 adalah target game pertama yang lengkap dan dapat dimainkan. Tahap detail, dependency, dan acceptance criteria tercatat di DEVELOPMENT_ROADMAP.md. Tidak mulai membangun semua 20 region atau seluruh sistem endgame sebelum slice ini terasa utuh.
