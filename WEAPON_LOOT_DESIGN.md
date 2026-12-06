@@ -244,7 +244,7 @@ L ≠ auto-god-mode.
    Active: Godslayer — one-shot non-boss / 1000 dmg boss (60s CD)
    Transform: Godslayer Mode — atk spd x3 (30s, once per run)
    CURSE: HP max -20%, companions can't heal you
-   Unlock path: Defeat Draven without being hit + Moral Compass within ±10 + required companion survival condition + "Song of the Seven" 7/7 + "Troll Riddle Key" + all Elf treasure.
+   Unlock path: Defeat Draven without being hit + Honor 41–60 (neutral band) + required companion survival condition + "Song of the Seven" 7/7 + "Troll Riddle Key" + all Elf treasure.
    First-L reward: Defeat THE WARDEN OF EDEN; reward guaranteed.
 
 ─── BLUNT (1) ───
@@ -466,7 +466,7 @@ Aturan P1 dan P2 yang telah disetujui:
 1. THE WARDEN OF EDEN adalah pengecualian untuk aturan first-L weapon.
 2. Jalur membuka THE WARDEN OF EDEN mempertahankan syarat yang tertulis pada konsep sumber:
    - Defeat Draven without being hit.
-   - Moral Compass berada dalam rentang ±10.
+   - Honor berada dalam rentang Neutral, 41–60.
    - Companion survival condition terpenuhi.
    - "Song of the Seven" lengkap 7/7.
    - Memiliki "Troll Riddle Key".
