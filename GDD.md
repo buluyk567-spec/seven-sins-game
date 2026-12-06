@@ -663,6 +663,7 @@ Fitur tersebut dapat dipertimbangkan setelah fondasi dan vertical slice stabil.
 6. Titik lokasi mikro Seven Keys dan halaman Diary; fungsi kanonisnya sudah dipisahkan di ITEM_SYSTEM_DESIGN.md.
 7. Status geografis/politik Forest of Whispers.
 8. Nilai rank Sylvan Whisper dan Fang of Nothing, serta target konten Act 1 yang sudah dicatat di Design Review.
+9. Dash masih kontrol uji sementara; putuskan apakah menjadi kemampuan kanonis sebelum tuning input.
 
 Ending kini ditentukan Honor: 0–40 Bad, 41–60 Neutral, 61–100 Good; tidak ada syarat companion, moral compass terpisah, atau dominasi Sin.
 
