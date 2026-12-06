@@ -482,3 +482,26 @@ Urutan pekerjaan setelah dokumen ini disepakati:
 - **v0.4:** Menambahkan integrasi spesifikasi weapon/loot v3.0 ke M9, termasuk roster SS/SSS/L, THE FIVE, curse, drop source, dan progression testing.
 - **v0.5:** Mengunci jalur first-L, The Paradox sebagai L weapon kelima, tiga lapisan loot, mapping lokasi boss yang disetujui, dan guardrails efek weapon ekstrem.
 - **v0.6:** Menambahkan Aethermoor Unbound v1.0 ke M6, M8, M10: 20 region, open access, danger feedback, death/Memory Echo, story triggers non-gating, boss sequence breaks, waypoint, mount, dan companion roster.
+
+
+---
+
+## 8. Revised release scope — Act 1 playable first (2026-12-06)
+
+20 region, 15.000 km², dan target puluhan/ratusan jam adalah visi jangka panjang, bukan target build pertama. Build awal harus berupa satu Act 1 yang selesai dan dapat dimainkan. Jangan memperluas dunia sebelum slice ini tervalidasi.
+
+### Tahapan produksi Act 1
+
+| Tahap | Hasil | Area kerja |
+|---|---|---|
+| A0 — Narrative & scope lock | Premis, beat cerita, quest utama, aturan Honor, peta area, daftar aset, dan keputusan terbuka tercatat | Pemain memilih asal MC; kunci area playable, daftar quest, skor awal/bobot Honor, dan boss gates Act 1 |
+| A1 — Visual foundation | Scene pixel-art konsisten dan terbaca | Pilih engine melalui evaluasi; tile/palette, skala sprite, parallax, kamera, UI minimal, lisensi aset |
+| A2 — Player & traversal | Gerak dan interaksi dapat dimainkan | Player state, input, collision, camera, animasi, traversal, damage |
+| A3 — Forest world | Area Act 1 tersambung dan persisten | Whispering Glade, hutan/desa, gua, tile layers, checkpoint, guardian/key ruang boss |
+| A4 — NPC & quests | Quest Act 1 dapat dimainkan dan disimpan | Dialog, NPC, rescue/heal/defend actions, Honor events, journal, story flags |
+| A5 — Combat & enemies | Encounter biasa, guardian, dan boss pembuka berfungsi | AI, weapon, hitbox, health, status, telegraph, phase, drops |
+| A6 — Items & progression | Eksplorasi memberi resource dan progres | Inventory, consumables, materials, chest, equipment, loot, crafting sederhana bila diperlukan |
+| A7 — Narrative integration | Act 1 punya pembukaan, pilihan, reveal, dan penutup | Cutscene/dialogue, Aria/karakter yang tampil, lore, save/load; kelas ending diputuskan saat akhir campaign |
+| A8 — Playable slice polish | Act 1 dapat ditamatkan ulang tanpa blocker yang diketahui | Audio/VFX, menus, accessibility, asset audit, performance, regression, final playthrough |
+
+Setiap tahap memiliki acceptance criteria sendiri dan dimulai setelah dependensinya jelas. Sebelum A0 selesai, jangan menulis quest/ending ke runtime. Bobot Honor harus menjaga skor di rentang 0–100 dan mencegah farming dari encounter berulang.
