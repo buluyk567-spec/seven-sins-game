@@ -244,7 +244,7 @@ L ≠ auto-god-mode.
    Active: Godslayer — one-shot non-boss / 1000 dmg boss (60s CD)
    Transform: Godslayer Mode — atk spd x3 (30s, once per run)
    CURSE: HP max -20%, companions can't heal you
-   Room access: Defeat the local Eden Threshold Guardian and take its key. Reward eligibility: Draven no-hit in the early Crossroads confrontation + Honor 41–60 (the agreed replacement for Moral Compass ±10) and remaining story/reward conditions set in the quest. These conditions do not hide the Warden's room; early victory does not forfeit eligibility.
+   Room access: Defeat the local Eden Threshold Guardian and take its key. Reward eligibility: Draven no-hit in the early Crossroads confrontation + Honor 41–60 (the agreed replacement for Moral Compass ±10). The source draft additionally lists companion survival, Song of the Seven 7/7, Troll Riddle Key, and all Elf treasure; their exact scope still needs review. None of these conditions hide the Warden's room; early victory does not forfeit eligibility.
    First-L reward: Defeat THE WARDEN OF EDEN; reward guaranteed.
 
 ─── BLUNT (1) ───
@@ -422,7 +422,7 @@ Additional universal L curse:
 ─── L DROP TABLE (5 weapons) ───
 | Boss | Weapon | Reward condition |
 |------|--------|--------------|
-| Warden of Eden | Eden's End | Early Draven no-hit + Honor 41–60 + quest reward conditions; guardian/key only opens room |
+| Warden of Eden | Eden's End | Early Draven no-hit + Honor 41–60 + source-draft conditions (companion survival, Song 7/7, Troll Key, Elf treasure; review scope); guardian/key only opens room |
 | The Titan | Titan's Last Word | TITAN'S FIST equipped + defeat Titan |
 | The Unmoved | Spear of Destiny | LONGINUS equipped + defeat Unmoved |
 | The Nameless | Codex of Genesis | CODEX OF THE VOID equipped + defeat Nameless |
