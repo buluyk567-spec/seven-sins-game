@@ -123,7 +123,7 @@ Prompt awal meminta minimum 30 dialog node, 15 choice, dan 6 combat encounter un
 
 - Warden of Eden adalah first-L exception.
 - Ruang Warden ditemukan setelah guardian lokal dikalahkan dan kunci diperoleh. Tidak ada level/Act gate.
-- Draven no-hit merujuk pada konfrontasi awal di Crossroads; bersama Honor 41–60 (padanan Moral Compass ±10), ini menentukan kelayakan reward Eden's End, bukan akses ruang.
+- Draven no-hit merujuk pada konfrontasi awal di Crossroads; bersama Honor 41–60 (padanan Moral Compass ±10), ini menentukan kelayakan reward Eden's End, bukan akses ruang. Draft sumber juga menyebut companion survival, Song 7/7, Troll Riddle Key, dan all Elf treasure; makna/scope daftar ini perlu ditinjau sebelum quest dibuat.
 - Jika Warden dikalahkan sebelum syarat reward lengkap, reward tetap dapat diklaim setelah syarat lengkap atau lewat rematch.
 - Setelah Eden's End didapat, pemain dapat menghadapi Titan, Unmoved, dan Nameless dengan counter weapon masing-masing.
 - Rematch Devourer dapat dimulai sebelum empat L weapon lain terkumpul; kemenangan memberi The Paradox secara guaranteed.
@@ -179,8 +179,8 @@ Nilai damage, cooldown, dan interaksi spesifik tiap weapon tetap harus diuji dal
 Satu karakter/ID boss. Encounter pertama di katakomba Nosferatum dibuka melalui guardian lieutenant + key; kemenangan memberi Event Horizon dan Devourer melarikan diri ke The Scar. Rematch di ruang Scar dibuka guardian/key lokal dan dapat dimulai kapan saja setelah ditemukan. Kemenangan memberi The Paradox, sekalipun empat L weapon lain belum didapat.
 
 
-### C-18 — Draven no-hit untuk reward Warden (diselesaikan 2026-12-07)
-Draven no-hit merujuk pada konfrontasi awal di Crossroads. Ini hanya memengaruhi kelayakan reward Eden's End. Guardian/key lokal membuka ruang Warden; jika boss dikalahkan terlalu awal, reward dapat diklaim setelah syarat lengkap atau melalui rematch.
+### C-18 — Draven no-hit untuk reward Warden (akses diselesaikan 2026-12-07)
+Draven no-hit merujuk pada konfrontasi awal di Crossroads. Bersama Honor 41–60, ini memengaruhi kelayakan reward Eden's End. Draft sumber juga menyebut companion survival, Song 7/7, Troll Key, dan all Elf treasure. Makna dan kelayakan scope syarat tersebut masih perlu ditinjau sebelum quest Warden dikunci. Guardian/key lokal membuka ruang Warden; jika boss dikalahkan terlalu awal, reward dapat diklaim setelah syarat lengkap atau melalui rematch.
 
 
 ### C-19 — Akses boss melalui guardian/key lokal (diperbarui 2026-12-06)
@@ -252,7 +252,7 @@ Pemain memilih **A** pada 2026-12-07: MC lahir dan hidup di Bumi; fragmen kesada
 | Pokok | Keputusan kanonis |
 |---|---|
 | Ending | Honor mulai di 50; 0–40 Bad, 41–60 Neutral, 61–100 Good. Tidak ada batas minimal companion. Nilai aksi/quest dan anti-farming dirancang bersama konten. |
-| Warden | Ruang ditemukan setelah guardian setempat dikalahkan dan key diambil. Draven no-hit pada konfrontasi awal dan Honor 41–60 menentukan kelayakan reward, bukan akses. Reward yang tertunda tidak hilang permanen. |
+| Warden | Guardian/key membuka ruang. Draven no-hit awal + Honor 41–60 memengaruhi reward, bukan akses. Draft sumber juga menyebut companion survival, Song 7/7, Troll Key, dan all Elf treasure; detailnya masih perlu ditinjau. Reward tertunda tidak hilang permanen. |
 | Boss | Pemain boleh menantang tanpa syarat weapon rank. Rank memberi soft damage scaling; rank rendah tetap dapat melukai boss melalui rencana/weak point yang sesuai. |
 | Devourer | Satu karakter: pertemuan Nosferatum memberi Event Horizon; rematch The Scar memberi The Paradox. Setiap ruang punya guardian/key; rematch tidak menunggu empat L weapon lain. |
 | Dunia | Peta 2D side-view dibagi menjadi scene/area lokal yang dimuat saat dimasuki; simpan state dan unload area jauh. Perjalanan antarlokasi memakai transisi/loading. |
