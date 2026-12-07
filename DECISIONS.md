@@ -105,7 +105,7 @@ Pemain dapat menemukan boss tanpa weapon-rank requirement. Guardian/anak buah me
 
 ### D-026 — Warden reward condition
 **Status:** Approved by player (2026-12-07)
-Warden no-hit trial mengacu pada konfrontasi awal Draven di Crossroads. Hasilnya dan Honor neutral (41–60, padanan moral ±10) memengaruhi reward Eden's End, bukan akses ruang. Reward tidak boleh hilang permanen bila Warden dikalahkan lebih awal.
+Warden no-hit trial mengacu pada konfrontasi awal Draven di Crossroads. Hasilnya dan Honor neutral (41–60, padanan moral ±10) memengaruhi reward Eden's End, bukan akses ruang. Daftar sumber lama juga menyebut companion survival, Song of the Seven 7/7, Troll Riddle Key, dan seluruh Elf treasure sebagai syarat reward; daftar itu perlu ditinjau untuk scope dan maksud persisnya. Reward tidak boleh hilang permanen bila Warden dikalahkan lebih awal. Tidak ada jumlah companion minimum untuk ending.
 
 ### D-027 — The Devourer rematch
 **Status:** Approved by player (2026-12-07)
