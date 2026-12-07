@@ -124,6 +124,10 @@
 - [ ] Evaluasi engine/rendering sebelum scene produksi (D-006).
 - [ ] Implementasikan Act 1 sesuai tahap A1–A8 setelah A0 terkunci.
 - [ ] Selaraskan schema/validator yang masih memuat field Moral Compass menjadi Honor 0–100 sebelum ending logic dibuat.
+- [x] Catat asal MC A, Honor awal 50, band ending, akses guardian/key, dan aturan tantangan boss tanpa rank gate.
+- [x] Perbarui alur The Devourer: satu karakter, Nosferatum → The Scar, rematch tidak menunggu empat L weapon.
+- [x] Tentukan usulan loading scene/area lokal untuk dunia side-view dan scope kompak Act 1.
 - [ ] Tetapkan guardian dan kunci bagi boss Act 1; jangan membuat region gate.
 
 Target 20 region/endgame tetap visi masa depan. Visual runtime sekarang adalah eksperimen dan bukan patokan desain final.
+

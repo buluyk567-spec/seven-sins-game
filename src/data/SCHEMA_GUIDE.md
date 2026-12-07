@@ -18,7 +18,7 @@ Definitions and owned instances are separate. For example, `WeaponDefinition` is
 
 ### Character and progression
 - `SinDefinition` — ID, name, aura color, skill name, and gameplay identity.
-- `PlayerState` — level, experience, HP/MP current and maximum, optional hunger, currency balances, seven separate Sin Alignment values, active Sin ID, Moral Compass, location, and inventory.
+- `PlayerState` — level, experience, HP/MP current and maximum, optional hunger, currency balances, seven separate Sin Alignment values, active Sin ID, Honor (design target: integer 0–100, starts at 50), location, and inventory. Current schema code still uses the legacy Moral Compass field and must be migrated before implementing ending logic.
 - `CompanionDefinition` — identity, race/role, home location, recruitment quest, and ability/dialog references.
 - `CompanionState` — recruitment, active flag, disposition, and personal quest status.
 - `NPCDefinition` and `NPCState` — static placement/dialog/quest links versus mutable disposition/flags.
@@ -121,6 +121,7 @@ Contracts were derived from:
 When a field or behavior is not supported by these sources, it remains optional, generic, or explicitly unresolved rather than being guessed.
 
 
-## 7. Pending Honor schema alignment — 2026-12-06
+## 7. Pending Honor schema alignment — 2026-12-07
 
-Arahan desain mengganti Moral Compass sebagai penentu ending dengan Honor integer 0–100. Schema dan validator saat ini masih memakai field Moral Compass; belum diubah. Setelah narrative lock dan sebelum ending runtime dibuat, perbarui PlayerState, EndingDefinition requirements, validator, tests, save migration/versioning, dan referensi konten. Sin Alignment tetap tracker per-Sin yang berbeda. Jumlah companion tidak boleh menjadi syarat ending.
+Arahan desain mengganti Moral Compass sebagai penentu ending dengan Honor integer 0–100 yang dimulai pada 50. Ending: 0–40 Bad, 41–60 Neutral, 61–100 Good. Schema dan validator saat ini masih memakai field Moral Compass; belum diubah. Sebelum ending runtime dibuat, perbarui PlayerState, ending requirements, validator, save migration/versioning, dan referensi konten. Sin Alignment tetap terpisah. Jumlah companion bukan syarat ending.
+

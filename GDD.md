@@ -15,7 +15,7 @@
 
 **Seven Sins: The Fractured Soul** adalah game 2D pixel-art dark fantasy yang menggabungkan kebebasan sandbox ala game mining/building dengan petualangan Action RPG yang memiliki cerita utama, pilihan moral, companion, pertarungan, loot, dan progression.
 
-Pemain menjelajahi Aethermoor, sebuah dunia yang terkoyak oleh bencana kosmik bernama **The Great Fracture**. Protagonis adalah manusia dari Bumi yang jiwanya terbelah menjadi tujuh kepribadian berdasarkan Seven Deadly Sins. Setiap kepribadian menawarkan kekuatan, suara batin, pilihan dialog, dan konsekuensi gameplay yang berbeda.
+Pemain menjelajahi Aethermoor, sebuah dunia yang terkoyak oleh bencana kosmik bernama **The Great Fracture**. Protagonis adalah manusia dari Bumi yang menerima fragmen kesadaran Aethermoor; fragmen itu termanifestasi sebagai tujuh suara/Sin dengan kekuatan, pilihan dialog, dan konsekuensi gameplay yang berbeda.
 
 ### Pilar desain
 
@@ -160,7 +160,7 @@ Daftar 20 region, recommended level, peta/rute, danger zones, death system, stor
 
 ### Protagonis — The Fractured
 
-MC adalah manusia biasa dari Bumi yang tiba di Aethermoor bersama empat manusia terpilih lainnya. Jiwanya terbagi menjadi tujuh kepribadian yang mewakili Seven Deadly Sins.
+MC lahir dan tumbuh sebagai manusia di Bumi. Saat Great Fracture membuka jalur ke Aethermoor, ia tertarik ke dunia itu bersama empat manusia lain; dalam lintasan tersebut, satu fragmen kesadaran Aethermoor melekat pada jiwanya dan memunculkan tujuh suara/Sin. Hidup dan kehendak bebas MC di Bumi tetap nyata.
 
 Sifat inti MC yang sebenarnya adalah **berwibawa dan bijaksana**. Ia berperan sebagai penyeimbang tujuh suara tersebut.
 
@@ -200,8 +200,8 @@ Tujuh kepribadian harus memiliki:
 
 **Honor**
 - Satu skor moral tindakan pemain dengan rentang 0–100; digunakan untuk menentukan ending.
-- Honor dan Sin Alignment adalah sistem berbeda. Sistem Honor lama dihapus agar tidak ada dua tracker moral yang bertumpuk.
-- Bobot misi/aksi dan pencegahan farming ditetapkan saat quest serta encounter Act 1 dirancang. Skor awal 50 adalah usulan, belum disetujui.
+- Honor dan Sin Alignment adalah sistem berbeda. Honor menggantikan Moral Compass.
+- Skor awal Honor adalah **50**. Nilai per aksi/quest dan pencegahan farming ditetapkan saat konten Act 1 dirancang.
 
 
 ## 6. Cerita Utama dan Karakter Terpilih
@@ -209,6 +209,8 @@ Tujuh kepribadian harus memiliki:
 ### Premis
 
 MC tiba di Aethermoor bersama empat manusia lain. Kelimanya memperoleh anugerah khusus dan pada awalnya diharapkan membantu menyelamatkan dunia. Namun, tujuan mereka tidak sama: ada yang ingin menyelamatkan, membersihkan, mengeksploitasi, atau menaklukkan Aethermoor.
+
+**Asal-usul MC (pilihan A):** MC benar-benar lahir dan menjalani hidup di Bumi. Saat lonjakan Great Fracture membuka lintasan ke Aethermoor, fragmen kesadaran dunia melekat pada jiwanya dan menjadi sumber tujuh suara/Sin. MC bukan reinkarnasi ataupun tubuh buatan. Fragmen ini menjelaskan keterhubungannya dengan Aethermoor, tetapi tidak menghapus masa lalu dan kehendak bebasnya. Great Fracture menarik MC ke Aethermoor bersama empat manusia lain; alasan mereka dipilih menjadi benih investigasi Act 1.
 
 ### Lima manusia terpilih
 
@@ -248,7 +250,7 @@ MC tiba di Aethermoor bersama empat manusia lain. Kelimanya memperoleh anugerah 
 - Jika Draven dikalahkan sebelum setup cerita normal, permainan dapat melewati sebagian beat naratif dan menghasilkan penyelesaian yang lebih singkat/berbeda. Ini adalah konsekuensi sequence break, bukan soft-lock.
 - Jalur campaign penuh menyelesaikan enam kingdom story flags sebelum resolusi penuh Act 3.
 - Final battle/final choice dipengaruhi alignment, keputusan cerita, hubungan companion, kondisi kerajaan, dan hasil perjalanan pemain.
-- Reveal utama tetap dipertahankan: MC sebenarnya adalah kesadaran asli Aethermoor yang terpecah; menyelamatkan dunia berkaitan dengan menyatukan kembali kesadaran tersebut.
+- Reveal utama: fragmen yang melekat pada MC adalah bagian dari kesadaran Aethermoor yang retak. Ia bukan seluruh kesadaran dunia dan bukan reinkarnasinya; keputusan akhir MC menentukan bagaimana fragmen itu dipakai untuk menghadapi Great Fracture.
 
 
 
@@ -264,7 +266,7 @@ Pada resolusi akhir cerita, Honor menentukan satu ending. Tidak ada syarat minim
 
 Ending menggambarkan keadaan dunia dan orang-orangnya; gelar “tujuh penjaga baru” dan posisi MC sebagai penyelamat/penjaga dihapus. Adegan epilog dapat berbeda berdasarkan pilihan, companion, dan quest, tetapi tidak mengubah kelas ending yang ditetapkan Honor.
 
-Honor dibatasi pada 0–100. Aksi seperti menyelamatkan kota, merawat penduduk terluka, dan membantu desa memberi Honor sesuai skala dampak. Nilai per quest/aksi, encounter berulang, penalti, dan skor awal belum dikunci; usulan skor awal adalah 50 agar pemain memulai di rentang Neutral.
+Honor dibatasi pada 0–100 dan dimulai dari **50**. Menyelamatkan kota, merawat penduduk terluka, dan membantu desa dapat memberi Honor sebanding dengan dampak dan usaha. Nilai tiap aksi/quest ditentukan bersama detail konten; encounter yang dapat diulang tidak boleh menjadi sumber farming Honor.
 
 
 ## 7. Companion System
@@ -357,11 +359,11 @@ Setiap keluarga musuh dapat memiliki pola berbeda. Boss membutuhkan telegraph se
 ### THE FIVE dan progression L weapon
 
 L weapon memiliki jalur progression yang tidak boleh circular:
-1. THE WARDEN OF EDEN adalah pengecualian first-L boss. Aksesnya mempertahankan prerequisite sumber: Draven no-hit, Honor ±10, companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan all Elf treasure.
-2. Warden memberikan EDEN'S END secara guaranteed.
-3. Setelah EDEN'S END dimiliki, pemain dapat menantang THE TITAN, THE UNMOVED, dan THE NAMELESS dengan counter weapon yang disyaratkan masing-masing.
-4. THE DEVOURER menjadi encounter terakhir untuk memperoleh THE PARADOX dan membutuhkan empat L weapon lainnya.
-5. Dengan demikian, lima boss THE FIVE memberikan lima L weapon; urutan tiga boss tengah dapat fleksibel sesuai syarat masing-masing.
+1. Akses ruang Warden hanya memerlukan guardian setempat dikalahkan dan kunci ruang didapatkan. Syarat cerita/reward tidak menghalangi pemain menemukan atau menantang boss.
+2. Eden's End adalah reward guaranteed setelah syarat reward yang disepakati terpenuhi. Draven no-hit merujuk pada konfrontasi awal Draven di Crossroads; hasilnya mengaktifkan kelayakan reward, bukan membuka ruang Warden. Jika Warden sudah kalah, reward tetap dapat diklaim kemudian atau melalui rematch.
+3. Pemain dapat menantang boss tanpa syarat weapon rank. Pattern, telegraph, arena, dan rencana pemain menjadi inti kemenangan. Senjata rank rendah boleh menghasilkan damage lebih kecil terhadap pertahanan boss Act akhir, tetapi tidak pernah menjadi imunity/damage nol hanya karena rank.
+4. The Devourer adalah satu karakter yang ditemui di Nosferatum lalu kembali di The Scar. Ruang encounter masing-masing dibuka oleh guardian/kunci lokal. Rematch dapat dimulai dan dimenangkan sebelum empat L weapon lain terkumpul; kemenangan memberi The Paradox secara guaranteed.
+5. Lima boss THE FIVE memberikan lima L weapon; urutan tiga boss tengah dan rematch Devourer fleksibel. Weapon rank memengaruhi efektivitas damage, bukan hak untuk menantang boss.
 
 ### Guardrails untuk efek senjata ekstrem
 
@@ -659,13 +661,13 @@ Fitur tersebut dapat dipertimbangkan setelah fondasi dan vertical slice stabil.
 2. Beat sheet dan urutan Act 1 serta identitas plot agent Fracture.
 3. Penanganan reward/rematch bila Warden dikalahkan sebelum syarat Eden's End lengkap.
 4. Daftar guardian/key bagi boss Act 1 dan boss lain yang membutuhkan ruang terkunci.
-5. Apakah rematch akhir Devourer dapat dimulai sebelum empat L weapon terkumpul.
+5. Detail beat dan akses Act 1, termasuk guardian/key yang benar-benar muncul di slice.
 6. Titik lokasi mikro Seven Keys dan halaman Diary; fungsi kanonisnya sudah dipisahkan di ITEM_SYSTEM_DESIGN.md.
 7. Status geografis/politik Forest of Whispers.
 8. Nilai rank Sylvan Whisper dan Fang of Nothing, serta target konten Act 1 yang sudah dicatat di Design Review.
 9. Dash masih kontrol uji sementara; putuskan apakah menjadi kemampuan kanonis sebelum tuning input.
 
-Ending kini ditentukan Honor: 0–40 Bad, 41–60 Neutral, 61–100 Good; tidak ada syarat companion, moral compass terpisah, atau dominasi Sin.
+Ending kini ditentukan Honor: 0–40 Bad, 41–60 Neutral, 61–100 Good; tidak ada syarat companion, Moral Compass terpisah, atau dominasi Sin.
 
 
 ## 16. Prinsip Pengembangan
@@ -691,4 +693,5 @@ Ending kini ditentukan Honor: 0–40 Bad, 41–60 Neutral, 61–100 Good; tidak 
 
 ## Update kanonis — 2026-12-06
 
-Bagian Honor dan ending di atas menggantikan ending lama berbasis Moral Compass, sin dominan, pilihan Restore/Seal, item khusus, dan persyaratan companion. Tabel koleksi Seven Keys, Song of the Seven, dan Diary of the First Fracture berada di ITEM_SYSTEM_DESIGN.md. Asal-usul MC masih menunggu pilihan pemain; opsi dan rekomendasi tercatat di DESIGN_REVIEW.md.
+Bagian Honor dan ending di atas menggantikan ending lama berbasis Moral Compass, sin dominan, pilihan Restore/Seal, item khusus, dan persyaratan companion. Tabel koleksi Seven Keys, Song of the Seven, dan Diary of the First Fracture berada di ITEM_SYSTEM_DESIGN.md. Asal-usul MC A dipilih: lihat canon di atas dan DECISIONS.md.
+

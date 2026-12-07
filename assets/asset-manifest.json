@@ -1,6 +1,6 @@
 {
   "manifestVersion": 1,
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-07",
   "assets": [
     {
       "id": "tbbk-hero-swordsman",
@@ -47,6 +47,37 @@
         "height": 64
       },
       "notes": "Temporary placeholder only. Do not use this appearance as final protagonist canon."
+    },
+    {
+      "id": "forest-tileset-thekingphoenix",
+      "category": "environment-tileset",
+      "role": "temporary Act 1 forest visual prototype",
+      "status": "integrated-prototype",
+      "canonicalArtDirection": false,
+      "source": {
+        "author": "thekingphoenix",
+        "title": "Tileset Platform Forest",
+        "url": "https://opengameart.org/content/tileset-platform-forest",
+        "directFile": "https://opengameart.org/sites/default/files/tileset1_1.png"
+      },
+      "license": {
+        "id": "CC0-1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false,
+        "commercialUse": true,
+        "modificationAllowed": true
+      },
+      "files": [
+        "tilesets/forest-pixel-thekingphoenix/tileset1.png"
+      ],
+      "technicalChecks": {
+        "dimensions": "576x320",
+        "format": "PNG RGBA",
+        "sourceGrid": "32x32",
+        "nativeScaleVisualInspection": "pending"
+      },
+      "notes": "Temporary visual exploration only. Do not treat the style or palette as final protagonist/world art canon."
     }
   ]
 }
+

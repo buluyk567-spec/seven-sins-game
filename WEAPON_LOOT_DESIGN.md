@@ -191,7 +191,7 @@ DISTRIBUSI RANK (updated):
    DMG: 88 | Arrow creates mini black hole (pull enemies)
    Active: Singularity — massive pull + 200 AoE (60s CD)
    Unique: Arrow can't be blocked or reflected
-   Source: The Devourer (first encounter, Nosferatum Underworld; one character with a later rematch in The Scar)
+   Source: The Devourer (first encounter in Nosferatum catacombs; one character with a later rematch in The Scar)
 
 6. JUDGEMENT DAY (Cannon)
    DMG: 95 | Massive AoE, 1 shot per 8s
@@ -233,7 +233,7 @@ DISTRIBUSI RANK (updated):
 
 ⚠️ BALANCE NOTE:
 Masing-masing L weapon punya CURSE berat. Ada 5 L-Tier Boss bernama THE FIVE.
-THE WARDEN OF EDEN menjadi pengecualian untuk first-L weapon; empat boss lainnya ditantang setelah pemain memperoleh EDEN'S END. THE DEVOURER menjadi gate terakhir untuk THE PARADOX.
+Warden of Eden adalah jalur L awal yang disarankan. Tidak ada senjata/rank prerequisite untuk menantang boss. The Devourer dapat ditemukan kembali kapan saja sesudah guardian/key ruang The Scar dibuka.
 L ≠ auto-god-mode.
 
 ─── BLADE (1) ───
@@ -244,7 +244,7 @@ L ≠ auto-god-mode.
    Active: Godslayer — one-shot non-boss / 1000 dmg boss (60s CD)
    Transform: Godslayer Mode — atk spd x3 (30s, once per run)
    CURSE: HP max -20%, companions can't heal you
-   Room access: Defeat the local Eden Threshold Guardian and take its key. Reward eligibility (draft): Defeat Draven without being hit + Honor 41–60 (proposed replacement for the former Moral Compass ±10; player confirmation pending) + required companion survival condition + "Song of the Seven" 7/7 + "Troll Riddle Key" + all Elf treasure. These conditions do not hide the Warden's room.
+   Room access: Defeat the local Eden Threshold Guardian and take its key. Reward eligibility: Draven no-hit in the early Crossroads confrontation + Honor 41–60 (the agreed replacement for Moral Compass ±10) and remaining story/reward conditions set in the quest. These conditions do not hide the Warden's room; early victory does not forfeit eligibility.
    First-L reward: Defeat THE WARDEN OF EDEN; reward guaranteed.
 
 ─── BLUNT (1) ───
@@ -288,7 +288,7 @@ L ≠ auto-god-mode.
    Active: Paradox — rewind time 5s (undo any mistake) (90s CD)
    Transform: Apotheosis — become anything (MC becomes boss-tier for 20s, once per run)
    CURSE: MC HP drain 2%/s, sin meter fluctuates wildly (random debuff every 10s)
-   Source: Defeat THE DEVOURER after obtaining the other four L weapons: EDEN'S END, TITAN'S LAST WORD, SPEAR OF DESTINY, and CODEX OF GENESIS.
+   Source: Win the Devourer rematch in The Scar. No other L weapon is required to enter, challenge, defeat, or receive this reward.
    Reward: THE PARADOX (guaranteed).
 
 ═══════════════════════════════════════
@@ -355,9 +355,10 @@ setara L-tier yang masing-masing counter 1 L weapon.
 
 ─── THE FIVE BALANCE ───
 - L weapon = power setara 1 dari THE FIVE
-- Player must own at least one L weapon before challenging the remaining four THE FIVE bosses; THE WARDEN OF EDEN is the only first-L exception.
-- THE WARDEN OF EDEN is the first-L exception and is unlocked through the Eden's End prerequisite path; after obtaining EDEN'S END, the other four THE FIVE encounters become eligible subject to their individual counter-weapon and area requirements.
-- THE DEVOURER is the final L-weapon gate and requires the other four L weapons before its encounter/reward can be completed. After THE FIVE, only DRAVEN FINAL FORM is stronger.
+- No boss in THE FIVE has a weapon-rank requirement to begin the fight. Local guardian/key may reveal a hidden room; counter weapons are tactical recommendations, not entry requirements.
+- Warden rewards remain claimable if the player wins before the reward conditions are complete.
+- The Devourer is a late story rematch but can be challenged before owning the other four L weapons; victory grants The Paradox.
+- Bosses test pattern reading, preparation, and player strategy. Lower-rank weapons may deal reduced damage to final-act defenses but never zero damage solely due to rank.
 - Draven Final Form = HP 100,000, DMG 600, setara 2x THE FIVE.
 
 ═══════════════════════════════════════
@@ -378,7 +379,7 @@ Additional universal L curse:
 - L weapon TIDAK bisa upgrade (fixed stats)
 - L weapon TIDAK bisa di-enchant
 - L weapon TIDAK bisa dipakai di arena PvP (kalau ada)
-- L weapon equipping = "Sin Meter" MC naik drastis (moral compass drift ke 0)
+- Equipping an L weapon does not directly change Honor. Sin Alignment or combat risk effects must be defined separately from the ending tracker.
 - Kalau MC mati dengan L equipped, weapon "hilang" 5 menit in-game (cooldown)
 
 ═══════════════════════════════════════
@@ -419,17 +420,19 @@ Additional universal L curse:
 | 7 Sin Essence + Void Forge | The First Sin | Craft |
 
 ─── L DROP TABLE (5 weapons) ───
-| Boss | Weapon | Prerequisite |
+| Boss | Weapon | Reward condition |
 |------|--------|--------------|
-| Warden of Eden | Eden's End | Draven no-hit + moral ±10 + companions + 7/7 Song + Troll Key |
+| Warden of Eden | Eden's End | Early Draven no-hit + Honor 41–60 + quest reward conditions; guardian/key only opens room |
 | The Titan | Titan's Last Word | TITAN'S FIST equipped + defeat Titan |
 | The Unmoved | Spear of Destiny | LONGINUS equipped + defeat Unmoved |
 | The Nameless | Codex of Genesis | CODEX OF THE VOID equipped + defeat Nameless |
-| The Devourer | The Paradox | All 4 L weapons + defeat Devourer |
+| The Devourer | The Paradox | Defeat Devourer rematch; no L weapon count prerequisite |
 
 ═══════════════════════════════════════
 🎯 BAGIAN 7 — PROGRESSION PATH (REALISTIS)
 ═══════════════════════════════════════
+
+Progression berikut adalah versi lama dan tidak mengunci akses boss berdasarkan rank/item. Tingkat tantangan ditentukan desain encounter.
 
 Progression yang diharapkan (1 playthrough):
 
@@ -446,15 +449,15 @@ ACT 3 (Void Throne):
 - Start Act 3: 2-3 SS weapon
 - Mid Act 3: 1 SSS weapon (side quest)
 - Late Act 3: 
-  * First L weapon: EDEN'S END from THE WARDEN OF EDEN after completing the Draven no-hit and related access prerequisites.
-  * Up to 4 additional L weapons from the remaining THE FIVE; THE PARADOX is the final reward after the other four L weapons are owned.
+  * First L weapon recommendation: EDEN'S END from THE WARDEN OF EDEN; Draven no-hit and Honor neutral-band conditions affect reward eligibility, while guardian/key opens the room.
+  * Up to 4 additional L weapons from the remaining THE FIVE; The Devourer rematch may be started and won early.
   * 3-5 SSS weapons (kalau rajin)
 
 Perfect run: 
 - All 5 L weapons
 - All 10 SSS weapons  
 - All 15 SS weapons
-- Ending: TRUE (dengan syarat moral & companion)
+- Ending: Good/Neutral/Bad berdasarkan Honor 0–100; tidak ada True Ending atau syarat jumlah companion.
 
 
 ═══════════════════════════════════════
@@ -463,35 +466,18 @@ Perfect run:
 
 Aturan P1 dan P2 yang telah disetujui:
 
-1. THE WARDEN OF EDEN adalah pengecualian untuk aturan first-L weapon.
-2. Jalur membuka THE WARDEN OF EDEN mempertahankan syarat yang tertulis pada konsep sumber:
-   - Defeat Draven without being hit.
-   - Honor berada dalam rentang Neutral, 41–60.
-   - Companion survival condition terpenuhi.
-   - "Song of the Seven" lengkap 7/7.
-   - Memiliki "Troll Riddle Key".
-   - Memenuhi syarat all Elf treasure yang tercantum pada lokasi Warden.
-3. Setelah Warden dikalahkan, EDEN'S END diberikan sebagai guaranteed first L weapon.
-4. Setelah memperoleh EDEN'S END, pemain dapat menantang empat boss L lain, dengan tetap memenuhi syarat area dan counter weapon masing-masing:
-   - THE TITAN: TITAN'S FIST harus equipped.
-   - THE UNMOVED: LONGINUS harus equipped.
-   - THE NAMELESS: CODEX OF THE VOID harus equipped.
-   - THE DEVOURER: pemain harus sudah memiliki empat L weapon lainnya.
-5. THE DEVOURER adalah gate terakhir untuk L weapon dan memberikan THE PARADOX sebagai guaranteed reward setelah prasyarat empat L weapon terpenuhi.
-6. Urutan tiga boss non-Devourer (THE TITAN, THE UNMOVED, THE NAMELESS) dapat disesuaikan oleh pemain setelah syarat masing-masing terpenuhi. THE DEVOURER tetap menjadi penyelesaian terakhir untuk koleksi lima L weapon.
+1. Guardian + physical key hanya mengungkap ruang Warden; syarat reward tidak menyembunyikan boss.
+2. Draven no-hit berarti konfrontasi awal di Crossroads. Bersama Honor 41–60, syarat ini memengaruhi kelayakan reward Eden's End, bukan akses ruang.
+3. Jika Warden kalah sebelum syarat reward lengkap, pemain dapat mengklaim reward setelah syarat terpenuhi atau melalui rematch.
+4. Tidak ada weapon-rank gate untuk boss mana pun. Counter weapon dapat membantu, tetapi bukan kewajiban untuk mulai bertarung.
+5. The Devourer rematch boleh dimulai sebelum empat L lain terkumpul dan kemenangannya memberi The Paradox secara guaranteed.
 
 Alur koleksi L weapon:
 
-Draven no-hit + access prerequisites
-→ THE WARDEN OF EDEN
-→ EDEN'S END
-→ THE TITAN / THE UNMOVED / THE NAMELESS (sesuai urutan yang memenuhi syarat)
-→ total empat L weapon
-→ THE DEVOURER
-→ THE PARADOX
-→ lengkap lima L weapon.
+Guardian + key lokal → THE WARDEN OF EDEN → EDEN'S END (claimable setelah syarat reward lengkap).
+Encounter THE FIVE lain dapat diurutkan fleksibel. Rematch Devourer tersedia setelah guardian/key ruangnya dikalahkan dan tidak menunggu empat L lain; menang memberi THE PARADOX.
 
-Pernyataan lama yang mewajibkan seluruh lima L weapon sebelum mengalahkan THE DEVOURER dianggap digantikan oleh urutan ini agar tidak terjadi circular dependency.
+Keputusan 2026-12-07 menggantikan semua pernyataan lama yang mensyaratkan L lain untuk memulai/mengalahkan Devourer. Akses boss hanya memakai guardian/key lokal; rank memengaruhi damage secara soft dan tidak memberi imunity.
 
 ═══════════════════════════════════════
 🗺️ BAGIAN 9 — APPROVED BOSS-AREA MAPPING
@@ -612,12 +598,13 @@ Aturan ini menjaga identitas senjata tetap kuat tanpa merusak quest state, world
 
 ---
 
-## 10. Update guardian access dan Devourer — 2026-12-06
+## 10. Update guardian access dan Devourer — keputusan terbaru 2026-12-07
 
 Region tetap terbuka dari awal. Ruang boss tersembunyi dapat ditemukan dengan mengalahkan guardian/anak buah yang menjaga ruang dan mengambil kuncinya. Ini gerbang encounter lokal, bukan level/Act gate. Setiap boss dengan konflik serupa harus mendapat guardian/key yang spesifik.
 
-Untuk Warden of Eden, **Penjaga Ambang Eden** adalah nama kerja bagi elite penjaga ruang yang menjatuhkan kunci. Ini role baru sementara; nama dan backstory final belum disetujui. Draven no-hit, Moral Compass lama, companion survival, Song 7/7, Troll Riddle Key, dan Elf treasure tidak membuka ruang Warden. Syarat-syarat yang masih dipertahankan berlaku untuk reward Eden's End saja. Jika Warden dikalahkan sebelum syarat reward lengkap, reward tidak boleh hilang permanen; klaim tertunda/rematch perlu diputuskan sebelum implementasi.
+Untuk Warden of Eden, **Penjaga Ambang Eden** adalah nama kerja bagi minion elite yang menjatuhkan kunci ruang tersembunyi. Draven no-hit pada konfrontasi awal dan Honor 41–60 menentukan kelayakan reward, bukan akses. Jika Warden dikalahkan sebelum syarat reward lengkap, reward tetap dapat diklaim setelahnya atau melalui rematch. Tidak ada jumlah companion minimum untuk ending.
 
 ### The Devourer — satu karakter, dua pertemuan
 
-The Devourer adalah satu karakter unik yang memakan Void Essence dan bersembunyi di bawah Nosferatum. Pertemuan pertama di ruang bawah tanah yang dijaga lieutenant membuka reward SS **Event Horizon**. Setelah terluka, ia melarikan diri ke The Scar. Pertemuan akhir adalah rematch karakter yang sama; setelah empat L weapon lain diperoleh, kemenangannya memberi **The Paradox** sebagai senjata L kelima. Gunakan satu identitas/ID karakter dan dua encounter state. Masih perlu diputuskan apakah rematch bisa dimulai lebih awal dengan reward L tertahan, atau baru bisa dimulai setelah syarat L terpenuhi; The Scar tetap terbuka sejak awal.
+The Devourer memakan Void Essence karena mengira ia sedang menyatukan kesadaran dunia. Encounter pertama di katakomba Nosferatum dibuka dengan mengalahkan lieutenant guardian dan mengambil key; kemenangan memberi reward SS **Event Horizon**, tetapi Devourer lolos ke The Scar. Di sana ia kembali untuk rematch pribadi setelah mengenali fragmen Aethermoor dalam jiwa MC. Ruang Scar memiliki guardian/key lokal lain. Pemain boleh memulai rematch sebelum empat L lain dimiliki; kemenangan memberi **The Paradox**. Ini satu identitas karakter dengan dua encounter state, bukan dua boss bernama sama.
+

@@ -28,7 +28,7 @@ Instruksi lama yang meminta semua kode berada dalam satu file HTML dianggap suda
 
 | ID | Keputusan |
 |---|---|
-| P1 | Empat L weapon pertama diperoleh sebelum The Paradox; The Devourer memberikan The Paradox sebagai reward kelima. |
+| P1 | The Devourer dapat ditantang sebelum empat L lain didapat; kemenangan memberi The Paradox. |
 | P2 | Warden of Eden menjadi first-L exception dan memberikan Eden's End secara guaranteed. |
 | P3 | Dragon Peaks → Drakemoor; Dwarf Deepest → Khazad-Dûm; Vampire Underworld/Graveyard/Castle → Nosferatum; Elf Forest/Sacred Grove → Sylvaen'thal; Dark Elf area → Umbra-Vale; Fracture Zone dan Void Dimension adalah zona khusus Great Fracture, bukan kerajaan baru. |
 | P4 | Loot dipisah menjadi source selection, weapon-rank pool, dan signature/guaranteed reward. Tabel chest meng-override fallback umum. Sisa 0,5% pada fallback E–S berarti tidak ada weapon drop. Chest rarity lama digunakan untuk loot non-weapon/bonus, bukan roll rank kedua. |
@@ -119,22 +119,22 @@ Prompt awal meminta minimum 30 dialog node, 15 choice, dan 6 combat encounter un
 
 ---
 
-### C-11 — First L weapon dan urutan THE FIVE (jalur reward diselesaikan; akses diperbarui 2026-12-06)
+### C-11 — First L weapon dan urutan THE FIVE (akses/reward diperbarui 2026-12-07)
 
 - Warden of Eden adalah first-L exception.
 - Ruang Warden ditemukan setelah guardian lokal dikalahkan dan kunci diperoleh. Tidak ada level/Act gate.
-- Reward Eden's End tetap guaranteed setelah syarat reward terpenuhi: Draven no-hit, Honor neutral band 41–60 (usulan konversi dari Moral Compass ±10, menunggu konfirmasi pemain), companion survival condition, Song of the Seven 7/7, Troll Riddle Key, dan all Elf treasure.
-- Jika boss dikalahkan sebelum syarat reward lengkap, reward tidak boleh hilang permanen; klaim/rematch masih harus dirancang.
+- Draven no-hit merujuk pada konfrontasi awal di Crossroads; bersama Honor 41–60 (padanan Moral Compass ±10), ini menentukan kelayakan reward Eden's End, bukan akses ruang.
+- Jika Warden dikalahkan sebelum syarat reward lengkap, reward tetap dapat diklaim setelah syarat lengkap atau lewat rematch.
 - Setelah Eden's End didapat, pemain dapat menghadapi Titan, Unmoved, dan Nameless dengan counter weapon masing-masing.
-- The Devourer menjadi gate terakhir The Paradox setelah pemain memiliki empat L weapon lainnya.
+- Rematch Devourer dapat dimulai sebelum empat L weapon lain terkumpul; kemenangan memberi The Paradox secara guaranteed.
 
 ### C-12 — The Paradox: prerequisite melingkar (diselesaikan melalui P1)
 
-Syarat "harus memiliki The Paradox untuk memperoleh The Paradox" dihapus. The Paradox adalah reward kelima yang guaranteed dari The Devourer setelah pemain memiliki Eden's End, Titan's Last Word, Spear of Destiny, dan Codex of Genesis.
+Syarat "harus memiliki The Paradox untuk memperoleh The Paradox" dihapus. Pemain boleh mengalahkan Devourer sebelum L weapon lain terkumpul; The Paradox tetap reward guaranteed dari kemenangannya.
 
 ### C-13 — Konsistensi daftar L weapon dan THE FIVE (diselesaikan melalui P1–P2)
 
-Warden of Eden menjadi satu-satunya pengecualian untuk first-L gate. Empat boss THE FIVE lainnya mengikuti aturan memiliki minimal satu L weapon lebih dahulu; The Devourer memerlukan empat L weapon yang sudah diperoleh. Counter weapon spesifik dari sumber tetap berlaku untuk Titan, Unmoved, dan Nameless.
+Tidak ada syarat rank/weapon untuk menantang boss. Counter, persiapan, pembacaan pattern, dan rencana pemain yang menentukan kemenangan. Damage rank rendah dapat dikurangi oleh pertahanan boss akhir, tetapi tidak menjadi nol hanya karena rank.
 
 
 
@@ -152,7 +152,7 @@ Pemetaan kanonis:
 Masih terbuka:
 - Ocean/Serpent Zone belum dipetakan secara tepat ke Broken Sea, Sunken Isles, atau Coral Abyss.
 - Hidden Library belum memiliki region induk.
-- The Devourer muncul sebagai sumber Event Horizon (SS) di Void Dimension dan juga sebagai L-Tier Boss pemberi The Paradox di Vampire Underworld. Perlu dipastikan apakah keduanya satu boss dengan dua fase/lokasi, dua encounter berbeda dengan nama sama, atau satu entry lokasi yang belum konsisten.
+- Status satu karakter dengan dua encounter dan lokasi final ditetapkan pada C-17 di bawah.
 
 
 
@@ -175,16 +175,16 @@ Dokumen v3.0 menargetkan 15 SS, 10 SSS, dan 5 L untuk perfect run. Progression m
 
 Nilai damage, cooldown, dan interaksi spesifik tiap weapon tetap harus diuji dalam combat balance.
 
-### C-17 — The Devourer (diselesaikan sebagai satu karakter, 2026-12-06)
-Event Horizon (SS) dan The Paradox (L) berasal dari satu karakter/ID boss. Arah cerita: encounter pertama di Nosferatum memberi Event Horizon; The Devourer melarikan diri ke The Scar dan kembali sebagai rematch akhir yang memberi The Paradox setelah empat L weapon lain.
+### C-17 — The Devourer (satu karakter, dua pertemuan; diperbarui 2026-12-07)
+Satu karakter/ID boss. Encounter pertama di katakomba Nosferatum dibuka melalui guardian lieutenant + key; kemenangan memberi Event Horizon dan Devourer melarikan diri ke The Scar. Rematch di ruang Scar dibuka guardian/key lokal dan dapat dimulai kapan saja setelah ditemukan. Kemenangan memberi The Paradox, sekalipun empat L weapon lain belum didapat.
 
 
-### C-18 — Draven no-hit untuk reward Warden (sebagian diselesaikan 2026-12-06)
-Draven no-hit tidak membuka ruang Warden; guardian lokal dan kunci membuka encounter. Draven no-hit masih tercatat sebagai prasyarat reward Eden's End dari sumber desain. Belum diputuskan apakah yang dimaksud konfrontasi awal atau Draven Final Form.
+### C-18 — Draven no-hit untuk reward Warden (diselesaikan 2026-12-07)
+Draven no-hit merujuk pada konfrontasi awal di Crossroads. Ini hanya memengaruhi kelayakan reward Eden's End. Guardian/key lokal membuka ruang Warden; jika boss dikalahkan terlalu awal, reward dapat diklaim setelah syarat lengkap atau melalui rematch.
 
 
 ### C-19 — Akses boss melalui guardian/key lokal (diperbarui 2026-12-06)
-Region tetap terbuka. Ruang boss tersembunyi ditemukan setelah guardian/anak buah lokal dikalahkan dan key ruang diperoleh. Guardian bisa ditantang kapan saja tanpa level/Act gate. Syarat reward terpisah; reward tidak boleh hilang permanen jika pemain menang terlalu awal. Mekanisme rematch/claim tertunda masih perlu ditentukan per encounter.
+Region tetap terbuka. Ruang boss tersembunyi ditemukan setelah guardian/anak buah lokal dikalahkan dan key ruang diperoleh. Guardian bisa ditantang kapan saja tanpa level/Act gate. Syarat reward terpisah; reward tidak boleh hilang permanen jika pemain menang terlalu awal. Untuk Warden, claim tertunda atau rematch mengamankan reward; Devourer boleh dirematch lebih awal dan reward The Paradox langsung diberikan saat menang.
 
 
 ### C-20 — Sequence-break Draven vs enam kingdom story flags
@@ -213,8 +213,8 @@ Arahan di bagian ini menggantikan status lama pada C-01, C-02, C-05, C-06, C-17,
 - **C-02 — Tujuh penjaga baru:** istilah dan peran pemain sebagai salah satu penjaga dihapus. Ending menjelaskan keadaan dunia, bukan gelar MC.
 - **C-05 — Seven Keys:** koleksi tujuh kunci bertema tujuh sin; enam kunci ditempatkan di enam kerajaan dan kunci ketujuh di wilayah Great Fracture. Kunci membuka ruang lore/treasure opsional, bukan region, arena boss, atau ending.
 - **C-06 — Diary dan Song:** dua koleksi terpisah. Diary memiliki tujuh halaman: satu di Whispering Woods dan satu di tiap kerajaan; isinya petunjuk asal-usul MC. Song of the Seven juga tujuh halaman, terkait tujuh sin; 7/7 membuka lore/dialogue dan tetap dapat dipakai sebagai syarat reward Warden. Song tidak menentukan kelas ending.
-- **C-17 — The Devourer:** satu karakter dengan satu identitas/ID boss. Draft cerita: encounter awal di Nosferatum memberi Event Horizon (SS); Devourer lolos ke The Scar, lalu encounter akhir setelah empat L weapon lain memberi The Paradox. Ini dua pertemuan dengan satu karakter, bukan dua boss bernama sama. Guardian/key untuk setiap ruang encounter ditentukan pada desain encounter.
-- **C-18 — Draven no-hit:** syarat tersebut tidak membuka ruangan Warden. Akses ruang Warden memakai guardian key lokal. Draven no-hit dan syarat lain yang masih sesuai tetap menjadi syarat reward Eden's End pada draft sumber; encounter Draven yang dimaksud dan penanganan Warden yang dikalahkan sebelum syarat lengkap masih harus diputuskan.
+- **C-17 — The Devourer:** satu karakter, dua pertemuan. Katakomba Nosferatum (guardian lieutenant + key) memberi Event Horizon (SS); rematch di The Scar (guardian + key lokal) memberi The Paradox (L). Rematch boleh dimulai dan dimenangkan sebelum empat L lain terkumpul.
+- **C-18 — Draven no-hit:** berarti konfrontasi awal di Crossroads dan hanya memengaruhi kelayakan reward Eden's End; tidak membuka ruang Warden. Reward tetap bisa diperoleh jika Warden dikalahkan sebelum syaratnya terpenuhi.
 - **C-19 — Boss dan reward:** region selalu terbuka. Ruang boss tertentu dapat ditemukan setelah guardian lokal dikalahkan dan kuncinya diperoleh; guardian dapat ditantang kapan pun. Reward yang belum memenuhi syarat tidak boleh hilang permanen.
 - **C-21 — Skala dan party:** scope produksi dipersempit ke Act 1 playable terlebih dahulu. Target 15.000 km² dan durasi puluhan/ratusan jam bukan scope build awal. Enam companion tetap dapat direkrut; active party slot masih terbuka.
 
@@ -230,26 +230,35 @@ Nama tempat/objek persis untuk Seven Keys dan lokasi mikro halaman Diary belum d
 
 ### Konflik dan keputusan yang masih terbuka
 
-1. Pilihan asal-usul MC dari tiga proposal di bawah; belum ada yang menjadi canon.
-2. Skor Honor awal (rekomendasi 50), nilai per aksi/quest, penalti, dan pengamanan pengulangan encounter.
-3. Aturan reward/rematch bila Warden kalah sebelum syarat Eden's End lengkap.
-4. Apakah pertarungan akhir Devourer di The Scar memerlukan keempat L weapon untuk dimulai atau hanya untuk memperoleh The Paradox; jangan membuat soft-lock.
-5. Daftar guardian/kunci lokal untuk boss mana saja di luar Warden dan Devourer yang memiliki konflik akses serupa.
+1. Nilai per aksi/quest Honor dan pengamanan pengulangan encounter.
+2. Daftar guardian/kunci lokal untuk boss mana saja di luar Warden dan Devourer yang memerlukan ruang tersembunyi.
 6. Active companion party slots.
 7. Pemilik wilayah Forest of Whispers/Whispering Woods.
 8. Jumlah dan bobot quest/encounter Act 1 serta ukuran area produksi.
-9. Moral Compass telah digantikan oleh Honor 0–100 sebagai tracker tindakan moral dan penentu ending; schema/validator perlu diselaraskan. Konfirmasi Honor 41–60 sebagai pengganti syarat lama Moral Compass ±10 untuk reward Warden.
+9. Schema/validator masih memakai Moral Compass dan perlu diselaraskan ke Honor 0–100 sebelum ending runtime dibuat.
 
-### Opsi asal-usul MC untuk dipilih pemain
+### Asal-usul MC (opsi lain kini non-kanonis)
 
 | Opsi | Asal-usul | Kelebihan | Risiko/konsekuensi cerita |
 |---|---|---|---|
-| A — Fragmen lintas dunia (**rekomendasi**) | MC benar-benar lahir dan hidup di Bumi. Saat Great Fracture, kesadaran Aethermoor mengirim satu pecahan ke dunia lain dan pecahan itu melekat pada jiwa MC; tujuh Sin adalah bentuk/fragmen yang ikut terbawa. | Mempertahankan MC sebagai manusia Bumi dan membuat reveal Aethermoor tetap masuk akal tanpa membatalkan masa lalu MC. | Perlu menjelaskan mengapa pecahan memilih/menemukan MC dan apa yang terjadi pada kesadaran asal. |
+| A — Fragmen lintas dunia (**dipilih**) | MC benar-benar lahir dan hidup di Bumi. Saat lonjakan Great Fracture membuka lintasan ke Aethermoor, fragmen kesadaran dunia menempel pada jiwa MC; tujuh Sin menjadi suara/kekuatan yang dibawanya. | Mempertahankan hidup dan kehendak bebas MC di Bumi, sambil menghubungkannya langsung ke konflik dunia. | Act 1 perlu menjelaskan mengapa MC dan empat manusia lain tertarik melalui lintasan tersebut. |
 | B — Anak Aethermoor yang terdampar | MC berasal dari Aethermoor, dikirim ke Bumi saat kecil oleh peristiwa Fracture, lalu kembali tanpa ingatan. | Hubungan asal-usul dengan dunia sangat langsung; reveal mudah ditanam lewat memori. | Mengubah konsep “manusia biasa dari Bumi”; perlu menjelaskan keluarga, hidup, dan ingatan Bumi MC. |
 | C — Gema yang menjadi manusia | Aethermoor menciptakan gema/jiwa manusia di Bumi sebagai mekanisme pertahanan; MC adalah individu nyata dengan hidup dan memori sendiri, tetapi asal ontologisnya terkait dunia. | Paling kosmik dan memberi tema kuat soal identitas serta kehendak bebas. | Berisiko membuat MC terasa sebagai alat takdir, bukan orang yang memilih; aturan penciptaan gema perlu dibangun. |
 
-Rekomendasi saya **A**: ia paling sedikit mengubah fondasi yang sudah tertulis, tetapi tetap memberi ruang bagi MC untuk memilih siapa dirinya. Pilihan ini belum dikunci sampai pemain memilih.
+Pemain memilih **A** pada 2026-12-07: MC lahir dan hidup di Bumi; fragmen kesadaran Aethermoor menempel pada jiwanya saat Great Fracture. Masa lalu Bumi dan kehendak bebas MC tetap nyata.
+
+### Tabel keputusan kanonis terbaru — 2026-12-07
+
+| Pokok | Keputusan kanonis |
+|---|---|
+| Ending | Honor mulai di 50; 0–40 Bad, 41–60 Neutral, 61–100 Good. Tidak ada batas minimal companion. Nilai aksi/quest dan anti-farming dirancang bersama konten. |
+| Warden | Ruang ditemukan setelah guardian setempat dikalahkan dan key diambil. Draven no-hit pada konfrontasi awal dan Honor 41–60 menentukan kelayakan reward, bukan akses. Reward yang tertunda tidak hilang permanen. |
+| Boss | Pemain boleh menantang tanpa syarat weapon rank. Rank memberi soft damage scaling; rank rendah tetap dapat melukai boss melalui rencana/weak point yang sesuai. |
+| Devourer | Satu karakter: pertemuan Nosferatum memberi Event Horizon; rematch The Scar memberi The Paradox. Setiap ruang punya guardian/key; rematch tidak menunggu empat L weapon lain. |
+| Dunia | Peta 2D side-view dibagi menjadi scene/area lokal yang dimuat saat dimasuki; simpan state dan unload area jauh. Perjalanan antarlokasi memakai transisi/loading. |
+| Scope awal | Act 1 sebagai vertical slice kompak: rekomendasi 4 scene (Glade, rute hutan, desa, gua/ruang boss) ditambah satu cabang opsional dan target awal 30–60 menit. Angka ini adalah usulan produksi, bukan canon cerita. |
 
 ### Scope produksi Act 1
 
 Act 1 adalah target game pertama yang lengkap dan dapat dimainkan. Tahap detail, dependency, dan acceptance criteria tercatat di DEVELOPMENT_ROADMAP.md. Tidak mulai membangun semua 20 region atau seluruh sistem endgame sebelum slice ini terasa utuh.
+

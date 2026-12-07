@@ -93,6 +93,40 @@ function drawForest(ctx, cameraX, time) {
   }
 }
 
+const FOREST_TREE_CROPS = [
+  { x: 0, y: 128, width: 128, height: 192 },
+  { x: 128, y: 128, width: 128, height: 192 },
+  { x: 256, y: 128, width: 160, height: 192 },
+  { x: 416, y: 128, width: 128, height: 192 }
+];
+
+function drawForestTiles(ctx, cameraX, atlas) {
+  const spacing = 126;
+  const offset = (cameraX * 0.24) % spacing;
+
+  for (let index = -1; index < 7; index += 1) {
+    const tree = FOREST_TREE_CROPS[(index + 8) % FOREST_TREE_CROPS.length];
+    // Keep the temporary atlas on a consistent half-pixel scale while the art target is reviewed.
+    const scale = 0.5;
+    const width = tree.width * scale;
+    const height = tree.height * scale;
+    const x = index * spacing - offset - width * 0.4;
+    const baseY = 185 + (index % 2) * 6;
+
+    ctx.drawImage(
+      atlas,
+      tree.x,
+      tree.y,
+      tree.width,
+      tree.height,
+      Math.round(x),
+      Math.round(baseY - height),
+      Math.round(width),
+      Math.round(height)
+    );
+  }
+}
+
 function drawLake(ctx, cameraX, time) {
   rect(ctx, 0, 146, VIEW_WIDTH, 71, "#25394b");
   rect(ctx, 0, 153, VIEW_WIDTH, 5, "#32475a");
@@ -114,21 +148,32 @@ function drawLake(ctx, cameraX, time) {
   }
 }
 
-function drawShore(ctx, cameraX) {
+function drawShore(ctx, cameraX, atlas) {
   rect(ctx, 0, GROUND_Y, VIEW_WIDTH, VIEW_HEIGHT - GROUND_Y, "#302a31");
-  rect(ctx, 0, GROUND_Y, VIEW_WIDTH, 5, "#53624b");
-  rect(ctx, 0, GROUND_Y + 5, VIEW_WIDTH, 5, "#3e4c40");
-  rect(ctx, 0, GROUND_Y + 10, VIEW_WIDTH, 18, "#3a3035");
-  rect(ctx, 0, GROUND_Y + 28, VIEW_WIDTH, 26, "#28252f");
+  if (atlas?.complete && atlas.naturalWidth > 0) {
+    const startX = Math.floor(cameraX / 32) * 32;
+    for (let worldX = startX; worldX < cameraX + VIEW_WIDTH + 32; worldX += 32) {
+      const screenX = Math.round(worldX - cameraX);
+      const tileIndex = Math.abs(Math.floor(worldX / 32)) % 3;
+      const sourceX = [32, 0, 64][tileIndex];
+      ctx.drawImage(atlas, sourceX, 0, 32, 32, screenX, GROUND_Y, 32, 32);
+      ctx.drawImage(atlas, 0, 0, 32, 32, screenX, GROUND_Y + 32, 32, 32);
+    }
+  } else {
+    rect(ctx, 0, GROUND_Y, VIEW_WIDTH, 5, "#53624b");
+    rect(ctx, 0, GROUND_Y + 5, VIEW_WIDTH, 5, "#3e4c40");
+    rect(ctx, 0, GROUND_Y + 10, VIEW_WIDTH, 18, "#3a3035");
+    rect(ctx, 0, GROUND_Y + 28, VIEW_WIDTH, 26, "#28252f");
 
-  const offset = cameraX % 64;
-  for (let x = -64; x < VIEW_WIDTH + 64; x += 64) {
-    const worldX = x - offset;
-    rect(ctx, worldX + 8, GROUND_Y + 8, 9, 2, "#655145");
-    rect(ctx, worldX + 35, GROUND_Y + 22, 13, 2, "#51414a");
-    rect(ctx, worldX + 25, GROUND_Y - 3, 3, 3, "#96a06a");
-    rect(ctx, worldX + 28, GROUND_Y - 5, 2, 3, "#758c5e");
-    rect(ctx, worldX + 49, GROUND_Y - 2, 2, 2, "#b3a06e");
+    const offset = cameraX % 64;
+    for (let x = -64; x < VIEW_WIDTH + 64; x += 64) {
+      const worldX = x - offset;
+      rect(ctx, worldX + 8, GROUND_Y + 8, 9, 2, "#655145");
+      rect(ctx, worldX + 35, GROUND_Y + 22, 13, 2, "#51414a");
+      rect(ctx, worldX + 25, GROUND_Y - 3, 3, 3, "#96a06a");
+      rect(ctx, worldX + 28, GROUND_Y - 5, 2, 3, "#758c5e");
+      rect(ctx, worldX + 49, GROUND_Y - 2, 2, 2, "#b3a06e");
+    }
   }
 
   // Small shoreline stones repeat with the ground; they are scenery only.
@@ -139,10 +184,16 @@ function drawShore(ctx, cameraX) {
   }
 }
 
-export function drawWorld(ctx, cameraX, time) {
+export function drawWorld(ctx, cameraX, time, assets = {}) {
+  const forestAtlas = assets.forest?.complete && assets.forest.naturalWidth > 0
+    ? assets.forest
+    : null;
+
   drawSky(ctx, time, cameraX);
   drawMountainLayer(ctx, cameraX);
-  drawForest(ctx, cameraX, time);
+  if (forestAtlas) drawForestTiles(ctx, cameraX, forestAtlas);
+  else drawForest(ctx, cameraX, time);
   drawLake(ctx, cameraX, time);
-  drawShore(ctx, cameraX);
+  drawShore(ctx, cameraX, forestAtlas);
 }
+

@@ -77,7 +77,7 @@ The M1 player movement module is a prototype-only system; it is not the canonica
 5. Continue item/equipment catalog population when the player is ready to approve supported entries and schema needs.
 6. Add enemy/boss and companion catalogs without inventing unresolved rules.
 
-Keep unresolved decisions open: renderer/framework, final character art, dash, physics tuning, Sin semantics, ending conflicts, party slots, Devourer dual source, Draven no-hit, early boss reward handling, world scale, and item-system questions.
+Keep unresolved decisions open: renderer/framework, final character art, dash, physics tuning, Sin semantics, active party slots, exact Act 1 quests/area boundaries/Honor values, and item-system questions. Origin A, ending bands, guardian/key discovery, and Devourer identity are resolved.
 
 ## New-conversation handoff
 1. Inspect latest main commit and file tree.
@@ -142,5 +142,9 @@ The user approved Style A — Classic as the direction for the main character: s
 - Seven Keys, Song of the Seven, dan Diary of the First Fracture memiliki fungsi berbeda, dirinci di DESIGN_REVIEW.md/ITEM_SYSTEM_DESIGN.md.
 - The Devourer adalah satu karakter dengan encounter awal di Nosferatum dan rematch di The Scar; Event Horizon (SS) mendahului The Paradox (L).
 - Target build pertama dipersempit ke Act 1 playable. Roadmap A0–A8 menjadi urutan kerja.
-- Asal-usul MC belum dipilih; DESIGN_REVIEW.md memuat tiga opsi dan merekomendasikan A (fragmen lintas dunia).
-- Schema/validator masih memuat Moral Compass lama; ubah menjadi Honor 0–100 setelah narrative lock, sebelum implementasi ending.
+- Asal-usul MC A dipilih: manusia yang lahir dan hidup di Bumi, dengan fragmen kesadaran Aethermoor menempel saat Great Fracture.
+- Honor mulai di 50; ending Bad 0–40, Neutral 41–60, Good 61–100. Tidak ada syarat companion minimum. Schema/validator masih memuat Moral Compass dan perlu diselaraskan sebelum implementasi ending.
+- Guardian + key membuka ruang boss tersembunyi. Tidak ada rank gate untuk tantangan; weapon rank hanya boleh memberi soft damage scaling. Draven no-hit (konfrontasi awal) dan Honor 41–60 menjadi syarat reward Warden, bukan akses ruang.
+- Devourer satu karakter: Nosferatum memberi Event Horizon; rematch di The Scar memberi The Paradox, bisa ditantang sebelum empat L lain terkumpul.
+- Rekomendasi dunia: muat scene lokal saat pemain masuk, persist state saat transisi, unload area jauh. Rekomendasi scope Act 1: empat scene inti + satu cabang opsional, sekitar 30–60 menit.
+

@@ -1,0 +1,8 @@
+CC0 1.0 Universal
+
+The source page identifies this asset as CC0. CC0 permits copying, modifying, distributing, and commercial use without asking permission or providing attribution, to the extent allowed by law.
+
+License text: https://creativecommons.org/publicdomain/zero/1.0/
+Source asset page: https://opengameart.org/content/tileset-platform-forest
+Creator: thekingphoenix
+

@@ -298,7 +298,7 @@ Acceptance criteria:
 - Kematian hanya menjatuhkan gold sesuai aturan; inventory dan quest progress tetap.
 - Waypoint, respawn, dan fast travel konsisten terhadap world state.
 - Save/load mempertahankan perubahan terrain, discovered region, waypoint, mount/quest state, dan story flags.
-- 20 region dan luas 15.000 km² tetap menjadi target desain; skala teknis final ditentukan dari profiling/prototype.
+- Visi 20 region/15.000 km² tetap worldbuilding jangka panjang, bukan ukuran build awal. Dunia playable dibagi menjadi scene/area lokal: muat area aktif dan area tetangga, simpan state sebelum transisi, lalu unload area jauh. Transisi antarlokasi dapat memakai loading screen/teleport.
 
 **Output:** world map Aethermoor yang tersambung, terbuka, persisten, dan dapat dieksplorasi secara bebas.
 
@@ -312,8 +312,8 @@ Pekerjaan:
 - Implementasikan enam kategori weapon berdasarkan [WEAPON_LOOT_DESIGN.md](WEAPON_LOOT_DESIGN.md): Blade, Blunt, Polearm, Ranged, Magic, Exotic.
 - Implementasikan data rank E hingga L, dengan roster target 15 SS, 10 SSS, dan 5 L.
 - Implementasikan weapon traits, active skill, transform, curse, durability, synergy, dan enchant sesuai spesifikasi yang sudah diuji.
-- Implementasikan lima L-Tier Boss THE FIVE mengikuti urutan progression yang sudah disetujui: Warden of Eden sebagai first-L exception; Titan, Unmoved, dan Nameless setelah EDEN'S END; Devourer sebagai gate terakhir The Paradox.
-- Validasi prasyarat counter weapon dan akses area untuk setiap L-Tier Boss.
+- Implementasikan lima L-Tier Boss THE FIVE dengan guardian/key lokal untuk ruang yang tersembunyi. Tidak ada weapon-rank requirement untuk menantang boss; boss menguji pola serangan, perencanaan, dan penguasaan mekanik.
+- Weapon rank dapat memberi soft damage scaling terhadap pertahanan boss Act akhir, tetapi rank rendah tidak boleh menghasilkan damage nol hanya karena rank.
 - Terapkan tiga lapisan loot: source selection, weapon-rank pool override, dan signature/guaranteed reward.
 - Terapkan guardrails untuk instant kill, defense ignore, terrain destruction, object creation, time rewind, dan temporary skill disable.
 - Implementasikan upgrade, repair, dan fusion melalui data/config.
@@ -334,7 +334,7 @@ Acceptance criteria:
 - Semua L weapon curse berfungsi dan trade-off-nya dapat dirasakan pemain.
 - Seluruh kondisi unlock dan source reward dapat diuji melalui checklist progression.
 - Pemain dapat memperoleh L weapon pertama dari Warden sebelum melawan empat L boss lainnya.
-- The Devourer tidak memiliki prerequisite yang membutuhkan reward-nya sendiri; empat L weapon lain harus dapat diperoleh terlebih dahulu.
+- The Devourer dapat ditantang sebelum empat L weapon lain dimiliki; kemenangan memberi The Paradox secara guaranteed.
 - Loot roll tidak menerapkan tabel rank global dan tabel chest sebagai dua roll beruntun untuk satu weapon drop.
 - Efek ekstrem tidak dapat melewati quest gates, duplicate reward, atau merusak protected world state.
 
@@ -360,7 +360,7 @@ Pekerjaan:
 - Story response untuk victory terlalu dini agar tidak menyebabkan soft-lock.
 - Plot twist Fracture agent dengan foreshadowing dari beberapa kerajaan.
 - Jalur Restore, Seal, Become.
-- True Ending eligibility diperiksa berdasarkan syarat tanpa mengunci Forgotten Isle secara geografis.
+- Ending dipilih dari Honor (Bad 0–40, Neutral 41–60, Good 61–100); tidak ada True Ending tersembunyi atau syarat companion minimum.
 - Good, Evil, dan True/Balance ending.
 - Epilog berdasarkan companion, keputusan, dan kondisi enam kerajaan.
 
@@ -494,14 +494,15 @@ Urutan pekerjaan setelah dokumen ini disepakati:
 
 | Tahap | Hasil | Area kerja |
 |---|---|---|
-| A0 — Narrative & scope lock | Premis, beat cerita, quest utama, aturan Honor, peta area, daftar aset, dan keputusan terbuka tercatat | Pemain memilih asal MC; kunci area playable, daftar quest, skor awal/bobot Honor, dan boss gates Act 1 |
+| A0 — Narrative & scope lock | Premis, beat cerita, quest utama, aturan Honor, peta area, daftar aset, dan keputusan terbuka tercatat | Asal MC A dan skor awal Honor 50 sudah dipilih; kunci beat playable, daftar quest, bobot Honor, guardian/key boss Act 1 |
 | A1 — Visual foundation | Scene pixel-art konsisten dan terbaca | Pilih engine melalui evaluasi; tile/palette, skala sprite, parallax, kamera, UI minimal, lisensi aset |
 | A2 — Player & traversal | Gerak dan interaksi dapat dimainkan | Player state, input, collision, camera, animasi, traversal, damage |
-| A3 — Forest world | Area Act 1 tersambung dan persisten | Whispering Glade, hutan/desa, gua, tile layers, checkpoint, guardian/key ruang boss |
+| A3 — Forest world | Area Act 1 tersambung dan persisten | Rekomendasi empat scene inti: Whispering Glade, jalur hutan, desa, gua/ruang boss; satu cabang opsional; tile layers, checkpoint, guardian/key |
 | A4 — NPC & quests | Quest Act 1 dapat dimainkan dan disimpan | Dialog, NPC, rescue/heal/defend actions, Honor events, journal, story flags |
 | A5 — Combat & enemies | Encounter biasa, guardian, dan boss pembuka berfungsi | AI, weapon, hitbox, health, status, telegraph, phase, drops |
 | A6 — Items & progression | Eksplorasi memberi resource dan progres | Inventory, consumables, materials, chest, equipment, loot, crafting sederhana bila diperlukan |
 | A7 — Narrative integration | Act 1 punya pembukaan, pilihan, reveal, dan penutup | Cutscene/dialogue, Aria/karakter yang tampil, lore, save/load; kelas ending diputuskan saat akhir campaign |
 | A8 — Playable slice polish | Act 1 dapat ditamatkan ulang tanpa blocker yang diketahui | Audio/VFX, menus, accessibility, asset audit, performance, regression, final playthrough |
 
-Setiap tahap memiliki acceptance criteria sendiri dan dimulai setelah dependensinya jelas. Sebelum A0 selesai, jangan menulis quest/ending ke runtime. Bobot Honor harus menjaga skor di rentang 0–100 dan mencegah farming dari encounter berulang.
+Setiap tahap memiliki acceptance criteria sendiri dan dimulai setelah dependensinya jelas. A0 mengunci story beats/quest secara bertahap sebelum masuk ke runtime. Bobot Honor menjaga skor 0–100 dan mencegah farming dari encounter berulang. Target scope rekomendasi untuk slice Act 1: sekitar 30–60 menit untuk satu run awal; kalibrasi lewat playtest.
+

@@ -31,7 +31,7 @@ Aethermoor adalah dunia fantasi yang mengalami kerusakan akibat **The Great Frac
 
 ## 2. Skala dan 20 Region Utama
 
-Target konsep: **20 region**, skala worldbuilding sekitar **15.000 km²**, main story normal **40–60 jam**, speedrun/sequence-break **8–15 jam**, dan completionist **120–150 jam**. Angka luas dan durasi adalah target desain, bukan ukuran teknis final. Skala playable akan diuji melalui prototype tile, traversal, chunk streaming, dan performa.
+Visi jangka panjang dalam konsep sumber menyebut 20 region dan sekitar 15.000 km², tetapi itu bukan ukuran build pertama. Untuk produksi Act 1, rekomendasi teknisnya adalah side-view world yang dibagi ke scene/area lokal; hanya area terdekat yang dimuat dan state area disimpan saat pemain pindah. Rekomendasi awal ialah empat scene inti dan satu cabang opsional dengan waktu main sekitar 30–60 menit. Ukuran sebenarnya ditetapkan setelah prototype traversal dan streaming.
 
 Level di bawah adalah **recommended level**, bukan syarat masuk.
 
@@ -58,7 +58,7 @@ Level di bawah adalah **recommended level**, bukan syarat masuk.
 | 17 | The Scar | Zona Great Fracture | Outer 30–35; Heart 35–45 | Retakan realitas, Void Essence, Void Throne |
 | 18 | Floating Isles | Kepulauan melayang | 30–38 | Pulau udara; Dragon Whelp |
 | 19 | Coral Abyss | Zona laut dalam | 32–40 | Kedalaman laut dan makhluk laut |
-| 20 | Forgotten Isle | Pulau endgame | 55–70 | Eksplorasi akhir dan True Ending |
+| 20 | Forgotten Isle | Pulau endgame | 55–70 | Eksplorasi akhir dan variasi epilog berdasarkan story state |
 
 **Aturan hitung region:**
 - Dragon Peaks dihitung sebagai region eksplorasi, tetapi berada dalam wilayah Drakemoor.
@@ -322,13 +322,13 @@ Pemain yang menjelajah sebelum menerima quest tetap dapat menemukan petunjuk yan
 1. Skala teknis playable Act 1, ukuran tile, batas chunk, dan streaming.
 2. Lokasi tepat Ocean/Serpent Zone dan Hidden Library untuk perluasan masa depan.
 3. Lokasi guardian/key pada setiap boss Act 1 dan encounter lain yang memerlukan akses ruang khusus.
-4. Penanganan reward/rematch bila Warden dikalahkan sebelum syarat Eden's End lengkap.
-5. Encounter Draven yang dimaksud oleh syarat no-hit untuk reward Warden.
-6. Apakah rematch akhir Devourer bisa dimulai lebih awal dengan reward tertahan atau dimulai setelah empat L weapon.
+4. Bobot reward Warden dan sisa quest-specific conditions selain guardian/key, Draven no-hit, dan Honor.
+5. Daftar guardian/key fisik yang muncul dalam scope Act 1.
+6. Beat sheet dan batas scene/quest playable Act 1.
 7. Jumlah active party slot.
 8. Kedalaman konten enam kerajaan untuk tahap ekspansi; bukan bagian scope Act 1.
-9. Pilihan asal-usul MC dan beat cerita Act 1.
-10. Skor awal Honor serta nilai aksi/quest; rekomendasi skor awal 50.
+9. Pemilik wilayah Forest of Whispers/Whispering Woods.
+10. Bobot Honor per aksi/quest serta pencegahan farming; skor awal 50 sudah disetujui.
 
 Kelas ending sudah mengikuti Honor (0–40 Bad, 41–60 Neutral, 61–100 Good); companion tidak menjadi syarat ending. Region tetap open-world.
 
@@ -350,6 +350,11 @@ Kelas ending sudah mengikuti Honor (0–40 Bad, 41–60 Neutral, 61–100 Good);
 
 ## Update kanonis — 2026-12-06
 
-Honor 0–100 menentukan Bad (0–40), Neutral (41–60), atau Good (61–100) Ending. Ending tidak mensyaratkan companion. Lihat GDD.md dan DESIGN_REVIEW.md. Pemain memperoleh Honor dari aksi dan hasil misi; bobot spesifik ditentukan saat konten Act 1 dirancang.
+Honor mulai pada 50 dan menentukan Bad (0–40), Neutral (41–60), atau Good (61–100) Ending. Ending tidak mensyaratkan companion. Bobot aksi/quest ditentukan ketika konten Act 1 dirancang dan aksi berulang harus bebas farming.
 
-Model akses boss: guardian lokal menjaga ruang encounter dan membawa kunci/akses token. Pemain boleh menemukan serta mengalahkan guardian kapan saja setelah menjelajahi rutenya. Tidak ada level/act gate. Untuk setiap boss yang sebelumnya memiliki konflik akses/reward, tetapkan guardian dan kunci spesifik. Penjaga Ambang Eden adalah nama kerja untuk penjaga ruang Warden of Eden; nama serta identitas final menunggu pengembangan cerita.
+Model akses boss: guardian lokal menjaga ruang encounter dan membawa kunci fisik. Pemain boleh menemukan serta mengalahkan guardian kapan saja setelah menjelajahi rutenya; tidak ada syarat rank/weapon untuk menantang boss. Draven no-hit pada konfrontasi awal dan Honor 41–60 hanya memengaruhi kelayakan reward Eden's End, bukan akses ruang Warden. Jika Warden menang lebih awal, reward tetap bisa diklaim setelah syarat lengkap atau lewat rematch. Nama kerja guardian Warden adalah Penjaga Ambang Eden.
+
+The Devourer adalah satu karakter. Saran alur yang dipakai untuk draft: pertemuan di katakomba Nosferatum, dibuka setelah lieutenant penjaga ruang dikalahkan dan key diambil. Setelah kalah ia lolos ke The Scar. Rematch di ruang Scar (dengan guardian/key lokal lain) memberi The Paradox, dan bisa dimulai sebelum empat L weapon lain dimiliki. Latar motif yang disarankan: ia memakan Void Essence karena menganggap dirinya sedang menyatukan sisa-sisa kesadaran dunia; pertemuan pertama membuatnya mengenali fragmen yang melekat pada MC dan menjadikan rematch personal. Detail ini adalah draft cerita untuk dikembangkan, bukan lore final terperinci.
+
+Bridge asal-usul MC A ke opening yang direkomendasikan: Great Fracture membuka jalur ke Bumi; lonjakan Fracture menarik MC dan empat manusia lain ke Aethermoor. Fragmen kesadaran melekat pada MC saat lintasan itu terjadi. Dengan demikian, kehidupan MC di Bumi tetap nyata dan kedatangannya bersama empat manusia lain masuk akal. Timing persis Great Fracture dan alasan empat lainnya tertarik ditetapkan dalam Act 1 beat sheet.
+

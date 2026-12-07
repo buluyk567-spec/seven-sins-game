@@ -89,4 +89,29 @@ Region terbuka dari awal. Ruang boss tersembunyi ditemukan dengan mengalahkan gu
 
 ### D-022 — Act 1 is the first complete release target
 **Status:** Approved by player (2026-12-06)  
-Bangun dan validasi Act 1 yang lengkap sebelum memperluas ke 20 region dan target jangka panjang. Ikuti tahap A0–A8 di DEVELOPMENT_ROADMAP.md. Pilihan asal-usul MC tetap terbuka.
+Bangun dan validasi Act 1 yang lengkap sebelum memperluas ke 20 region dan target jangka panjang. Ikuti tahap A0–A8 di DEVELOPMENT_ROADMAP.md.
+
+### D-023 — MC origin A
+**Status:** Approved by player (2026-12-07)
+MC lahir dan hidup sebagai manusia di Bumi. Saat Great Fracture, fragmen kesadaran asli Aethermoor menempel pada jiwa MC dan memunculkan Seven Sins. Pengalaman hidup dan kehendak bebas MC tetap nyata.
+
+### D-024 — Honor baseline
+**Status:** Approved by player (2026-12-07)
+Honor dimulai pada 50; 0–40 Bad, 41–60 Neutral, dan 61–100 Good Ending. Tidak ada syarat companion minimum. Nilai per misi/aksi dan proteksi anti-farming ditentukan ketika konten disusun.
+
+### D-025 — Boss room access and challenge
+**Status:** Approved by player (2026-12-07)
+Pemain dapat menemukan boss tanpa weapon-rank requirement. Guardian/anak buah membawa key untuk mengungkap akses fisik ke ruang boss tersembunyi. Rank dapat memengaruhi besar damage secara bertahap; rank rendah tidak membuat damage menjadi nol atau membatalkan tantangan.
+
+### D-026 — Warden reward condition
+**Status:** Approved by player (2026-12-07)
+Warden no-hit trial mengacu pada konfrontasi awal Draven di Crossroads. Hasilnya dan Honor neutral (41–60, padanan moral ±10) memengaruhi reward Eden's End, bukan akses ruang. Reward tidak boleh hilang permanen bila Warden dikalahkan lebih awal.
+
+### D-027 — The Devourer rematch
+**Status:** Approved by player (2026-12-07)
+The Devourer adalah satu karakter dengan encounter awal di Nosferatum dan rematch di The Scar. Tiap ruang memakai guardian/key lokal. Rematch dapat dimulai sebelum empat L weapon lain terkumpul; syarat mengalahkannya berasal dari mekanik dan rencana pemain, bukan rank/daftar item.
+
+### D-028 — Local scene streaming target
+**Status:** Recommended production approach
+Buat side-view world sebagai kumpulan scene/area authored yang dimuat lokal ketika dimasuki. Persist state area, unload area jauh, dan gunakan transisi/loading untuk lokasi terpisah. Rekomendasi Act 1 awal: empat scene inti (Glade, jalur hutan, desa, gua/ruang boss), satu jalur opsional, sekitar 30–60 menit; luas/lamanya dikalibrasi setelah prototype.
+

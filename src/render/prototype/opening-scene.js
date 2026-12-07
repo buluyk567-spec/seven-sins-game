@@ -18,6 +18,7 @@ export function createOpeningScene(canvas, debugElement) {
   const input = createInputManager(window);
   const player = createPlayerState({ x: 72, groundY: GROUND_Y });
   const spriteAssets = createPlayerSpriteAssets();
+  const worldAssets = createWorldSpriteAssets();
   let attackTimer = 0;
   const attackDuration = 0.5;
   let cameraX = 0;
@@ -56,7 +57,7 @@ export function createOpeningScene(canvas, debugElement) {
         fps = fps === 0 ? currentFps : fps * 0.88 + currentFps * 0.12;
       }
 
-      drawWorld(context, cameraX, now);
+      drawWorld(context, cameraX, now, worldAssets);
       drawPlayerSprite(context, player, cameraX, now, spriteAssets, {
         attackTimer,
         attackElapsedMs: Math.max(0, (attackDuration - attackTimer) * 1000)
@@ -91,3 +92,13 @@ export function createOpeningScene(canvas, debugElement) {
     }
   };
 }
+
+function createWorldSpriteAssets() {
+  const forest = new Image();
+  forest.src = new URL(
+    "../../../assets/tilesets/forest-pixel-thekingphoenix/tileset1.png",
+    import.meta.url
+  ).href;
+  return { forest };
+}
+
